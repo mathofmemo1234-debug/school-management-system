@@ -1,7 +1,13 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { db } from '../firebase';
 import { doc, onSnapshot, setDoc, getDoc } from 'firebase/firestore';
-import { DEFAULT_SURVEY_CONFIG, normalizeSurveyConfig } from '../data/defaultExcellenceSurvey';
+import {
+  DEFAULT_SURVEY_CONFIG,
+  normalizeSurveyConfig,
+  normalizeSurveyRole,
+  isQuestionVisibleForRole,
+  SURVEY_ROLE_LABELS
+} from '../data/defaultExcellenceSurvey';
 import {
   ClipboardList,
   Star,
@@ -18,6 +24,14 @@ const RATING_LABELS = {
   3: 'جيد',
   4: 'جيد جداً',
   5: 'ممتاز'
+};
+
+const SURVEY_SUBTITLES = {
+  student: 'استبيان الطالب',
+  parent: 'استبيان ولي الأمر',
+  teacher: 'استبيان المعلم',
+  staff: 'استبيان الكادر الإداري والإشرافي',
+  admin: 'استبيان الإدارة المدرسية'
 };
 
 export default function ExcellenceSurveyModal({
@@ -39,7 +53,11 @@ export default function ExcellenceSurveyModal({
   const respondentKey = String(
     userData?.uid || userData?.id || userData?.nationalId || userData?.email || 'guest'
   ).replace(/[^\w.-]/g, '_');
-  const responseDocId = `${schoolId}_${respondentKey}`;
+  const activeSurveyId = config.surveyId || 'default';
+  const responseDocId =
+    activeSurveyId === 'default'
+      ? `${schoolId}_${respondentKey}`
+      : `${schoolId}_${activeSurveyId}_${respondentKey}`;
 
   useEffect(() => {
     if (!schoolId) return;
@@ -63,6 +81,10 @@ export default function ExcellenceSurveyModal({
 
   useEffect(() => {
     if (!schoolId || !respondentKey) return;
+    setAnswers({});
+    setSubmittedAt('');
+    setStatusMsg('');
+    setErrorMsg('');
     getDoc(doc(db, 'excellence_survey_responses', responseDocId))
       .then((snap) => {
         if (snap.exists()) {
@@ -76,11 +98,10 @@ export default function ExcellenceSurveyModal({
       .catch(() => {});
   }, [schoolId, respondentKey, responseDocId]);
 
+  const normalizedRole = useMemo(() => normalizeSurveyRole(userRole), [userRole]);
+
   const visibleQuestions = useMemo(() => {
-    const roleTarget = userRole === 'student' ? 'student' : 'parent';
-    return (config.questions || []).filter(
-      (q) => q.enabled !== false && (q.targetAudience === 'all' || q.targetAudience === roleTarget)
-    );
+    return (config.questions || []).filter((q) => isQuestionVisibleForRole(q, userRole));
   }, [config.questions, userRole]);
 
   const handleAnswerChange = (qId, val) => {
@@ -113,10 +134,12 @@ export default function ExcellenceSurveyModal({
         {
           id: responseDocId,
           schoolId,
+          surveyId: activeSurveyId,
           userId: userData?.uid || userData?.id || respondentKey,
           nationalId: userData?.nationalId || '',
-          respondentName: userData?.name || (userRole === 'student' ? 'طالب' : 'ولي أمر'),
-          respondentRole: userRole === 'student' ? 'student' : 'parent',
+          respondentName:
+            userData?.name || SURVEY_ROLE_LABELS[userRole] || SURVEY_ROLE_LABELS[normalizedRole] || 'مشارك',
+          respondentRole: normalizedRole,
           answers,
           submittedAt: submittedAt || nowIso,
           updatedAt: nowIso
@@ -183,7 +206,7 @@ export default function ExcellenceSurveyModal({
               {config.title}
             </h2>
             <p style={{ margin: '4px 0 0 0', fontSize: '0.88rem', color: '#64748b' }}>
-              {schoolName} • {userRole === 'student' ? 'استبيان الطالب' : 'استبيان ولي الأمر'}
+              {schoolName} • {SURVEY_SUBTITLES[normalizedRole] || 'استبيان ولي الأمر'}
             </p>
           </div>
         </div>
@@ -270,6 +293,21 @@ export default function ExcellenceSurveyModal({
       ) : loading ? (
         <div style={{ textAlign: 'center', padding: '40px', color: '#64748b' }}>
           جاري تحميل عناصر الاستبيان...
+        </div>
+      ) : visibleQuestions.length === 0 ? (
+        <div
+          style={{
+            textAlign: 'center',
+            padding: '36px 20px',
+            background: '#f8fafc',
+            borderRadius: '14px',
+            border: '1px solid #e2e8f0',
+            color: '#64748b'
+          }}
+        >
+          <p style={{ margin: 0, fontWeight: 700, fontSize: '1rem', color: '#334155' }}>
+            لا توجد أسئلة مخصصة لهذه الفئة في الاستبيان حالياً
+          </p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>

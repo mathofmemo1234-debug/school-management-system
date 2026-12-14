@@ -45,7 +45,7 @@ export default function ExcellencePortal() {
   const isAdmin = userRole === 'admin' || userRole === 'superadmin';
   const isParentOrStudent = userRole === 'parent' || userRole === 'student';
 
-  // Strictly ONLY: 'indicators' | 'management' | 'portfolios' | 'remedial' | 'survey_admin'
+  // Strictly ONLY: 'indicators' | 'management' | 'portfolios' | 'remedial' | 'survey_admin' | 'survey'
   const [activeSection, setActiveSection] = useState('indicators');
   const [managementSubTab, setManagementSubTab] = useState('teachers'); // 'teachers' | 'staff' | 'students'
   const [portfoliosSubTab, setPortfoliosSubTab] = useState('electronic'); // 'electronic' | 'student_excellence'
@@ -203,7 +203,7 @@ export default function ExcellencePortal() {
                 style={navButtonStyle(familyTab === 'survey')}
               >
                 <ClipboardList size={16} />
-                <span>الاستبيان</span>
+                <span>الاستبيانات</span>
               </button>
             </nav>
           ) : (
@@ -249,14 +249,23 @@ export default function ExcellencePortal() {
                 <span>الخطط العلاجية</span>
               </button>
 
-              {isAdmin && (
+              {isAdmin ? (
                 <button
                   type="button"
                   onClick={() => setActiveSection('survey_admin')}
                   style={navButtonStyle(activeSection === 'survey_admin')}
                 >
                   <ClipboardList size={16} />
-                  <span>الاستبيان</span>
+                  <span>الاستبيانات</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setActiveSection('survey')}
+                  style={navButtonStyle(activeSection === 'survey')}
+                >
+                  <ClipboardList size={16} />
+                  <span>الاستبيانات</span>
                 </button>
               )}
             </nav>
@@ -371,7 +380,7 @@ export default function ExcellencePortal() {
                   }}
                 >
                   <ClipboardList size={20} />
-                  <span>الاستبيان</span>
+                  <span>الاستبيانات</span>
                 </button>
               </div>
             </div>
@@ -588,6 +597,15 @@ export default function ExcellencePortal() {
             schoolId={activeSchoolId}
             schoolName={activeSchoolName}
             userData={userData}
+            userRole={userRole}
+          />
+        ) : activeSection === 'survey' && !isAdmin ? (
+          <ExcellenceSurveyModal
+            schoolId={activeSchoolId}
+            schoolName={activeSchoolName}
+            userData={userData}
+            userRole={userRole}
+            inline={true}
           />
         ) : (
           <SchoolExcellenceDashboard

@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدليل الشامل لمستخدمي المنظومة وصلاحياتهم وطريقة الاستخدام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0e7490;
+      --primary-dark: #155e75;
+      --primary-soft: rgba(14, 116, 144, 0.1);
+      --accent-purple: #7c3aed;
+      --accent-blue: #0284c7;
+      --accent-amber: #d97706;
+      --accent-cyan: #0891b2;
+      --accent-emerald: #059669;
+      --accent-indigo: #4f46e5;
+      --accent-rose: #db2777;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: linear-gradient(180deg, #eef6fa 0%, #f8fafc 45%, #f1f5f9 100%);
+      color: var(--ink);
+      line-height: 1.8;
+      direction: rtl;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 18px 72px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(14, 116, 144, 0.2);
+      border-radius: 16px;
+      padding: 12px 20px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.3;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a,
+    .print-btn {
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .print-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: rgba(14, 116, 144, 0.35);
+    }
+
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .print-btn:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #155e75 55%, #0e7490 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 36px 32px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: 1.95rem;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 840px;
+      color: rgba(241, 245, 249, 0.9);
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .hero-stat span {
+      font-size: 0.82rem;
+      color: rgba(241, 245, 249, 0.85);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 34px 0 18px;
+    }
+
+    .section-head h3 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .section-head p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* System Modes */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .pill-teal {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .pill-amber {
+      background: rgba(217, 119, 6, 0.12);
+      color: #b45309;
+    }
+
+    /* Role Filter Controls */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .role-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .role-tab {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .role-tab.active,
+    .role-tab:hover {
+      background: var(--primary-dark);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+
+    .search-box {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.88rem;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.14);
+    }
+
+    /* Role Cards */
+    .roles-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .role-header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .role-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .role-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .role-title-wrap h4 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .role-title-wrap span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .role-code {
+      font-family: monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+
+    .role-body {
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .role-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .role-box h5 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .role-box ul,
+    .role-box ol {
+      padding-right: 18px;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    .role-box li {
+      margin-bottom: 6px;
+    }
+
+    .role-footer {
+      padding: 14px 24px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-badge {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.88rem;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    th {
+      background: #0f172a;
+      color: #fff;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    td:first-child,
+    th:first-child {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .yes {
+      color: #059669;
+      font-weight: 800;
+    }
+
+    .partial {
+      color: #d97706;
+      font-weight: 800;
+    }
+
+    .no {
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    /* Delegable permissions grid */
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .perm-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .perm-item strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .perm-item span {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    /* Workflow steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .step-card h5 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    .footer-note {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .topbar,
+      .filter-bar {
+        display: none !important;
+      }
+      .role-card {
+        display: block !important;
+        break-inside: avoid;
+        box-shadow: none;
+      }
+      .hero {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Sticky Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">م</div>
+        <div>
+          <h1>دليل مستخدمي منظومة التعليم الذكي والتميز المدرسي</h1>
+          <p>الأدوار الوظيفية • الفوائد • الصلاحيات التفصيلية • خطوات الاستخدام العملي</p>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#architecture">بيئتا العمل</a>
+        <a href="#roles">بطاقات المستخدمين (7 أدوار)</a>
+        <a href="#matrix">مصفوفة الصلاحيات</a>
+        <a href="#delegation">الصلاحيات المفوضة والاستبيان</a>
+        <a href="#onboarding">خطوات البدء</a>
+        <button type="button" class="print-btn" onclick="window.print()">طباعة / PDF</button>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <span class="hero-tag">الدليل المرجعي الشامل للمستخدمين والصلاحيات</span>
+      <h2>كل ما تحتاج معرفته عن أدوار المنظومة، فوائدها، وصلاحيات كل مستخدم</h2>
+      <p>
+        تعمل منظومة المدارس المتقدمة للتعلم الذكي بنظام أدوار متكامل يربط الإدارة العليا، إدارة المدرسة، الكادر الإداري، الإشراف التربوي، المعلمين، الطلاب، وأولياء الأمور في بيئة سحابية واحدة، مع دعم وضعين متكاملين: المنظومة التعليمية الكاملة، وبوابة التميز المدرسي المستقلة.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>7 أدوار رئيسية</strong>
+          <span>لكل مستخدم لوحة مخصصة وصلاحيات دقيقة</span>
+        </div>
+        <div class="hero-stat">
+          <strong>بيئتا تشغيل</strong>
+          <span>المنظومة الشاملة + بوابة التميز المستقلة</span>
+        </div>
+        <div class="hero-stat">
+          <strong>تفويض مرن</strong>
+          <span>تخصيص صلاحيات الكادر ومعايير التميز للمعلمين</span>
+        </div>
+        <div class="hero-stat">
+          <strong>استبيان تفاعلي شامل</strong>
+          <span>موجه للأسر والطلاب والمعلمين والكادر والإدارة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture / Two Modes -->
+    <section id="architecture">
+      <div class="section-head">
+        <div>
+          <h3>1. هيكل التشغيل: كيف يعمل النظام؟</h3>
+          <p>يوفر النظام تجربة دخول موحدة برقم الهوية الوطنية أو البريد الإلكتروني، ويوجّه المستخدم تلقائياً حسب دوره ونمط التشغيل.</p>
+        </div>
+      </div>
+      <div class="modes-grid">
+        <div class="card">
+          <span class="pill pill-teal">الوضع الأول: المنظومة التعليمية الشاملة</span>
+          <h4>بوابة إدارة المدرسة والتعلم الذكي الكاملة</h4>
+          <p style="color: var(--ink-soft); font-size: 0.92rem;">
+            تضم كافة الوحدات التعليمية والإدارية: الجداول والحصص، تحضير الدروس، الخطط الأسبوعية، المواد التعليمية، الواجبات، الاختبارات وبنك الأسئلة، الحضور والغياب، التقارير الدورية (المربي المخلص)، تقييم المعلمين، سجل الطالب الشامل، المراسلات، التكامل مع نظام نور، وملفات التميز والإنجاز.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">الوضع الثاني: بوابة التميز المدرسي المستقلة</span>
+          <h4>منصة مركزة لملفات التميز والاستبيان والخطط العلاجية</h4>
+          <p style="color: var(--ink-soft); font-size: 0.92rem;">
+            واجهة مستقلة مركزة تقتصر على وحدات التميز: <strong>خطة التميز ومؤشراتها</strong>، <strong>إدارة المعلمين والكادر والطلاب وصلاحيات التميز</strong> (للإدارة)، <strong>ملفات الإنجاز</strong> (للإدارة والمعلمين والطلاب)، <strong>الخطط العلاجية</strong>، و<strong>الاستبيان التفاعلي</strong> (إدارة وتخصيص للأدمن، ومشاركة وتعبئة للأسر والطلاب والمعلمين والكادر والإدارة).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roles Section -->
+    <section id="roles">
+      <div class="section-head">
+        <div>
+          <h3>2. دليل المستخدمين السبعة: الفائدة، الصلاحيات، وكيفية الاستخدام</h3>
+          <p>يمكنك تصفية البطاقات حسب نوع المستخدم أو البحث عن أي ميزة أو صلاحية.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="role-tabs" id="roleTabs">
+          <button type="button" class="role-tab active" data-role="all">الكل (7 مستخدمين)</button>
+          <button type="button" class="role-tab" data-role="superadmin">الماستر العام</button>
+          <button type="button" class="role-tab" data-role="admin">مدير المدرسة</button>
+          <button type="button" class="role-tab" data-role="staff">الكادر الإداري</button>
+          <button type="button" class="role-tab" data-role="supervisor">المشرف التربوي</button>
+          <button type="button" class="role-tab" data-role="teacher">المعلم</button>
+          <button type="button" class="role-tab" data-role="student">الطالب</button>
+          <button type="button" class="role-tab" data-role="parent">ولي الأمر</button>
+        </div>
+        <input type="search" id="roleSearch" class="search-box" placeholder="ابحث عن صلاحية أو ميزة (مثال: استبيان، نور، درجات)..." />
+      </div>
+
+      <div class="roles-stack" id="rolesContainer">
+        <!-- 1. SuperAdmin -->
+        <article class="role-card" data-role="superadmin">
+          <div class="role-header">
+            <div class="role-title-wrap">
+              <div class="role-icon" style="background: var(--accent-purple);">م.ع</div>
+              <div>
+                <h4>1. الماستر العام (إدارة الشركة / المجمعات)</h4>
+                <span>الإشراف المركزي على جميع المدارس والمجمعات التعليمية والتأسيس السنوي</span>
+              </div>
+            </div>
+            <span class="role-code">Role: superadmin</span>
+          </div>
+          <div class="role-body">
+            <div class="role-box">
+              <h5>الفائدة والقيمة</h5>
+              <ul>
+                <li>رؤية شاملة لحظية لأداء جميع المدارس والمجمعات التابعة للشركة من شاشة واحدة.</li>
+                <li>توحيد معايير التميز المدرسي وتوزيع الموارد والكوادر بين المدارس بكفاءة.</li>
+                <li>أتمتة إغلاق العام الدراسي وترحيل الصفوف والطلاب وتأسيس العام الجديد.</li>
+                <li>إرسال التعاميم والمراسلات المركزية لجميع المدارس أو لمدارس محددة.</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>الصلاحيات الكاملة</h5>
+              <ul>
+                <li>إنشاء وتعديل المدارس والمجمعات التعليمية وإسناد حسابات مديري المدارس.</li>
+                <li>التبديل الفوري بين أي مدرسة في لوحات المتابعة وبوابة التميز المدرسي.</li>
+                <li>تشغيل وحدة ترحيل وتأسيس العام الدراسي ونقل البيانات الجماعي.</li>
+                <li>مراجعة تقارير المربي المخلص والموارد وملف الإنجاز القيادي على مستوى الشركة.</li>
+                <li>صلاحية كاملة في بوابة التميز: خطة التميز، إدارة الكوادر والطلاب، إدارة الاستبيانات وأرشيفها، والمشاركة فيها.</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>كيف يستخدم المنظومة؟</h5>
+              <ol>
+                <li>يسجل الدخول بحساب الماستر العام للوصول إلى لوحة التحكم المركزية.</li>
+                <li>يضيف المدارس الجديدة وينشئ حساب مدير لكل مدرسة من الشاشة الرئيسية.</li>
+                <li>يتابع مؤشرات التميز أو التقارير الدورية باختيار المدرسة المطلوبة من القائمة.</li>
+                <li>يستخدم مركز المراسلات الرئيسي لإصدار التعاميم، وأداة الترحيل عند بداية كل عام دراسي.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="role-footer">
+            <strong>أهم الشاشات المتاحة:</strong>
+            <div class="badge-list">
+              <span class="mini-badge">لوحة الماستر</span>
+              <span class="mini-badge">ترحيل العام الدراسي</span>
+              <span class="mini-badge">إدارة موارد الشركة</span>
+              <span class="mini-badge">مركز المراسلات الرئيسي</span>
+              <span class="mini-badge">المربي المخلص</span>
+              <span class="mini-badge">بوابة التميز وإدارة الاستبيانات</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Admin -->
+        <article class="role-card" data-role="admin">
+          <div class="role-header">
+            <div class="role-title-wrap">
+              <div class="role-icon" style="background: var(--accent-blue);">م.د</div>
+              <div>
+                <h4>2. مدير المدرسة (الإدارة المدرسية)</h4>
+                <span>الإدارة التنفيذية الكاملة للمدرسة وتفويض الصلاحيات واعتماد الخطط والنتائج</span>
+              </div>
+            </div>
+            <span class="role-code">Role: admin</span>
+          </div>
+          <div class="role-body">
+            <div class="role-box">
+              <h5>الفائدة والقيمة</h5>
+              <ul>
+                <li>إدارة شاملة للمدرسة (الكوادر، الطلاب، الجداول، الاختبارات، الانضباط، والتميز) من مكان واحد.</li>
+                <li>تخفيف العبء الإداري عبر تفويض صلاحيات دقيقة للوكلاء والمرشدين والمعلمين.</li>
+                <li>متابعة قياس رضا أولياء الأمور والطلاب والمعلمين والكادر عبر الاستبيان المدمج.</li>
+                <li>توثيق شواهد التميز المدرسي ورفع الجاهزية للتقويم المؤسسي.</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>الصلاحيات الكاملة</h5>
+              <ul>
+                <li>إدارة كاملة (إضافة / تعديل / حذف / استيراد جماعي) للمعلمين، الكادر، المشرفين، الطلاب، والفصول.</li>
+                <li>تفويض صلاحيات الكادر الإداري (8 صلاحيات متخصصة) وصلاحيات تحرير مجالات التميز للمعلمين.</li>
+                <li>إدارة المواد والجدول الدراسي، متابعة تحضير الدروس، الخطط الأسبوعية، وكشوف الحضور والغياب.</li>
+                <li>إدارة الاختبارات ورصد الدرجات، معاينة بنك اختبارات المعلمين، تقييم أداء المعلمين، وسجل الطالب الشامل.</li>
+                <li>إدارة المراسلات والتعاميم، المربي المخلص، التكامل مع نظام نور، وإعدادات المدرسة وشعارها.</li>
+                <li>في بوابة التميز: فتح/إغلاق الاستبيان، بناء وتعديل الأسئلة حسب الفئة المستهدفة، عرض النتائج وتصفيتها، حفظ الاستبيان ونتائجه في <strong>أرشيف الاستبيانات</strong> وبدء استبيان جديد، والمشاركة في التعبئة.</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>كيف يستخدم المنظومة؟</h5>
+              <ol>
+                <li>يؤسس الفصول والمواد ويدرج المعلمين والكادر والطلاب (فردياً أو جماعياً).</li>
+                <li>يحدد صلاحيات كل وكيل/مرشد من شاشة الكادر الإداري، وصلاحيات التميز للمعلمين.</li>
+                <li>يتابع يومياً التحاضير، الحضور، الخطط العلاجية، وتقارير المربي المخلص.</li>
+                <li>يخصص الاستبيان المدرسي ويستعرض نتائج رضا جميع الفئات لاتخاذ قرارات التحسين.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="role-footer">
+            <strong>أهم الشاشات المتاحة:</strong>
+            <div class="badge-list">
+              <span class="mini-badge">إدارة المعلمين والكادر والطلاب</span>
+              <span class="mini-badge">الجداول والمواد</span>
+              <span class="mini-badge">الاختبارات والدرجات</span>
+              <span class="mini-badge">تقييم أداء المعلمين</span>
+              <span class="mini-badge">نظام نور والإعدادات</span>
+              <span class="mini-badge">إدارة التميز والاستبيانات والأرشيف</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Staff -->
+        <article class="role-card" data-role="staff">
+          <div class="role-header">
+            <div class="role-title-wrap">
+              <div class="role-icon" style="background: var(--accent-amber);">ك.إ</div>
+              <div>
+                <h4>3. الكادر الإداري والوكلاء والمرشدون</h4>
+                <span>وكيل الشؤون التعليمية / الطلابية / المدرسية • المرشد الطلابي • مشرف النشاط</span>
+              </div>
+            </div>
+            <span class="role-code">Role: staff</span>
+          </div>
+          <div class="role-body">
+            <div class="role-box">
+              <h5>الفائدة والقيمة</h5>
+              <ul>
+                <li>تمكين كل وكيل أو مرشد من العمل في نطاق اختصاصه الفعلي دون تشتيت.</li>
+                <li>تسريع المتابعة اليومية للغياب، شؤون الطلاب، الجداول، والتحاضير، والتنسيق مع المعلمين.</li>
+                <li>توثيق الإنجازات الإدارية والإشرافية ورفع مقترحات التطوير عبر الاستبيان.</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>الصلاحيات (مفوضة حسب المسمى الوظيفي)</h5>
+              <ul>
+                <li>صلاحيات أساسية متاحة: لوحة المتابعة، المربي المخلص، إدارة الاختبارات، بنك اختبارات المعلمين، الموارد، المراسلات، ملف الإنجاز الإداري، تقييم المعلمين، سجل الطالب الشامل، نظام نور، والإعدادات.</li>
+                <li>صلاحيات مرنة يفعلها المدير: متابعة التحضير، الخطط الأسبوعية، الجداول، شؤون الطلاب، الحضور والغياب، دليل المعلمين، الفصول، وملفات التميز.</li>
+                <li>في بوابة التميز: الاطلاع على خطة التميز، ملفات الإنجاز، الخطط العلاجية، والمشاركة في الاستبيان (الأسئلة العامة وأسئلة الكادر الإداري والفريق المدرسي).</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>كيف يستخدم المنظومة؟</h5>
+              <ol>
+                <li>يدخل برقم الهوية وكلمة المرور بعد إضافته وتحديد صلاحياته من قِبل مدير المدرسة.</li>
+                <li>يتابع المهام اليومية المخصصة له (مثلاً: الحضور وسجل الطالب لوكيل الطلاب، أو التحاضير والجداول لوكيل الشؤون التعليمية).</li>
+                <li>يتواصل مع المعلمين والأسر عبر المراسلات والتعاميم ويشارك في استبيان التميز المدرسي.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="role-footer">
+            <strong>القوالب الوظيفية الجاهزة:</strong>
+            <div class="badge-list">
+              <span class="mini-badge">وكيل الشؤون التعليمية</span>
+              <span class="mini-badge">وكيل شؤون الطلاب</span>
+              <span class="mini-badge">وكيل الشؤون المدرسية</span>
+              <span class="mini-badge">المرشد الطلابي</span>
+              <span class="mini-badge">مشرف النشاط</span>
+              <span class="mini-badge">مسمى مخصص</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Supervisor -->
+        <article class="role-card" data-role="supervisor">
+          <div class="role-header">
+            <div class="role-title-wrap">
+              <div class="role-icon" style="background: var(--accent-cyan);">م.ت</div>
+              <div>
+                <h4>4. المشرف التربوي / التعليمي</h4>
+                <span>ضمان جودة التدريس، الزيارات الإشرافية، تقييم المعلمين، ومتابعة الاختبارات</span>
+              </div>
+            </div>
+            <span class="role-code">Role: supervisor</span>
+          </div>
+          <div class="role-body">
+            <div class="role-box">
+              <h5>الفائدة والقيمة</h5>
+              <ul>
+                <li>متابعة رقمية دقيقة لتحضير الدروس والخطط الأسبوعية دون الحاجة لملفات ورقية.</li>
+                <li>توثيق الزيارات الصفية وتقييم أداء المعلمين بناءً على مؤشرات موضوعية.</li>
+                <li>مراجعة جودة الاختبارات والخطط العلاجية ومستوى تحصيل الطلاب.</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>الصلاحيات الكاملة</h5>
+              <ul>
+                <li>استعراض وتقييم تحضير الدروس والخطط الأسبوعية والجداول المدرسية.</li>
+                <li>تقييم أداء المعلمين وتوثيق الزيارات الإشرافية عبر مركز تقييم الأداء.</li>
+                <li>معاينة بنك اختبارات المعلمين ومصفوفة الاختبارات وسجل الطالب الشامل.</li>
+                <li>الاطلاع على دليل المعلمين، كشوف الحضور والغياب، التقارير الدورية، المراسلات، ملف الإنجاز الإشرافي، ونظام نور.</li>
+                <li>في بوابة التميز: استعراض خطة التميز، ملفات الإنجاز، الخطط العلاجية، والمشاركة في الاستبيان ضمن فئة الكادر الإشرافي والإداري.</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>كيف يستخدم المنظومة؟</h5>
+              <ol>
+                <li>يسجل الدخول عبر حسابه الإشرافي لاستعراض مؤشرات الأداء التعليمي بالمدرسة.</li>
+                <li>يراجع تحاضير المعلمين واختباراتهم ويُسجّل ملاحظاته وتوصياته التطويرية.</li>
+                <li>ينفذ تقييمات الأداء والزيارات الإشرافية، ويشارك في استبيان التميز لتقييم البيئة التعليمية.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="role-footer">
+            <strong>أهم الشاشات المتاحة:</strong>
+            <div class="badge-list">
+              <span class="mini-badge">تقييم أداء المعلمين</span>
+              <span class="mini-badge">متابعة التحضير والخطط</span>
+              <span class="mini-badge">بنك الاختبارات</span>
+              <span class="mini-badge">ملف الإنجاز الإشرافي</span>
+              <span class="mini-badge">سجل الطالب الشامل</span>
+              <span class="mini-badge">استبيان التميز</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Teacher -->
+        <article class="role-card" data-role="teacher">
+          <div class="role-header">
+            <div class="role-title-wrap">
+              <div class="role-icon" style="background: var(--accent-emerald);">م.ع</div>
+              <div>
+                <h4>5. المعلم</h4>
+                <span>إدارة الحصص والتدريس اليومي، الاختبارات، الخطط العلاجية، وملف الإنجاز المهني</span>
+              </div>
+            </div>
+            <span class="role-code">Role: teacher</span>
+          </div>
+          <div class="role-body">
+            <div class="role-box">
+              <h5>الفائدة والقيمة</h5>
+              <ul>
+                <li>تبسيط تحضير الدروس والخطط الأسبوعية والواجبات وبناء الاختبارات وأوراق العمل في منصة واحدة.</li>
+                <li>رصد الدرجات وبناء الخطط العلاجية للطلاب المتعثرين ومتابعتها بسهولة.</li>
+                <li>بناء ملف إنجاز مهني إلكتروني موثق بالحصص والشواهد ونظام تحفيز ونقاط نشاط.</li>
+                <li>إيصال صوته واحتياجاته المهنية والتقنية للإدارة عبر استبيان التميز.</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>الصلاحيات الكاملة</h5>
+              <ul>
+                <li>إعداد تحضير الدروس، الخطط الأسبوعية، رفع المواد التعليمية، وإنشاء وتصحيح الواجبات.</li>
+                <li>إنشاء الاختبارات وبنك الأسئلة، رصد الدرجات، وإعداد الخطط العلاجية، وتسجيل حضور الطلاب.</li>
+                <li>إعداد تقارير المربي المخلص الدورية، تحديث سجل الطالب الشامل، ومتابعة تقييمات الأداء والزيارات.</li>
+                <li>إدارة ملف الإنجاز التعليمي الخاص به والتواصل عبر المراسلات المدرسية.</li>
+                <li>في بوابة التميز: استعراض خطة التميز وتحرير المجالات والمعايير المصرح له بها من المدير فقط، متابعة الخطط العلاجية، والمشاركة في الاستبيان (الأسئلة العامة وأسئلة المعلمين والفريق الداخلي).</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>كيف يستخدم المنظومة؟</h5>
+              <ol>
+                <li>يدخل يومياً لمتابعة جدوله الدراسي وإعداد التحضير والخطة الأسبوعية ورفع المواد والواجبات.</li>
+                <li>يرصد الغياب في الحصص وينشئ الاختبارات ويرصد الدرجات والخطط العلاجية.</li>
+                <li>يوثق شواهده في ملف الإنجاز وفي معايير التميز المصرح له بتحريرها، ويشارك في استبيان التميز المدرسي.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="role-footer">
+            <strong>أهم الشاشات المتاحة:</strong>
+            <div class="badge-list">
+              <span class="mini-badge">التحضير والخطة الأسبوعية</span>
+              <span class="mini-badge">الاختبارات والواجبات</span>
+              <span class="mini-badge">رصد الدرجات والخطط العلاجية</span>
+              <span class="mini-badge">الحضور والغياب</span>
+              <span class="mini-badge">ملف الإنجاز ومعايير التميز</span>
+              <span class="mini-badge">استبيان المعلم</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Student -->
+        <article class="role-card" data-role="student">
+          <div class="role-header">
+            <div class="role-title-wrap">
+              <div class="role-icon" style="background: var(--accent-indigo);">ط</div>
+              <div>
+                <h4>6. الطالب</h4>
+                <span>التعلم التفاعلي، متابعة الواجبات والاختبارات، وتوثيق ملف التميز والإنجاز الشخصي</span>
+              </div>
+            </div>
+            <span class="role-code">Role: student</span>
+          </div>
+          <div class="role-body">
+            <div class="role-box">
+              <h5>الفائدة والقيمة</h5>
+              <ul>
+                <li>الاطلاع المنظم على الجدول، الخطة الأسبوعية، الدروس، والمواد التعليمية من أي جهاز.</li>
+                <li>تفاعل سريع مع الواجبات، أوراق العمل التفاعلية، والاختبارات الإلكترونية ومعرفة النتائج.</li>
+                <li>توثيق شهادات التفوق والمبادرات في ملف التميز الطلابي ومتابعة خطته العلاجية.</li>
+                <li>المشاركة في تقييم البيئة المدرسية عبر استبيان الطالب.</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>الصلاحيات الكاملة</h5>
+              <ul>
+                <li>عرض الجدول الدراسي، الخطة الأسبوعية، الدروس والمواد المرفوعة، وتحضير الحصص المخصص للطالب.</li>
+                <li>تصفح وحل الواجبات، أوراق العمل التفاعلية، والاختبارات الإلكترونية، ومراجعة الدرجات.</li>
+                <li>استلام المراسلات والتعاميم المدرسية وإدارة ملف إنجازه الأكاديمي.</li>
+                <li>في بوابة التميز: تحرير وإضافة شواهد في «ملف تميزي وإنجازي»، الاطلاع على «خطتي العلاجية» (قراءة فقط)، وتعبئة «استبيان الطالب».</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>كيف يستخدم المنظومة؟</h5>
+              <ol>
+                <li>يسجل الدخول برقم الهوية الوطنية وكلمة المرور المخصصة له.</li>
+                <li>يتابع يومياً الخطة الأسبوعية والواجبات وأوراق العمل التفاعلية والاختبارات.</li>
+                <li>يرفع إنجازاته وشهاداته في ملف التميز الطلابي ويشارك برأيه في الاستبيان المدرسي.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="role-footer">
+            <strong>أهم الشاشات المتاحة:</strong>
+            <div class="badge-list">
+              <span class="mini-badge">الجدول والخطة الأسبوعية</span>
+              <span class="mini-badge">أوراق العمل التفاعلية</span>
+              <span class="mini-badge">الواجبات والاختبارات</span>
+              <span class="mini-badge">ملف تميزي وإنجازي</span>
+              <span class="mini-badge">خطتي العلاجية</span>
+              <span class="mini-badge">استبيان الطالب</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Parent -->
+        <article class="role-card" data-role="parent">
+          <div class="role-header">
+            <div class="role-title-wrap">
+              <div class="role-icon" style="background: var(--accent-rose);">و.أ</div>
+              <div>
+                <h4>7. ولي الأمر</h4>
+                <span>المتابعة الأسرية الذكية لمستوى الأبناء الأكاديمي والسلوكي والشراكة مع المدرسة</span>
+              </div>
+            </div>
+            <span class="role-code">Role: parent</span>
+          </div>
+          <div class="role-body">
+            <div class="role-box">
+              <h5>الفائدة والقيمة</h5>
+              <ul>
+                <li>الاطلاع الفوري على مستوى الابن/الأبناء في الاختبارات والواجبات والانضباط والسجل الشامل.</li>
+                <li>قراءة التقارير الدورية للمربي المخلص ومعرفة نقاط القوة والخطط العلاجية أولاً بأول.</li>
+                <li>التواصل المباشر مع المدرسة وتقديم التغذية الراجعة والمقترحات عبر الاستبيان.</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>الصلاحيات الكاملة</h5>
+              <ul>
+                <li>ربط الحساب بالطالب (أو عدة أبناء) عبر رقم الهوية الوطنية للطالب والتبديل بينهم.</li>
+                <li>عرض تقارير المربي المخلص، تقارير الاختبارات والدرجات، وسجل متابعة الطالب الشامل.</li>
+                <li>عرض أوراق العمل، الخطة الأسبوعية، الجدول، الواجبات، وملف تميز الطالب (صلاحية قراءة ومتابعة).</li>
+                <li>استلام المراسلات والتعاميم المدرسية.</li>
+                <li>في بوابة التميز: الاطلاع على ملف تميز الطالب والخطة العلاجية (للقراءة فقط)، والمشاركة في «استبيان ولي الأمر».</li>
+              </ul>
+            </div>
+            <div class="role-box">
+              <h5>كيف يستخدم المنظومة؟</h5>
+              <ol>
+                <li>يسجل الدخول بحساب ولي الأمر أو ينشئ حساباً مربوطاً برقم هوية الطالب المسجل بالمدرسة.</li>
+                <li>يتنقل بين الأبناء المرتبطين لمتابعة الدرجات، الغياب، الخطط الأسبوعية، والتقارير الدورية.</li>
+                <li>يشارك في استبيان التميز المدرسي لتقييم جودة التعليم والتواصل الأسري وإرسال مقترحاته.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="role-footer">
+            <strong>أهم الشاشات المتاحة:</strong>
+            <div class="badge-list">
+              <span class="mini-badge">تقارير المربي المخلص</span>
+              <span class="mini-badge">تقارير الدرجات والاختبارات</span>
+              <span class="mini-badge">سجل الطالب الشامل</span>
+              <span class="mini-badge">ملف تميز الطالب (قراءة)</span>
+              <span class="mini-badge">الخطة العلاجية (قراءة)</span>
+              <span class="mini-badge">استبيان ولي الأمر</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Permissions Comparison Matrix -->
+    <section id="matrix">
+      <div class="section-head">
+        <div>
+          <h3>3. مصفوفة مقارنة الصلاحيات عبر المنظومة</h3>
+          <p>مقارنة سريعة توضح مستوى الوصول لكل دور في الوحدات الأساسية وبوابة التميز والاستبيان.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الوحدة / الصلاحية</th>
+              <th>الماستر العام</th>
+              <th>مدير المدرسة</th>
+              <th>الكادر الإداري</th>
+              <th>المشرف التربوي</th>
+              <th>المعلم</th>
+              <th>الطالب</th>
+              <th>ولي الأمر</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>إدارة المدارس والمجمعات والترحيل السنوي</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+            </tr>
+            <tr>
+              <td>إدارة الكوادر، المعلمين، الطلاب، والفصول</td>
+              <td class="yes">كامل (كل المدارس)</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="partial">حسب التفويض</td>
+              <td class="partial">عرض المعلمين</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+            </tr>
+            <tr>
+              <td>تفويض صلاحيات الكادر ومعايير التميز</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+            </tr>
+            <tr>
+              <td>التحضير، الخطط الأسبوعية، والجداول</td>
+              <td class="partial">متابعة</td>
+              <td class="yes">إدارة ومتابعة</td>
+              <td class="partial">حسب التفويض</td>
+              <td class="yes">متابعة وتقييم</td>
+              <td class="yes">إنشاء وتنفيذ</td>
+              <td class="partial">عرض</td>
+              <td class="partial">عرض (للأبناء)</td>
+            </tr>
+            <tr>
+              <td>الواجبات، المواد، وأوراق العمل</td>
+              <td class="no">—</td>
+              <td class="partial">متابعة</td>
+              <td class="partial">متابعة</td>
+              <td class="partial">متابعة</td>
+              <td class="yes">إنشاء وتصحيح</td>
+              <td class="yes">حل وتفاعل</td>
+              <td class="partial">عرض ومراجعة</td>
+            </tr>
+            <tr>
+              <td>الاختبارات وبنك الأسئلة ورصد الدرجات</td>
+              <td class="no">—</td>
+              <td class="yes">إدارة واعتماد</td>
+              <td class="yes">إدارة ومتابعة</td>
+              <td class="yes">مراجعة ومعاينة</td>
+              <td class="yes">إنشاء ورصد</td>
+              <td class="yes">أداء وعرض نتائج</td>
+              <td class="partial">تقارير الدرجات</td>
+            </tr>
+            <tr>
+              <td>تقييم أداء المعلمين والزيارات الصفية</td>
+              <td class="partial">متابعة</td>
+              <td class="yes">تقييم واعتماد</td>
+              <td class="yes">تقييم ومتابعة</td>
+              <td class="yes">تقييم وزيارات</td>
+              <td class="partial">عرض تقييمه</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+            </tr>
+            <tr>
+              <td>الحضور والغياب وسجل الطالب الشامل</td>
+              <td class="no">—</td>
+              <td class="yes">إدارة وتصدير</td>
+              <td class="partial">حسب التفويض</td>
+              <td class="yes">متابعة</td>
+              <td class="yes">رصد لطلابه</td>
+              <td class="no">—</td>
+              <td class="partial">متابعة الأبناء</td>
+            </tr>
+            <tr>
+              <td>التقارير الدورية (المربي المخلص)</td>
+              <td class="yes">على مستوى الشركة</td>
+              <td class="yes">على مستوى المدرسة</td>
+              <td class="yes">متابعة وإدارة</td>
+              <td class="yes">متابعة</td>
+              <td class="yes">إعداد لطلابه</td>
+              <td class="no">—</td>
+              <td class="partial">عرض تقارير الابن</td>
+            </tr>
+            <tr>
+              <td>الخطط العلاجية</td>
+              <td class="yes">متابعة وإدارة</td>
+              <td class="yes">متابعة وإدارة</td>
+              <td class="yes">متابعة وإدارة</td>
+              <td class="yes">متابعة وإدارة</td>
+              <td class="yes">إعداد ومتابعة</td>
+              <td class="partial">عرض (قراءة فقط)</td>
+              <td class="partial">عرض (قراءة فقط)</td>
+            </tr>
+            <tr>
+              <td>خطة التميز المدرسي وملفات الإنجاز</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="partial">عرض / حسب التفويض</td>
+              <td class="partial">عرض ومتابعة</td>
+              <td class="partial">تحرير المعايير المصرح بها</td>
+              <td class="yes">ملف التميز الطلابي</td>
+              <td class="partial">عرض ملف الابن</td>
+            </tr>
+            <tr>
+              <td>استبيان التميز المدرسي (تخصيص، نتائج، وأرشيف)</td>
+              <td class="yes">إدارة وأرشيف</td>
+              <td class="yes">إدارة وأرشيف</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+              <td class="no">—</td>
+            </tr>
+            <tr>
+              <td>استبيان التميز المدرسي (المشاركة والتعبئة)</td>
+              <td class="yes">مشارك (فئة الإدارة)</td>
+              <td class="yes">مشارك (فئة الإدارة)</td>
+              <td class="yes">مشارك (فئة الكادر)</td>
+              <td class="yes">مشارك (فئة الكادر)</td>
+              <td class="yes">مشارك (فئة المعلم)</td>
+              <td class="yes">مشارك (فئة الطالب)</td>
+              <td class="yes">مشارك (فئة ولي الأمر)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Delegated Permissions & Survey -->
+    <section id="delegation">
+      <div class="section-head">
+        <div>
+          <h3>4. نظام الصلاحيات المفوضة والاستبيان متعدد الفئات</h3>
+          <p>تفاصيل الصلاحيات الثمان القابلة للتخصيص للكادر الإداري، وآلية استهداف الفئات في الاستبيان.</p>
+        </div>
+      </div>
+
+      <div class="perm-grid" style="margin-bottom: 22px;">
+        <div class="perm-item">
+          <strong>1. متابعة تحضير الدروس (preparations)</strong>
+          <span>الاطلاع على تحضير المعلمين والتقييم التربوي.</span>
+        </div>
+        <div class="perm-item">
+          <strong>2. متابعة الخطط الأسبوعية (weekly_plans)</strong>
+          <span>الاطلاع على الخطط الأسبوعية لجميع الفصول.</span>
+        </div>
+        <div class="perm-item">
+          <strong>3. الجداول المدرسية (schedules)</strong>
+          <span>الاطلاع على جداول الحصص والفصول والمعلمين.</span>
+        </div>
+        <div class="perm-item">
+          <strong>4. شؤون وسجلات الطلاب (students)</strong>
+          <span>الاطلاع على بيانات وقوائم الطلاب وفصولهم.</span>
+        </div>
+        <div class="perm-item">
+          <strong>5. متابعة الحضور والغياب (attendance)</strong>
+          <span>الاطلاع على كشوفات الغياب والحضور اليومي.</span>
+        </div>
+        <div class="perm-item">
+          <strong>6. دليل وكادر المعلمين (teachers)</strong>
+          <span>استعراض بيانات وتخصصات المعلمين.</span>
+        </div>
+        <div class="perm-item">
+          <strong>7. الفصول والمراحل (classes)</strong>
+          <span>الاطلاع على الفصول الدراسية وتوزيعها.</span>
+        </div>
+        <div class="perm-item">
+          <strong>8. ملفات التميز والتوثيق (excellence)</strong>
+          <span>الاطلاع على الشواهد والملفات والتقارير.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>توجيه أسئلة الاستبيان لجميع فئات المجتمع المدرسي</h4>
+        <p style="color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 12px;">
+          يمكن لمدير المدرسة أو الماستر العام تخصيص كل سؤال في الاستبيان ليظهر لفئة محددة أو للجميع، مع تصفية النتائج والإحصائيات حسب كل فئة:
+        </p>
+        <div class="badge-list">
+          <span class="mini-badge">الجميع (all)</span>
+          <span class="mini-badge">المعلمون والكادر والإدارة فقط (internal)</span>
+          <span class="mini-badge">أولياء الأمور فقط (parent)</span>
+          <span class="mini-badge">الطلاب فقط (student)</span>
+          <span class="mini-badge">المعلمون فقط (teacher)</span>
+          <span class="mini-badge">الكادر الإداري والإشرافي فقط (staff)</span>
+          <span class="mini-badge">الإدارة المدرسية فقط (admin)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Onboarding Steps -->
+    <section id="onboarding">
+      <div class="section-head">
+        <div>
+          <h3>5. مسار التشغيل العملي من البداية للنهاية</h3>
+          <p>أربع خطوات واضحة لتفعيل المنظومة داخل المدرسة بكفاءة.</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h5>تأسيس المدرسة والإدارة</h5>
+          <p>ينشئ الماستر العام المدرسة وحساب مدير المدرسة، ثم يضبط المدير اسم وشعار المدرسة والفصول والمواد.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h5>إدراج الكوادر والطلاب وتوزيع الصلاحيات</h5>
+          <p>يُضيف المدير المعلمين والكادر والطلاب، ويفوض صلاحيات الكادر وصلاحيات تحرير التميز للمعلمين.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h5>التشغيل اليومي والتعليمي</h5>
+          <p>يرفع المعلم التحضير والخطط والواجبات والاختبارات، ويتفاعل الطالب وولي الأمر، ويتابع الوكيل والمشرف.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">4</span>
+          <h5>القياس والتحسين المستمر</h5>
+          <p>تُوثّق شواهد التميز، وتُنفذ الخطط العلاجية، وتُجمع آراء الأسر والطلاب والمعلمين والكادر والإدارة عبر الاستبيان.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      شركة المدارس المتقدمة للتعلم الذكي • دليل المستخدمين والصلاحيات المحدّث — متوافق مع المنظومة الشاملة وبوابة التميز المدرسي
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('#roleTabs .role-tab');
+      const cards = document.querySelectorAll('#rolesContainer .role-card');
+      const searchInput = document.getElementById('roleSearch');
+      let selectedRole = 'all';
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach((card) => {
+          const roleMatch = selectedRole === 'all' || card.dataset.role === selectedRole;
+          const textMatch = !q || card.textContent.toLowerCase().includes(q);
+          card.classList.toggle('hidden', !(roleMatch && textMatch));
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          selectedRole = tab.dataset.role;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+</body>
+</html>

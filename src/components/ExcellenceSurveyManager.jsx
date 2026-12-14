@@ -1,7 +1,15 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { db } from '../firebase';
-import { collection, doc, onSnapshot, query, setDoc, where } from 'firebase/firestore';
-import { DEFAULT_SURVEY_CONFIG, normalizeSurveyConfig } from '../data/defaultExcellenceSurvey';
+import { collection, deleteDoc, doc, onSnapshot, query, setDoc, where } from 'firebase/firestore';
+import {
+  DEFAULT_SURVEY_CONFIG,
+  normalizeSurveyConfig,
+  normalizeSurveyRole,
+  SURVEY_AUDIENCE_OPTIONS,
+  SURVEY_AUDIENCE_LABELS,
+  SURVEY_ROLE_LABELS
+} from '../data/defaultExcellenceSurvey';
+import ExcellenceSurveyModal from './ExcellenceSurveyModal';
 import {
   ClipboardList,
   Plus,
@@ -15,14 +23,13 @@ import {
   CheckCircle2,
   Users,
   Eye,
-  EyeOff
+  EyeOff,
+  Archive,
+  FolderArchive,
+  PlusCircle,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
-
-const AUDIENCE_LABELS = {
-  all: 'أولياء الأمور والطلاب',
-  parent: 'أولياء الأمور فقط',
-  student: 'الطلاب فقط'
-};
 
 const TYPE_LABELS = {
   rating: 'تقييم (1 - 5)',
@@ -30,16 +37,158 @@ const TYPE_LABELS = {
   text: 'إجابة نصية'
 };
 
+function computeRoleCounts(list) {
+  const counts = { parent: 0, student: 0, teacher: 0, staff: 0, admin: 0 };
+  (list || []).forEach((r) => {
+    const role = normalizeSurveyRole(r.respondentRole);
+    if (counts[role] !== undefined) counts[role] += 1;
+  });
+  return counts;
+}
+
+function SurveyResultsPanel({ questions = [], responses = [], roleFilter = 'all', onRoleFilterChange }) {
+  const roleCounts = useMemo(() => computeRoleCounts(responses), [responses]);
+  const filteredResponses = useMemo(() => {
+    if (roleFilter === 'all') return responses;
+    return responses.filter((r) => normalizeSurveyRole(r.respondentRole) === roleFilter);
+  }, [responses, roleFilter]);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+      {/* Summary Stats */}
+      <div className="excellence-stats-grid">
+        <div className="glass-panel" style={{ padding: '16px 20px' }}>
+          <span style={{ fontSize: '0.82rem', color: '#64748b', display: 'block' }}>إجمالي المشاركات</span>
+          <strong style={{ fontSize: '1.6rem', color: 'var(--color-primary-dark)' }}>{responses.length}</strong>
+        </div>
+        <div className="glass-panel" style={{ padding: '16px 20px' }}>
+          <span style={{ fontSize: '0.82rem', color: '#64748b', display: 'block' }}>أولياء الأمور</span>
+          <strong style={{ fontSize: '1.6rem', color: '#0284c7' }}>{roleCounts.parent}</strong>
+        </div>
+        <div className="glass-panel" style={{ padding: '16px 20px' }}>
+          <span style={{ fontSize: '0.82rem', color: '#64748b', display: 'block' }}>الطلاب</span>
+          <strong style={{ fontSize: '1.6rem', color: '#16a34a' }}>{roleCounts.student}</strong>
+        </div>
+        <div className="glass-panel" style={{ padding: '16px 20px' }}>
+          <span style={{ fontSize: '0.82rem', color: '#64748b', display: 'block' }}>المعلمون</span>
+          <strong style={{ fontSize: '1.6rem', color: '#7c3aed' }}>{roleCounts.teacher}</strong>
+        </div>
+        <div className="glass-panel" style={{ padding: '16px 20px' }}>
+          <span style={{ fontSize: '0.82rem', color: '#64748b', display: 'block' }}>الكادر الإداري</span>
+          <strong style={{ fontSize: '1.6rem', color: '#d97706' }}>{roleCounts.staff}</strong>
+        </div>
+        <div className="glass-panel" style={{ padding: '16px 20px' }}>
+          <span style={{ fontSize: '0.82rem', color: '#64748b', display: 'block' }}>الإدارة المدرسية</span>
+          <strong style={{ fontSize: '1.6rem', color: '#dc2626' }}>{roleCounts.admin}</strong>
+        </div>
+        <div className="glass-panel" style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Users size={20} color="var(--color-primary-dark)" />
+          <select
+            value={roleFilter}
+            onChange={(e) => onRoleFilterChange(e.target.value)}
+            style={{ width: '100%', padding: '8px', borderRadius: '8px', border: '1px solid #cbd5e1', fontFamily: 'inherit', fontWeight: 700 }}
+          >
+            <option value="all">عرض: جميع الفئات</option>
+            <option value="parent">عرض: أولياء الأمور فقط</option>
+            <option value="student">عرض: الطلاب فقط</option>
+            <option value="teacher">عرض: المعلمون فقط</option>
+            <option value="staff">عرض: الكادر الإداري والإشرافي فقط</option>
+            <option value="admin">عرض: الإدارة المدرسية فقط</option>
+          </select>
+        </div>
+      </div>
+
+      {filteredResponses.length === 0 ? (
+        <div className="glass-panel" style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>
+          لا توجد مشاركات مسجلة في الاستبيان لهذه الفئة حتى الآن.
+        </div>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          {questions.map((q, idx) => {
+            const relevantAnswers = filteredResponses
+              .map((r) => ({ resp: r, val: r.answers?.[q.id] }))
+              .filter((item) => item.val !== undefined && item.val !== null && String(item.val).trim() !== '');
+
+            return (
+              <div key={q.id} className="glass-panel" style={{ padding: '18px 22px', background: '#fff' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
+                  <h4 style={{ margin: 0, color: '#0f172a', fontSize: '0.98rem' }}>
+                    {idx + 1}. {q.text}
+                  </h4>
+                  <span style={{ fontSize: '0.75rem', color: '#64748b', background: '#f1f5f9', padding: '3px 10px', borderRadius: '999px', fontWeight: 700 }}>
+                    {SURVEY_AUDIENCE_LABELS[q.targetAudience] || q.targetAudience}
+                  </span>
+                </div>
+
+                {q.type === 'rating' && (() => {
+                  const nums = relevantAnswers.map((a) => Number(a.val)).filter((n) => !isNaN(n));
+                  const avg = nums.length > 0 ? (nums.reduce((s, n) => s + n, 0) / nums.length).toFixed(2) : '0';
+                  const pct = nums.length > 0 ? Math.round((Number(avg) / 5) * 100) : 0;
+                  return (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+                      <strong style={{ fontSize: '1.2rem', color: 'var(--color-primary-dark)' }}>{avg} / 5</strong>
+                      <div style={{ flex: 1, minWidth: '180px', height: '10px', background: '#e2e8f0', borderRadius: '999px', overflow: 'hidden' }}>
+                        <div style={{ width: `${pct}%`, height: '100%', background: 'linear-gradient(90deg, var(--color-primary), #16a34a)' }} />
+                      </div>
+                      <span style={{ fontSize: '0.82rem', color: '#64748b' }}>({nums.length} تقييم • {pct}%)</span>
+                    </div>
+                  );
+                })()}
+
+                {q.type === 'choice' && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                    {(q.options || []).map((opt) => {
+                      const cnt = relevantAnswers.filter((a) => a.val === opt).length;
+                      const pct = relevantAnswers.length > 0 ? Math.round((cnt / relevantAnswers.length) * 100) : 0;
+                      return (
+                        <div key={opt} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '8px 14px', fontSize: '0.86rem' }}>
+                          <strong>{opt}:</strong> {cnt} ({pct}%)
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {q.type === 'text' && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '240px', overflowY: 'auto' }}>
+                    {relevantAnswers.length === 0 ? (
+                      <span style={{ fontSize: '0.84rem', color: '#94a3b8' }}>لا توجد إجابات نصية بعد.</span>
+                    ) : (
+                      relevantAnswers.map((a) => (
+                        <div key={a.resp.id} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '10px 12px', fontSize: '0.88rem' }}>
+                          <div style={{ fontSize: '0.76rem', color: '#64748b', marginBottom: '4px' }}>
+                            <strong>{a.resp.respondentName}</strong> ({SURVEY_ROLE_LABELS[a.resp.respondentRole] || 'مشارك'})
+                          </div>
+                          <div>{a.val}</div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function ExcellenceSurveyManager({
   schoolId = 'default_school_1',
   schoolName = 'المدارس المتقدمة للتعلم الذكي',
-  userData = {}
+  userData = {},
+  userRole = 'admin'
 }) {
-  const [activeSubTab, setActiveSubTab] = useState('builder'); // 'builder' | 'results'
+  const [activeSubTab, setActiveSubTab] = useState('builder'); // 'builder' | 'results' | 'archive' | 'participate'
   const [config, setConfig] = useState(DEFAULT_SURVEY_CONFIG);
-  const [responses, setResponses] = useState([]);
-  const [roleFilter, setRoleFilter] = useState('all'); // 'all' | 'parent' | 'student'
+  const [allResponses, setAllResponses] = useState([]);
+  const [archives, setArchives] = useState([]);
+  const [expandedArchiveId, setExpandedArchiveId] = useState(null);
+  const [archiveRoleFilter, setArchiveRoleFilter] = useState('all');
+  const [roleFilter, setRoleFilter] = useState('all'); // 'all' | 'parent' | 'student' | 'teacher' | 'staff' | 'admin'
   const [saving, setSaving] = useState(false);
+  const [archiving, setArchiving] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
 
   // New question draft state
@@ -70,14 +219,32 @@ export default function ExcellenceSurveyManager({
       const list = [];
       snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
       list.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
-      setResponses(list);
+      setAllResponses(list);
+    });
+
+    const qArch = query(
+      collection(db, 'excellence_survey_archives'),
+      where('schoolId', '==', schoolId)
+    );
+    const unsubArch = onSnapshot(qArch, (snap) => {
+      const list = [];
+      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+      list.sort((a, b) => String(b.archivedAt || '').localeCompare(String(a.archivedAt || '')));
+      setArchives(list);
     });
 
     return () => {
       unsubCfg();
       unsubResp();
+      unsubArch();
     };
   }, [schoolId]);
+
+  const activeSurveyId = config.surveyId || 'default';
+
+  const responses = useMemo(() => {
+    return allResponses.filter((r) => (r.surveyId || 'default') === activeSurveyId);
+  }, [allResponses, activeSurveyId]);
 
   const handleSaveConfig = async (customConfig = config) => {
     setSaving(true);
@@ -87,6 +254,7 @@ export default function ExcellenceSurveyManager({
         doc(db, 'excellence_survey_configs', schoolId),
         {
           schoolId,
+          surveyId: customConfig.surveyId || activeSurveyId,
           title: customConfig.title,
           description: customConfig.description,
           isOpen: customConfig.isOpen !== false,
@@ -96,13 +264,90 @@ export default function ExcellenceSurveyManager({
         },
         { merge: true }
       );
-      setSaveMessage('تم حفظ عناصر الاستبيان وتحديثها فوراً لدى أولياء الأمور والطلاب.');
+      setSaveMessage('تم حفظ عناصر الاستبيان وتحديثها فوراً لدى جميع الفئات المستهدفة.');
       setTimeout(() => setSaveMessage(''), 4000);
     } catch (err) {
       console.error('Error saving survey config:', err);
       alert('حدث خطأ أثناء حفظ إعدادات الاستبيان');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleArchiveSurvey = async (startNewAfter = false) => {
+    const confirmMsg = startNewAfter
+      ? `هل تريد حفظ الاستبيان الحالي "${config.title}" مع جميع مشاركاته (${responses.length}) في الأرشيف وبدء استبيان جديد؟`
+      : `هل تريد حفظ نسخة من الاستبيان الحالي "${config.title}" مع مشاركاته (${responses.length}) في الأرشيف؟`;
+    if (!window.confirm(confirmMsg)) return;
+
+    setArchiving(true);
+    setSaveMessage('');
+    const nowIso = new Date().toISOString();
+    const archiveDocId = `arch_${schoolId}_${Date.now()}`;
+    try {
+      await setDoc(doc(db, 'excellence_survey_archives', archiveDocId), {
+        id: archiveDocId,
+        schoolId,
+        surveyId: activeSurveyId,
+        title: config.title,
+        description: config.description || '',
+        questions: config.questions || [],
+        responses,
+        totalResponses: responses.length,
+        roleCounts: computeRoleCounts(responses),
+        archivedAt: nowIso,
+        archivedBy: userData?.name || 'مدير المدرسة'
+      });
+
+      if (startNewAfter) {
+        const nextSurveyId = `survey_${Date.now()}`;
+        await setDoc(
+          doc(db, 'excellence_survey_configs', schoolId),
+          {
+            schoolId,
+            surveyId: nextSurveyId,
+            title: config.title,
+            description: config.description || '',
+            isOpen: true,
+            questions: config.questions || [],
+            updatedAt: nowIso,
+            updatedBy: userData?.name || 'مدير المدرسة'
+          },
+          { merge: true }
+        );
+        setSaveMessage('تم حفظ الاستبيان السابق في الأرشيف وبدء استبيان جديد بنجاح.');
+      } else {
+        setSaveMessage('تم حفظ نسخة من الاستبيان ونتائجه في أرشيف الاستبيانات بنجاح.');
+      }
+      setTimeout(() => setSaveMessage(''), 5000);
+    } catch (err) {
+      console.error('Error archiving survey:', err);
+      alert('تعذر حفظ الاستبيان في الأرشيف، يرجى المحاولة مرة أخرى.');
+    } finally {
+      setArchiving(false);
+    }
+  };
+
+  const handleRestoreArchivedQuestions = async (arch) => {
+    if (!window.confirm(`هل تريد استخدام أسئلة "${arch.title}" كاستبيان حالي جديد؟`)) return;
+    const nextConfig = {
+      surveyId: `survey_${Date.now()}`,
+      title: arch.title || DEFAULT_SURVEY_CONFIG.title,
+      description: arch.description || '',
+      isOpen: true,
+      questions: arch.questions || []
+    };
+    await handleSaveConfig(nextConfig);
+    setActiveSubTab('builder');
+  };
+
+  const handleDeleteArchive = async (arch) => {
+    if (!window.confirm(`هل تريد حذف "${arch.title}" نهائياً من أرشيف الاستبيانات؟`)) return;
+    try {
+      await deleteDoc(doc(db, 'excellence_survey_archives', arch.id));
+    } catch (err) {
+      console.error('Error deleting archive:', err);
+      alert('تعذر حذف السجل من الأرشيف');
     }
   };
 
@@ -160,22 +405,8 @@ export default function ExcellenceSurveyManager({
 
   const resetToDefaults = () => {
     if (!window.confirm('هل تريد استعادة الأسئلة المبدئية الافتراضية؟ (اضغط حفظ لتطبيقها)')) return;
-    setConfig({ ...DEFAULT_SURVEY_CONFIG });
+    setConfig((prev) => ({ ...DEFAULT_SURVEY_CONFIG, surveyId: prev.surveyId || 'default' }));
   };
-
-  const filteredResponses = useMemo(() => {
-    if (roleFilter === 'all') return responses;
-    return responses.filter((r) => r.respondentRole === roleFilter);
-  }, [responses, roleFilter]);
-
-  const parentCount = useMemo(
-    () => responses.filter((r) => r.respondentRole === 'parent').length,
-    [responses]
-  );
-  const studentCount = useMemo(
-    () => responses.filter((r) => r.respondentRole === 'student').length,
-    [responses]
-  );
 
   return (
     <div dir="rtl" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -208,10 +439,10 @@ export default function ExcellenceSurveyManager({
           </div>
           <div>
             <h2 style={{ margin: 0, fontSize: '1.3rem', color: 'var(--color-primary-dark)' }}>
-              إدارة استبيان التميز المدرسي
+              إدارة الاستبيانات والأرشيف المدرسي
             </h2>
             <p style={{ margin: '2px 0 0 0', fontSize: '0.86rem', color: '#64748b' }}>
-              {schoolName} • تخصيص الأسئلة لولي الأمر والطالب ومتابعة النتائج
+              {schoolName} • تخصيص الاستبيانات لأولياء الأمور والطلاب والمعلمين والكادر والإدارة وحفظها في الأرشيف
             </p>
           </div>
         </div>
@@ -223,7 +454,7 @@ export default function ExcellenceSurveyManager({
             className={activeSubTab === 'builder' ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm'}
           >
             <Edit3 size={16} />
-            <span>تخصيص عناصر الاستبيان</span>
+            <span>إعداد الاستبيان الحالي</span>
           </button>
           <button
             type="button"
@@ -231,7 +462,23 @@ export default function ExcellenceSurveyManager({
             className={activeSubTab === 'results' ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm'}
           >
             <BarChart3 size={16} />
-            <span>النتائج ({responses.length})</span>
+            <span>النتائج الحالية ({responses.length})</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveSubTab('archive')}
+            className={activeSubTab === 'archive' ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm'}
+          >
+            <FolderArchive size={16} />
+            <span>أرشيف الاستبيانات ({archives.length})</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveSubTab('participate')}
+            className={activeSubTab === 'participate' ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm'}
+          >
+            <ClipboardList size={16} />
+            <span>المشاركة في الاستبيان</span>
           </button>
         </div>
       </div>
@@ -329,7 +576,7 @@ export default function ExcellenceSurveyManager({
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap' }}>
                     <span style={{ fontWeight: 800, color: 'var(--color-primary-dark)', fontSize: '0.88rem' }}>
-                      سؤال #{idx + 1} • {TYPE_LABELS[q.type] || q.type} • {AUDIENCE_LABELS[q.targetAudience] || q.targetAudience}
+                      سؤال #{idx + 1} • {TYPE_LABELS[q.type] || q.type} • {SURVEY_AUDIENCE_LABELS[q.targetAudience] || q.targetAudience}
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <button
@@ -392,9 +639,9 @@ export default function ExcellenceSurveyManager({
                       onChange={(e) => updateQuestion(q.id, { targetAudience: e.target.value })}
                       style={{ padding: '6px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }}
                     >
-                      <option value="all">أولياء الأمور والطلاب</option>
-                      <option value="parent">أولياء الأمور فقط</option>
-                      <option value="student">الطلاب فقط</option>
+                      {SURVEY_AUDIENCE_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                      ))}
                     </select>
 
                     <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
@@ -469,9 +716,9 @@ export default function ExcellenceSurveyManager({
                   onChange={(e) => setNewQAudience(e.target.value)}
                   style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid #cbd5e1', fontFamily: 'inherit', background: '#fff' }}
                 >
-                  <option value="all">أولياء الأمور والطلاب</option>
-                  <option value="parent">أولياء الأمور فقط</option>
-                  <option value="student">الطلاب فقط</option>
+                  {SURVEY_AUDIENCE_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                  ))}
                 </select>
               </div>
 
@@ -503,7 +750,17 @@ export default function ExcellenceSurveyManager({
               </div>
             )}
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '6px', borderTop: '1px solid #e2e8f0' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', paddingTop: '8px', borderTop: '1px solid #e2e8f0' }}>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <button type="button" onClick={() => handleArchiveSurvey(false)} disabled={archiving} className="btn btn-secondary btn-sm">
+                  <Archive size={16} />
+                  <span>{archiving ? 'جاري الأرشفة...' : 'حفظ نسخة في الأرشيف'}</span>
+                </button>
+                <button type="button" onClick={() => handleArchiveSurvey(true)} disabled={archiving} className="btn btn-secondary btn-sm">
+                  <PlusCircle size={16} />
+                  <span>أرشفة وبدء استبيان جديد</span>
+                </button>
+              </div>
               <button type="button" onClick={() => handleSaveConfig()} disabled={saving} className="btn btn-primary">
                 <Save size={18} />
                 <span>{saving ? 'جاري الحفظ...' : 'حفظ واعتماد الاستبيان النهائي'}</span>
@@ -511,103 +768,135 @@ export default function ExcellenceSurveyManager({
             </div>
           </div>
         </div>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          {/* Summary Stats */}
-          <div className="excellence-stats-grid">
-            <div className="glass-panel" style={{ padding: '16px 20px' }}>
-              <span style={{ fontSize: '0.82rem', color: '#64748b', display: 'block' }}>إجمالي المشاركات</span>
-              <strong style={{ fontSize: '1.6rem', color: 'var(--color-primary-dark)' }}>{responses.length}</strong>
+      ) : activeSubTab === 'participate' ? (
+        <ExcellenceSurveyModal
+          schoolId={schoolId}
+          schoolName={schoolName}
+          userData={userData}
+          userRole={userRole}
+          inline={true}
+        />
+      ) : activeSubTab === 'archive' ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div className="glass-panel" style={{ padding: '18px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+            <div>
+              <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--color-primary-dark)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <FolderArchive size={20} />
+                <span>أرشيف الاستبيانات المحفوظة ({archives.length})</span>
+              </h3>
+              <p style={{ margin: '4px 0 0 0', fontSize: '0.84rem', color: '#64748b' }}>
+                يتم حفظ كل استبيان مع أسئلته ونتائجه وتفاصيل المشاركين للرجوع إليها في أي وقت.
+              </p>
             </div>
-            <div className="glass-panel" style={{ padding: '16px 20px' }}>
-              <span style={{ fontSize: '0.82rem', color: '#64748b', display: 'block' }}>أولياء الأمور</span>
-              <strong style={{ fontSize: '1.6rem', color: '#0284c7' }}>{parentCount}</strong>
-            </div>
-            <div className="glass-panel" style={{ padding: '16px 20px' }}>
-              <span style={{ fontSize: '0.82rem', color: '#64748b', display: 'block' }}>الطلاب</span>
-              <strong style={{ fontSize: '1.6rem', color: '#16a34a' }}>{studentCount}</strong>
-            </div>
-            <div className="glass-panel" style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Users size={20} color="var(--color-primary-dark)" />
-              <select
-                value={roleFilter}
-                onChange={(e) => setRoleFilter(e.target.value)}
-                style={{ width: '100%', padding: '8px', borderRadius: '8px', border: '1px solid #cbd5e1', fontFamily: 'inherit', fontWeight: 700 }}
-              >
-                <option value="all">عرض: جميع الفئات</option>
-                <option value="parent">عرض: أولياء الأمور فقط</option>
-                <option value="student">عرض: الطلاب فقط</option>
-              </select>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <button type="button" onClick={() => handleArchiveSurvey(false)} disabled={archiving} className="btn btn-secondary btn-sm">
+                <Archive size={15} />
+                <span>حفظ الاستبيان الحالي في الأرشيف</span>
+              </button>
+              <button type="button" onClick={() => handleArchiveSurvey(true)} disabled={archiving} className="btn btn-primary btn-sm">
+                <PlusCircle size={15} />
+                <span>أرشفة الحالي وبدء جديد</span>
+              </button>
             </div>
           </div>
 
-          {filteredResponses.length === 0 ? (
-            <div className="glass-panel" style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>
-              لا توجد مشاركات مسجلة في الاستبيان لهذه الفئة حتى الآن.
+          {archives.length === 0 ? (
+            <div className="glass-panel" style={{ padding: '42px 24px', textAlign: 'center', color: '#64748b' }}>
+              لا توجد استبيانات مؤرشفة بعد. يمكنك حفظ الاستبيان الحالي في الأرشيف من الأزرار أعلاه.
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              {(config.questions || []).map((q, idx) => {
-                const relevantAnswers = filteredResponses
-                  .map((r) => ({ resp: r, val: r.answers?.[q.id] }))
-                  .filter((item) => item.val !== undefined && item.val !== null && String(item.val).trim() !== '');
-
-                return (
-                  <div key={q.id} className="glass-panel" style={{ padding: '18px 22px', background: '#fff' }}>
-                    <h4 style={{ margin: '0 0 10px 0', color: '#0f172a', fontSize: '0.98rem' }}>
-                      {idx + 1}. {q.text}
-                    </h4>
-
-                    {q.type === 'rating' && (() => {
-                      const nums = relevantAnswers.map((a) => Number(a.val)).filter((n) => !isNaN(n));
-                      const avg = nums.length > 0 ? (nums.reduce((s, n) => s + n, 0) / nums.length).toFixed(2) : '0';
-                      const pct = nums.length > 0 ? Math.round((Number(avg) / 5) * 100) : 0;
-                      return (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-                          <strong style={{ fontSize: '1.2rem', color: 'var(--color-primary-dark)' }}>{avg} / 5</strong>
-                          <div style={{ flex: 1, minWidth: '180px', height: '10px', background: '#e2e8f0', borderRadius: '999px', overflow: 'hidden' }}>
-                            <div style={{ width: `${pct}%`, height: '100%', background: 'linear-gradient(90deg, var(--color-primary), #16a34a)' }} />
-                          </div>
-                          <span style={{ fontSize: '0.82rem', color: '#64748b' }}>({nums.length} تقييم • {pct}%)</span>
-                        </div>
-                      );
-                    })()}
-
-                    {q.type === 'choice' && (
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                        {(q.options || []).map((opt) => {
-                          const cnt = relevantAnswers.filter((a) => a.val === opt).length;
-                          const pct = relevantAnswers.length > 0 ? Math.round((cnt / relevantAnswers.length) * 100) : 0;
-                          return (
-                            <div key={opt} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '8px 14px', fontSize: '0.86rem' }}>
-                              <strong>{opt}:</strong> {cnt} ({pct}%)
-                            </div>
-                          );
-                        })}
+            archives.map((arch) => {
+              const isExpanded = expandedArchiveId === arch.id;
+              const counts = arch.roleCounts || computeRoleCounts(arch.responses);
+              return (
+                <div key={arch.id} className="glass-panel" style={{ padding: '20px 22px', background: '#fff', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+                    <div>
+                      <h4 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--color-primary-dark)' }}>
+                        {arch.title}
+                      </h4>
+                      <div style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '4px' }}>
+                        تاريخ الأرشفة: {arch.archivedAt ? new Date(arch.archivedAt).toLocaleString('ar-SA') : '—'} • بواسطة: {arch.archivedBy || 'الإدارة'} • الأسئلة: {(arch.questions || []).length}
                       </div>
-                    )}
-
-                    {q.type === 'text' && (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '240px', overflowY: 'auto' }}>
-                        {relevantAnswers.length === 0 ? (
-                          <span style={{ fontSize: '0.84rem', color: '#94a3b8' }}>لا توجد إجابات نصية بعد.</span>
-                        ) : (
-                          relevantAnswers.map((a) => (
-                            <div key={a.resp.id} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '10px 12px', fontSize: '0.88rem' }}>
-                              <div style={{ fontSize: '0.76rem', color: '#64748b', marginBottom: '4px' }}>
-                                <strong>{a.resp.respondentName}</strong> ({a.resp.respondentRole === 'student' ? 'طالب' : 'ولي أمر'})
-                              </div>
-                              <div>{a.val}</div>
-                            </div>
-                          ))
-                        )}
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px', fontSize: '0.8rem', fontWeight: 700 }}>
+                        <span style={{ background: '#f1f5f9', padding: '4px 10px', borderRadius: '8px', color: '#0f172a' }}>الإجمالي: {arch.totalResponses ?? (arch.responses || []).length}</span>
+                        <span style={{ background: 'rgba(2,132,199,0.1)', padding: '4px 10px', borderRadius: '8px', color: '#0284c7' }}>أولياء الأمور: {counts.parent || 0}</span>
+                        <span style={{ background: 'rgba(22,163,74,0.1)', padding: '4px 10px', borderRadius: '8px', color: '#16a34a' }}>الطلاب: {counts.student || 0}</span>
+                        <span style={{ background: 'rgba(124,58,237,0.1)', padding: '4px 10px', borderRadius: '8px', color: '#7c3aed' }}>المعلمون: {counts.teacher || 0}</span>
+                        <span style={{ background: 'rgba(217,119,6,0.1)', padding: '4px 10px', borderRadius: '8px', color: '#d97706' }}>الكادر: {counts.staff || 0}</span>
+                        <span style={{ background: 'rgba(220,38,38,0.1)', padding: '4px 10px', borderRadius: '8px', color: '#dc2626' }}>الإدارة: {counts.admin || 0}</span>
                       </div>
-                    )}
+                    </div>
+
+                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setArchiveRoleFilter('all');
+                          setExpandedArchiveId(isExpanded ? null : arch.id);
+                        }}
+                        className="btn btn-primary btn-sm"
+                      >
+                        {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                        <span>{isExpanded ? 'إخفاء النتائج' : 'عرض النتائج والتفاصيل'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRestoreArchivedQuestions(arch)}
+                        className="btn btn-secondary btn-sm"
+                      >
+                        <RotateCcw size={15} />
+                        <span>إعادة استخدام الأسئلة</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteArchive(arch)}
+                        style={{ padding: '6px 10px', borderRadius: '10px', border: '1px solid #fecaca', background: '#fef2f2', color: '#dc2626', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px', fontFamily: 'inherit', fontWeight: 700, fontSize: '0.82rem' }}
+                      >
+                        <Trash2 size={15} />
+                        <span>حذف</span>
+                      </button>
+                    </div>
                   </div>
-                );
-              })}
-            </div>
+
+                  {isExpanded && (
+                    <div style={{ paddingTop: '14px', borderTop: '1px solid #e2e8f0' }}>
+                      <SurveyResultsPanel
+                        questions={arch.questions || []}
+                        responses={arch.responses || []}
+                        roleFilter={archiveRoleFilter}
+                        onRoleFilterChange={setArchiveRoleFilter}
+                      />
+                    </div>
+                  )}
+                </div>
+              );
+            })
           )}
+        </div>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div className="glass-panel" style={{ padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+            <span style={{ fontWeight: 700, color: 'var(--color-primary-dark)', fontSize: '0.94rem' }}>
+              نتائج الاستبيان النشط: {config.title}
+            </span>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <button type="button" onClick={() => handleArchiveSurvey(false)} disabled={archiving} className="btn btn-secondary btn-sm">
+                <Archive size={15} />
+                <span>حفظ نسخة في الأرشيف</span>
+              </button>
+              <button type="button" onClick={() => handleArchiveSurvey(true)} disabled={archiving} className="btn btn-primary btn-sm">
+                <PlusCircle size={15} />
+                <span>أرشفة وبدء استبيان جديد</span>
+              </button>
+            </div>
+          </div>
+          <SurveyResultsPanel
+            questions={config.questions || []}
+            responses={responses}
+            roleFilter={roleFilter}
+            onRoleFilterChange={setRoleFilter}
+          />
         </div>
       )}
     </div>
