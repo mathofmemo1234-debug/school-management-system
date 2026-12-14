@@ -56,8 +56,13 @@ export const ROLE_PRESETS = [
   }
 ];
 
-export default function ManageStaff({ schoolId }) {
+export default function ManageStaff({ schoolId, excellenceOnly = false }) {
   const { t } = useLanguage();
+  const visiblePermissions = React.useMemo(() => {
+    if (!excellenceOnly) return ALL_PERMISSIONS;
+    return ALL_PERMISSIONS.filter(p => ['excellence', 'teachers', 'students'].includes(p.id));
+  }, [excellenceOnly]);
+  const visiblePermIds = React.useMemo(() => new Set(visiblePermissions.map(p => p.id)), [visiblePermissions]);
   const [staffList, setStaffList] = useState([]);
   const [activeFilter, setActiveFilter] = useState('all'); // 'all' | 'deputy' | 'counselor' | 'activity' | 'supervisor' | 'custom'
   
@@ -76,7 +81,11 @@ export default function ManageStaff({ schoolId }) {
   const [nationality, setNationality] = useState('سعودي');
   const [selectedPresetIndex, setSelectedPresetIndex] = useState(0);
   const [customRoleTitle, setCustomRoleTitle] = useState('');
-  const [selectedPermissions, setSelectedPermissions] = useState(ROLE_PRESETS[0].defaultPermissions);
+  const [selectedPermissions, setSelectedPermissions] = useState(() =>
+    excellenceOnly
+      ? ROLE_PRESETS[0].defaultPermissions.filter(id => ['excellence', 'teachers', 'students'].includes(id))
+      : ROLE_PRESETS[0].defaultPermissions
+  );
   const [whatsapp, setWhatsapp] = useState('');
   const [bulkData, setBulkData] = useState('');
 
@@ -137,7 +146,7 @@ export default function ManageStaff({ schoolId }) {
     setSelectedPresetIndex(idx);
     const preset = ROLE_PRESETS[idx];
     if (preset.category !== 'custom') {
-      setSelectedPermissions([...preset.defaultPermissions]);
+      setSelectedPermissions(excellenceOnly ? preset.defaultPermissions.filter(id => visiblePermIds.has(id)) : [...preset.defaultPermissions]);
       setCustomRoleTitle('');
     } else {
       setCustomRoleTitle('');
@@ -588,7 +597,8 @@ export default function ManageStaff({ schoolId }) {
                       <span style={{ fontSize: '11px', color: '#94a3b8', background: '#f1f5f9', padding: '2px 8px', borderRadius: '8px' }}>بدون صلاحيات</span>
                     ) : (
                       userPerms.map(pId => {
-                        const permObj = ALL_PERMISSIONS.find(p => p.id === pId);
+                        const permObj = visiblePermissions.find(p => p.id === pId) || (!excellenceOnly ? ALL_PERMISSIONS.find(p => p.id === pId) : null);
+                        if (excellenceOnly && !permObj) return null;
                         return (
                           <span key={pId} style={{
                             fontSize: '11px',
@@ -611,6 +621,7 @@ export default function ManageStaff({ schoolId }) {
 
                 {/* Actions */}
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                  {!excellenceOnly && (
                   <button
                     onClick={() => setPrintingLetterStaff(staff)}
                     className="btn"
@@ -631,6 +642,7 @@ export default function ManageStaff({ schoolId }) {
                   >
                     <FileText size={15} /> خطاب تعريف
                   </button>
+                  )}
 
                   <button
                     onClick={() => setPrintingPortfolioStaff(staff)}
@@ -757,7 +769,7 @@ export default function ManageStaff({ schoolId }) {
                   <div style={{ display: 'flex', gap: '6px' }}>
                     <button
                       type="button"
-                      onClick={() => setSelectedPermissions(ALL_PERMISSIONS.map(p => p.id))}
+                      onClick={() => setSelectedPermissions(visiblePermissions.map(p => p.id))}
                       style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '6px', background: '#e0f2fe', color: '#0369a1', border: '1px solid #bae6fd', cursor: 'pointer' }}
                     >
                       توسيع (منح الكل)
@@ -773,7 +785,7 @@ export default function ManageStaff({ schoolId }) {
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
-                  {ALL_PERMISSIONS.map(perm => {
+                  {visiblePermissions.map(perm => {
                     const isChecked = selectedPermissions.includes(perm.id);
                     return (
                       <div
@@ -834,7 +846,7 @@ export default function ManageStaff({ schoolId }) {
                 background: (editingPermissionsStaff.permissions || []).length > 0 ? '#dcfce7' : '#fee2e2',
                 color: (editingPermissionsStaff.permissions || []).length > 0 ? '#166534' : '#991b1b'
               }}>
-                الصلاحيات المفعلة: {(editingPermissionsStaff.permissions || []).length} من {ALL_PERMISSIONS.length}
+                الصلاحيات المفعلة: {(editingPermissionsStaff.permissions || []).filter(id => visiblePermIds.has(id)).length} من {visiblePermissions.length}
               </span>
             </div>
 
@@ -844,7 +856,7 @@ export default function ManageStaff({ schoolId }) {
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 <button
                   type="button"
-                  onClick={() => setEditingPermissionsStaff({ ...editingPermissionsStaff, permissions: ALL_PERMISSIONS.map(p => p.id) })}
+                  onClick={() => setEditingPermissionsStaff({ ...editingPermissionsStaff, permissions: visiblePermissions.map(p => p.id) })}
                   style={{
                     padding: '6px 12px',
                     borderRadius: '8px',
@@ -883,7 +895,7 @@ export default function ManageStaff({ schoolId }) {
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => setEditingPermissionsStaff({ ...editingPermissionsStaff, permissions: [...p.defaultPermissions] })}
+                    onClick={() => setEditingPermissionsStaff({ ...editingPermissionsStaff, permissions: excellenceOnly ? p.defaultPermissions.filter(id => visiblePermIds.has(id)) : [...p.defaultPermissions] })}
                     style={{
                       fontSize: '11px',
                       padding: '3px 8px',
@@ -902,7 +914,7 @@ export default function ManageStaff({ schoolId }) {
 
             {/* Granular Permission Toggles */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px', marginBottom: '20px' }}>
-              {ALL_PERMISSIONS.map(perm => {
+              {visiblePermissions.map(perm => {
                 const isChecked = (editingPermissionsStaff.permissions || []).includes(perm.id);
                 return (
                   <div

@@ -1056,7 +1056,6 @@ function AdminPortfoliosHub({ schoolId, onSelectUser }) {
         </div>
 
         {/* Staff Metric */}
-        {!isExcellenceMode && (
         <div 
           onClick={() => setActiveTab('staff')}
           style={{
@@ -1081,7 +1080,6 @@ function AdminPortfoliosHub({ schoolId, onSelectUser }) {
             {staff.length > 0 ? `${Math.round((staffPortfoliosCount / staff.length) * 100)}% تم التوثيق` : 'لا يوجد كادر إداري'}
           </div>
         </div>
-        )}
 
         {/* Supervisors Metric */}
         {!isExcellenceMode && (
@@ -1175,48 +1173,46 @@ function AdminPortfoliosHub({ schoolId, onSelectUser }) {
                 <span>ملفات الطلاب ({students.length})</span>
               </button>
 
-              {!isExcellenceMode && (
-                <>
-                  <button
-                    onClick={() => { setActiveTab('staff'); setFilterClassOrSubj(''); }}
-                    style={{
-                      padding: '8px 16px',
-                      borderRadius: '10px',
-                      border: 'none',
-                      background: activeTab === 'staff' ? '#0e7490' : '#f1f5f9',
-                      color: activeTab === 'staff' ? '#ffffff' : '#334155',
-                      fontWeight: 'bold',
-                      fontSize: '0.9rem',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px'
-                    }}
-                  >
-                    <Briefcase size={16} />
-                    <span>الكادر الإداري ({staff.length})</span>
-                  </button>
+              <button
+                onClick={() => { setActiveTab('staff'); setFilterClassOrSubj(''); }}
+                style={{
+                  padding: '8px 16px',
+                  borderRadius: '10px',
+                  border: 'none',
+                  background: activeTab === 'staff' ? '#0e7490' : '#f1f5f9',
+                  color: activeTab === 'staff' ? '#ffffff' : '#334155',
+                  fontWeight: 'bold',
+                  fontSize: '0.9rem',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                <Briefcase size={16} />
+                <span>الكادر الإداري ({staff.length})</span>
+              </button>
 
-                  <button
-                    onClick={() => { setActiveTab('supervisors'); setFilterClassOrSubj(''); }}
-                    style={{
-                      padding: '8px 16px',
-                      borderRadius: '10px',
-                      border: 'none',
-                      background: activeTab === 'supervisors' ? '#0e7490' : '#f1f5f9',
-                      color: activeTab === 'supervisors' ? '#ffffff' : '#334155',
-                      fontWeight: 'bold',
-                      fontSize: '0.9rem',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px'
-                    }}
-                  >
-                    <ShieldCheck size={16} />
-                    <span>المشرفين التربويين ({supervisors.length})</span>
-                  </button>
-                </>
+              {!isExcellenceMode && (
+                <button
+                  onClick={() => { setActiveTab('supervisors'); setFilterClassOrSubj(''); }}
+                  style={{
+                    padding: '8px 16px',
+                    borderRadius: '10px',
+                    border: 'none',
+                    background: activeTab === 'supervisors' ? '#0e7490' : '#f1f5f9',
+                    color: activeTab === 'supervisors' ? '#ffffff' : '#334155',
+                    fontWeight: 'bold',
+                    fontSize: '0.9rem',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px'
+                  }}
+                >
+                  <ShieldCheck size={16} />
+                  <span>المشرفين التربويين ({supervisors.length})</span>
+                </button>
               )}
             </div>
 

@@ -8,6 +8,7 @@ import SchoolExcellenceDashboard from './SchoolExcellenceDashboard';
 import AchievementPortfolioPage from './AchievementPortfolioPage';
 import ManageTeachers from '../components/ManageTeachers';
 import ManageStudents from '../components/ManageStudents';
+import ManageStaff from './ManageStaff';
 import ExcellenceSurveyModal from '../components/ExcellenceSurveyModal';
 import ExcellenceSurveyManager from '../components/ExcellenceSurveyManager';
 import StudentExcellenceFile from '../components/StudentExcellenceFile';
@@ -44,7 +45,7 @@ export default function ExcellencePortal() {
 
   // Strictly ONLY: 'indicators' (خطة التميز) | 'management' (إدارة المعلمين والطلاب) | 'portfolios' (ملفات الإنجاز وتميز الطلاب) | 'survey_admin' (الاستبيان)
   const [activeSection, setActiveSection] = useState('indicators');
-  const [managementSubTab, setManagementSubTab] = useState('teachers'); // 'teachers' | 'students'
+  const [managementSubTab, setManagementSubTab] = useState('teachers'); // 'teachers' | 'staff' | 'students'
   const [portfoliosSubTab, setPortfoliosSubTab] = useState('electronic'); // 'electronic' | 'student_excellence'
   const [familyTab, setFamilyTab] = useState(() => (userRole === 'student' ? 'student_file' : 'survey'));
   const [showSurveyModal, setShowSurveyModal] = useState(false);
@@ -210,7 +211,7 @@ export default function ExcellencePortal() {
                   style={navButtonStyle(activeSection === 'management')}
                 >
                   <Users size={16} />
-                  <span>إدارة المعلمين والطلاب</span>
+                  <span>المعلمون والكادر والطلاب</span>
                 </button>
               )}
 
@@ -431,10 +432,10 @@ export default function ExcellencePortal() {
                 <Users size={22} color="var(--color-primary-dark)" />
                 <div>
                   <strong style={{ color: 'var(--color-primary-dark)', fontSize: '1.05rem', display: 'block' }}>
-                    إدارة المعلمين والطلاب وصلاحيات التميز
+                    إدارة المعلمين والكادر الإداري والطلاب
                   </strong>
                   <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
-                    إضافة وتعديل وحذف المعلمين والطلاب وتعيين صلاحيات خطة التميز
+                    إضافة وتعديل وحذف المعلمين والكادر الإداري والطلاب وتعيين صلاحيات التميز
                   </span>
                 </div>
               </div>
@@ -450,6 +451,14 @@ export default function ExcellencePortal() {
                 </button>
                 <button
                   type="button"
+                  onClick={() => setManagementSubTab('staff')}
+                  className={managementSubTab === 'staff' ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm'}
+                >
+                  <Briefcase size={16} />
+                  <span>الكادر الإداري</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => setManagementSubTab('students')}
                   className={managementSubTab === 'students' ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm'}
                 >
@@ -461,6 +470,8 @@ export default function ExcellencePortal() {
 
             {managementSubTab === 'teachers' ? (
               <ManageTeachers schoolId={activeSchoolId} showExcellencePermissions={true} excellenceOnly={true} />
+            ) : managementSubTab === 'staff' ? (
+              <ManageStaff schoolId={activeSchoolId} excellenceOnly={true} />
             ) : (
               <ManageStudents
                 schoolId={activeSchoolId}
