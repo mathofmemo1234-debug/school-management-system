@@ -12,6 +12,7 @@ import ManageStaff from './ManageStaff';
 import ManageTeachers from '../components/ManageTeachers';
 import ExcellenceSurveyModal from '../components/ExcellenceSurveyModal';
 import ExcellenceSurveyManager from '../components/ExcellenceSurveyManager';
+import StudentExcellenceFile from '../components/StudentExcellenceFile';
 import {
   Award,
   ClipboardList,
@@ -24,7 +25,8 @@ import {
   Layers,
   Users,
   Briefcase,
-  ShieldCheck
+  ShieldCheck,
+  GraduationCap
 } from 'lucide-react';
 
 const ROLE_LABELS = {
@@ -44,8 +46,10 @@ export default function ExcellencePortal() {
   const isAdmin = userRole === 'admin' || userRole === 'superadmin';
   const isParentOrStudent = userRole === 'parent' || userRole === 'student';
 
-  // Top-level sections: 'indicators' | 'portfolios' | 'initiatives' | 'staff_management' | 'survey_admin'
+  // Top-level sections: 'indicators' | 'portfolios' | 'student_excellence' | 'initiatives' | 'staff_management' | 'survey_admin'
   const [activeSection, setActiveSection] = useState('indicators');
+  // Student / Parent portal view tab: 'survey' | 'student_file'
+  const [familyTab, setFamilyTab] = useState(() => (userRole === 'student' ? 'student_file' : 'survey'));
   // Sub-tab inside staff_management: 'teachers' | 'staff'
   const [staffSubTab, setStaffSubTab] = useState('teachers');
   const [showSurveyModal, setShowSurveyModal] = useState(false);
@@ -171,8 +175,29 @@ export default function ExcellencePortal() {
             </div>
           </div>
 
-          {/* Section Switcher (Only Excellence, Portfolios, Teacher/Staff Permissions & Survey) */}
-          {!isParentOrStudent && (
+          {/* Section Switcher (Only Excellence, Portfolios, Student Excellence, Teacher/Staff Permissions & Survey) */}
+          {isParentOrStudent ? (
+            <nav style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', background: 'rgba(99, 178, 198, 0.08)', padding: '5px', borderRadius: '14px', border: '1px solid rgba(99, 178, 198, 0.2)' }}>
+              {(userRole === 'student' || userData?.studentNationalId) && (
+                <button
+                  type="button"
+                  onClick={() => setFamilyTab('student_file')}
+                  style={navButtonStyle(familyTab === 'student_file')}
+                >
+                  <GraduationCap size={16} />
+                  <span>{userRole === 'student' ? 'ملف تميزي وإنجازاتي' : 'ملف تميز الطالب'}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setFamilyTab('survey')}
+                style={navButtonStyle(familyTab === 'survey')}
+              >
+                <ClipboardList size={16} />
+                <span>الاستبيان المدرسي</span>
+              </button>
+            </nav>
+          ) : (
             <nav style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', background: 'rgba(99, 178, 198, 0.08)', padding: '5px', borderRadius: '14px', border: '1px solid rgba(99, 178, 198, 0.2)' }}>
               <button
                 type="button"
@@ -181,6 +206,15 @@ export default function ExcellencePortal() {
               >
                 <Award size={16} />
                 <span>مؤشرات التميز</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveSection('student_excellence')}
+                style={navButtonStyle(activeSection === 'student_excellence')}
+              >
+                <GraduationCap size={16} />
+                <span>تميز الطلاب</span>
               </button>
 
               <button
@@ -284,12 +318,12 @@ export default function ExcellencePortal() {
       {/* Main Content */}
       <main className="excellence-container" style={{ flex: 1 }}>
         {isParentOrStudent ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', maxWidth: '1050px', margin: '0 auto' }}>
-            {/* Welcome & Prominent Survey CTA Card */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', maxWidth: '1120px', margin: '0 auto' }}>
+            {/* Welcome & Quick Action Buttons */}
             <div
               className="glass-panel"
               style={{
-                padding: '30px',
+                padding: '28px',
                 background: 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(240, 249, 255, 0.92))',
                 border: '1px solid rgba(99, 178, 198, 0.35)',
                 display: 'flex',
@@ -302,77 +336,98 @@ export default function ExcellencePortal() {
               <div style={{ flex: '1 1 420px' }}>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(99, 178, 198, 0.14)', color: 'var(--color-primary-dark)', padding: '5px 12px', borderRadius: '999px', fontSize: '0.8rem', fontWeight: 800, marginBottom: '12px' }}>
                   <Sparkles size={15} />
-                  <span>بوابة التميز المدرسي — مشاركة {userRole === 'student' ? 'الطالب' : 'ولي الأمر'}</span>
+                  <span>بوابة التميز المدرسي — {userRole === 'student' ? 'الطالب' : 'ولي الأمر'}</span>
                 </div>
-                <h1 style={{ margin: '0 0 8px 0', fontSize: '1.6rem', color: 'var(--color-primary-dark)' }}>
+                <h1 style={{ margin: '0 0 8px 0', fontSize: '1.55rem', color: 'var(--color-primary-dark)' }}>
                   أهلاً بك، {userData?.name || (userRole === 'student' ? 'طالبنا المتميز' : 'ولي الأمر الكريم')}
                 </h1>
-                <p style={{ margin: 0, fontSize: '0.96rem', color: '#475569', lineHeight: 1.7 }}>
-                  مشاركتك في استبيان التميز المدرسي تساعد إدارة المدرسة على تحسين جودة التعليم والبيئة المدرسية والارتقاء بمستوى الخدمات المقدمة لأبنائنا.
+                <p style={{ margin: 0, fontSize: '0.95rem', color: '#475569', lineHeight: 1.7 }}>
+                  {userRole === 'student'
+                    ? 'يمكنك هنا توثيق إنجازاتك وشهاداتك في ملف التميز الطلابي والمشاركة في استبيان التميز المدرسي.'
+                    : 'مشاركتك في استبيان التميز المدرسي تساعد إدارة المدرسة على تطوير جودة التعليم والبيئة المدرسية.'}
                 </p>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'stretch', minWidth: '240px' }}>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+                {(userRole === 'student' || userData?.studentNationalId) && (
+                  <button
+                    type="button"
+                    onClick={() => setFamilyTab('student_file')}
+                    className={familyTab === 'student_file' ? 'btn btn-primary' : 'btn btn-secondary'}
+                    style={{ borderRadius: '14px' }}
+                  >
+                    <GraduationCap size={20} />
+                    <span>{userRole === 'student' ? 'ملف تميزي وإنجازاتي' : 'ملف تميز الطالب'}</span>
+                  </button>
+                )}
+
                 <button
                   type="button"
                   onClick={() => setShowSurveyModal(true)}
                   className="btn btn-primary"
                   style={{
-                    padding: '15px 24px',
-                    fontSize: '1.05rem',
                     borderRadius: '14px',
-                    boxShadow: '0 10px 25px rgba(74, 147, 166, 0.3)'
+                    boxShadow: '0 10px 25px rgba(74, 147, 166, 0.28)'
                   }}
                 >
-                  <ClipboardList size={22} />
+                  <ClipboardList size={20} />
                   <span>الاستبيان المدرسي</span>
                 </button>
-                <span style={{ fontSize: '0.78rem', color: '#64748b', textAlign: 'center' }}>
-                  اضغط على الزر لفتح وتعبئة الاستبيان
-                </span>
               </div>
             </div>
 
-            <ExcellenceSurveyModal
-              schoolId={activeSchoolId}
-              schoolName={activeSchoolName}
-              userData={userData}
-              userRole={userRole}
-              inline={true}
-            />
+            {familyTab === 'student_file' && (userRole === 'student' || userData?.studentNationalId) ? (
+              <StudentExcellenceFile
+                schoolId={activeSchoolId}
+                schoolName={activeSchoolName}
+                userData={userData}
+                userRole={userRole}
+                readOnly={userRole === 'parent'}
+              />
+            ) : (
+              <>
+                <ExcellenceSurveyModal
+                  schoolId={activeSchoolId}
+                  schoolName={activeSchoolName}
+                  userData={userData}
+                  userRole={userRole}
+                  inline={true}
+                />
 
-            <div className="glass-panel" style={{ padding: '24px 28px', background: 'rgba(255,255,255,0.88)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-                <Layers size={20} color="var(--color-primary-dark)" />
-                <h2 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--color-primary-dark)' }}>
-                  مجالات التميز المدرسي المعتمدة في {activeSchoolName}
-                </h2>
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-                {excellenceData.map((domain) => (
-                  <div
-                    key={domain.id}
-                    style={{
-                      background: '#f8fafc',
-                      border: '1px solid #e2e8f0',
-                      borderRadius: '14px',
-                      padding: '16px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '8px'
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--color-primary-dark)', fontWeight: 800, fontSize: '0.94rem' }}>
-                      <CheckCircle2 size={17} color="#16a34a" />
-                      <span>{domain.title}</span>
-                    </div>
-                    <p style={{ margin: 0, fontSize: '0.83rem', color: '#64748b', lineHeight: 1.6 }}>
-                      {domain.description}
-                    </p>
+                <div className="glass-panel" style={{ padding: '24px 28px', background: 'rgba(255,255,255,0.88)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+                    <Layers size={20} color="var(--color-primary-dark)" />
+                    <h2 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--color-primary-dark)' }}>
+                      مجالات التميز المدرسي المعتمدة في {activeSchoolName}
+                    </h2>
                   </div>
-                ))}
-              </div>
-            </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+                    {excellenceData.map((domain) => (
+                      <div
+                        key={domain.id}
+                        style={{
+                          background: '#f8fafc',
+                          border: '1px solid #e2e8f0',
+                          borderRadius: '14px',
+                          padding: '16px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '8px'
+                        }}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--color-primary-dark)', fontWeight: 800, fontSize: '0.94rem' }}>
+                          <CheckCircle2 size={17} color="#16a34a" />
+                          <span>{domain.title}</span>
+                        </div>
+                        <p style={{ margin: 0, fontSize: '0.83rem', color: '#64748b', lineHeight: 1.6 }}>
+                          {domain.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
 
             {showSurveyModal && (
               <ExcellenceSurveyModal
@@ -385,6 +440,13 @@ export default function ExcellencePortal() {
               />
             )}
           </div>
+        ) : activeSection === 'student_excellence' ? (
+          <StudentExcellenceFile
+            schoolId={activeSchoolId}
+            schoolName={activeSchoolName}
+            userData={userData}
+            userRole={userRole}
+          />
         ) : activeSection === 'portfolios' ? (
           <AchievementPortfolioPage overrideSchoolId={activeSchoolId} />
         ) : activeSection === 'staff_management' && isAdmin ? (
