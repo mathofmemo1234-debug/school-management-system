@@ -8,7 +8,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import SchoolExcellenceButton from '../components/SchoolExcellenceButton';
 import ExcellencePermissionsModal from '../components/ExcellencePermissionsModal';
 
-export default function AdminExcellence({ schoolId }) {
+export default function AdminExcellence({ schoolId, hideExternalButton = false }) {
   const { t } = useLanguage();
   const [files, setFiles] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -109,7 +109,7 @@ export default function AdminExcellence({ schoolId }) {
           </button>
 
           {/* School Excellence SPA Button */}
-          <SchoolExcellenceButton variant="gold" />
+          {!hideExternalButton && <SchoolExcellenceButton variant="gold" />}
         </div>
       </div>
 

@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:excellence": "vite --mode excellence",
     "build": "vite build",
+    "build:excellence": "vite build --mode excellence",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preview:excellence": "vite preview --mode excellence"
   },
   "dependencies": {
     "@azure/msal-browser": "^5.22.0",

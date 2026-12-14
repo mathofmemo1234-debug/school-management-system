@@ -870,3 +870,67 @@ body {
 .language-switcher-btn:hover .lang-globe-icon {
   transform: rotate(25deg);
 }
+
+/* ========================================================
+   🏆 Standalone School Excellence & Responsive Layout
+   ======================================================== */
+.excellence-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.excellence-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+}
+
+.excellence-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.excellence-workspace-grid {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.excellence-sidebar-panel {
+  position: sticky;
+  top: 86px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+
+.excellence-evidence-images-grid {
+  display: grid;
+  gap: 10px;
+}
+
+@media (max-width: 1080px) {
+  .excellence-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+  .excellence-sidebar-panel {
+    position: static;
+    max-height: 460px;
+  }
+  .excellence-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .excellence-container {
+    padding: 12px 12px 32px;
+  }
+  .excellence-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}

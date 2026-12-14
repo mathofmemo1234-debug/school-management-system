@@ -33,8 +33,11 @@ export default function ProtectedRoute({ children, allowedRole }) {
     return <Navigate to="/login" replace />;
   }
 
-  if (userRole !== allowedRole) {
-    return <Navigate to={`/${userRole}`} replace />;
+  if (allowedRole && allowedRole !== 'any') {
+    const allowedList = Array.isArray(allowedRole) ? allowedRole : [allowedRole];
+    if (!allowedList.includes(userRole)) {
+      return <Navigate to={`/${userRole}`} replace />;
+    }
   }
 
   return children;

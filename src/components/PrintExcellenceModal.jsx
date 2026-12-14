@@ -1,5 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { getFileData } from '../utils/fileStorageService';
 import { 
   Printer, 
   Download, 
@@ -26,6 +27,7 @@ import { SCHOOL_NAME } from '../data/excellenceData';
 export default function PrintExcellenceModal({
   excellenceData,
   evidences = {},
+  evidenceItemsByIndicator = {},
   schoolName = SCHOOL_NAME,
   userData = {},
   onClose
@@ -44,7 +46,9 @@ export default function PrintExcellenceModal({
   const [includeLinks, setIncludeLinks] = useState(true);
   const [includeStatsSummary, setIncludeStatsSummary] = useState(true);
   const [includeSignatures, setIncludeSignatures] = useState(true);
+  const [imageLayoutMode, setImageLayoutMode] = useState('auto'); // 'auto' | '2col' | '3col' | '4col'
   const [isLiveEditMode, setIsLiveEditMode] = useState(false);
+  const [resolvedImageSrcs, setResolvedImageSrcs] = useState({});
 
   // --- Search & Tab in Control Bar ---
   const [activeTab, setActiveTab] = useState('selection'); // 'selection' | 'settings'
@@ -101,12 +105,110 @@ export default function PrintExcellenceModal({
     setSelectedIndicatorIds(allIndicatorsList.filter(i => i.isReserve).map(i => i.id));
   };
 
+  // Helper to get normalized list of evidence items for any indicator
+  const getItemsForIndicator = (indicator) => {
+    const items = evidenceItemsByIndicator[indicator.id];
+    if (Array.isArray(items) && items.length > 0) {
+      return items;
+    }
+    const raw = evidenceOverrides[indicator.id] || evidences[indicator.id];
+    if (raw && (raw.description?.trim() || raw.fileName || raw.linkUrl || raw.fileUrl)) {
+      return [
+        {
+          id: '__legacy__',
+          title: '',
+          description: raw.description || '',
+          targetGroup: raw.targetGroup || '',
+          linkUrl: raw.linkUrl || '',
+          docDate: raw.docDate || '',
+          teacherName: raw.teacherName || '',
+          files: raw.fileName || raw.fileUrl || raw.fileData
+            ? [
+                {
+                  id: 'legacy_f1',
+                  fileName: raw.fileName || 'مرفق الشاهد',
+                  fileUrl: raw.fileUrl || '',
+                  fileData: raw.fileData || '',
+                  fileType: raw.fileType || 'document'
+                }
+              ]
+            : []
+        }
+      ];
+    }
+    return [];
+  };
+
+  // Resolve any image attachments that only have a fileUrl (#/file-viewer?id=...)
+  useEffect(() => {
+    if (!includeImages) return;
+    let cancelled = false;
+
+    const urlsToFetch = [];
+    Object.values(evidenceItemsByIndicator || {}).forEach((items) => {
+      (items || []).forEach((item) => {
+        (item.files || []).forEach((f) => {
+          if (f.fileType === 'image' && !f.fileData && f.fileUrl && !resolvedImageSrcs[f.fileUrl]) {
+            urlsToFetch.push(f.fileUrl);
+          }
+        });
+      });
+    });
+    Object.values(evidences || {}).forEach((ev) => {
+      if (ev?.fileType === 'image' && !ev.fileData && ev.fileUrl && !resolvedImageSrcs[ev.fileUrl]) {
+        urlsToFetch.push(ev.fileUrl);
+      }
+    });
+
+    const uniqueUrls = Array.from(new Set(urlsToFetch));
+    if (uniqueUrls.length === 0) return;
+
+    (async () => {
+      const nextMap = {};
+      for (const u of uniqueUrls) {
+        if (cancelled) return;
+        try {
+          const match = u.match(/id=([^&]+)/);
+          const fileId = match ? match[1] : u;
+          const data = await getFileData(fileId);
+          if (data?.dataUrl) {
+            nextMap[u] = data.dataUrl;
+          }
+        } catch (err) {
+          // ignore unresolvable legacy links
+        }
+      }
+      if (!cancelled && Object.keys(nextMap).length > 0) {
+        setResolvedImageSrcs((prev) => ({ ...prev, ...nextMap }));
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [includeImages, evidenceItemsByIndicator, evidences]);
+
+  const getAdaptiveGridConfig = (imgCount) => {
+    if (imageLayoutMode === '2col') return { cols: 2, height: '185px' };
+    if (imageLayoutMode === '3col') return { cols: 3, height: '150px' };
+    if (imageLayoutMode === '4col') return { cols: 4, height: '125px' };
+
+    if (imgCount <= 1) return { cols: 1, height: '260px' };
+    if (imgCount === 2) return { cols: 2, height: '190px' };
+    if (imgCount === 3) return { cols: 3, height: '155px' };
+    if (imgCount === 4) return { cols: 2, height: '175px' };
+    if (imgCount <= 6) return { cols: 3, height: '145px' };
+    if (imgCount <= 8) return { cols: 3, height: '130px' };
+    return { cols: 4, height: '118px' };
+  };
+
   const selectCompletedOnly = () => {
     setSelectedIndicatorIds(
       allIndicatorsList
         .filter(i => {
+          const items = getItemsForIndicator(i);
           const ev = evidenceOverrides[i.id] || evidences[i.id];
-          return Boolean((ev && (ev.isCompleted || ev.description?.trim() || ev.fileName || ev.linkUrl)) || i.defaultEvidence);
+          return items.length > 0 || Boolean((ev && (ev.isCompleted || ev.description?.trim() || ev.fileName || ev.linkUrl)) || i.defaultEvidence);
         })
         .map(i => i.id)
     );
@@ -144,8 +246,9 @@ export default function PrintExcellenceModal({
       const filteredCriteria = domain.criteria.map(crit => {
         const matchingIndicators = crit.indicators.filter(ind => {
           if (!selectedIndicatorIds.includes(ind.id)) return false;
+          const items = evidenceItemsByIndicator[ind.id] || [];
           const currentEvidence = evidenceOverrides[ind.id] || evidences[ind.id];
-          const hasEvidence = Boolean(currentEvidence && (currentEvidence.description?.trim() || currentEvidence.fileName || currentEvidence.linkUrl)) || Boolean(ind.defaultEvidence);
+          const hasEvidence = items.length > 0 || Boolean(currentEvidence && (currentEvidence.description?.trim() || currentEvidence.fileName || currentEvidence.linkUrl)) || Boolean(ind.defaultEvidence);
           if (!includeEmptyIndicators && !hasEvidence) return false;
           return true;
         });
@@ -173,13 +276,14 @@ export default function PrintExcellenceModal({
     filteredData.forEach(d => {
       d.criteria.forEach(c => {
         c.indicators.forEach(i => {
+          const items = evidenceItemsByIndicator[i.id] || [];
           const ev = evidenceOverrides[i.id] || evidences[i.id];
-          if ((ev && (ev.isCompleted || ev.description?.trim() || ev.fileName || ev.linkUrl)) || Boolean(i.defaultEvidence)) count++;
+          if (items.length > 0 || (ev && (ev.isCompleted || ev.description?.trim() || ev.fileName || ev.linkUrl)) || Boolean(i.defaultEvidence)) count++;
         });
       });
     });
     return count;
-  }, [filteredData, evidenceOverrides, evidences]);
+  }, [filteredData, evidenceOverrides, evidences, evidenceItemsByIndicator]);
 
   const handlePrint = () => {
     window.print();
@@ -695,6 +799,20 @@ export default function PrintExcellenceModal({
                 />
               </div>
 
+              <div>
+                <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '4px' }}>توزيع الصور عند الطباعة</label>
+                <select
+                  value={imageLayoutMode}
+                  onChange={e => setImageLayoutMode(e.target.value)}
+                  style={{ width: '100%', padding: '6px 10px', background: '#0f172a', border: '1px solid #475569', borderRadius: '6px', color: '#fff', fontSize: '0.8rem', fontFamily: 'inherit' }}
+                >
+                  <option value="auto">تلقائي ذكي (حسب عدد الصور)</option>
+                  <option value="2col">عمودان في كل صف (صورتان)</option>
+                  <option value="3col">3 أعمدة في كل صف</option>
+                  <option value="4col">4 أعمدة في كل صف</option>
+                </select>
+              </div>
+
               {/* Toggles */}
               <div style={{ gridColumn: '1 / -1', display: 'flex', gap: '14px', flexWrap: 'wrap', borderTop: '1px solid #334155', paddingTop: '8px' }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: '#cbd5e1', cursor: 'pointer' }}>
@@ -912,13 +1030,20 @@ export default function PrintExcellenceModal({
                         {/* Indicators Rows */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                           {criteria.indicators.map(indicator => {
+                            const items = getItemsForIndicator(indicator);
                             const rawEvidence = evidenceOverrides[indicator.id] || evidences[indicator.id] || {};
-                            const hasEvidence = Boolean(rawEvidence.description?.trim() || rawEvidence.fileName || rawEvidence.linkUrl || indicator.defaultEvidence);
+                            const hasDefaultOnly = items.length === 0 && Boolean(indicator.defaultEvidence);
+                            const hasEvidence = items.length > 0 || hasDefaultOnly;
+                            const totalImgsInIndicator = items.reduce(
+                              (sum, it) => sum + (it.files || []).filter(f => f.fileType === 'image').length,
+                              0
+                            );
+                            const keepSingleCardTogether = items.length <= 1 && totalImgsInIndicator <= 3;
 
                             return (
                               <div
                                 key={indicator.id}
-                                className="avoid-break"
+                                className={keepSingleCardTogether ? 'avoid-break' : undefined}
                                 style={{
                                   border: '1px solid #cbd5e1',
                                   borderRadius: '8px',
@@ -926,12 +1051,12 @@ export default function PrintExcellenceModal({
                                   background: hasEvidence ? '#ffffff' : '#f8fafc',
                                   display: 'flex',
                                   flexDirection: 'column',
-                                  gap: '8px'
+                                  gap: '10px'
                                 }}
                               >
                                 
                                 {/* Indicator Header */}
-                                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px' }}>
+                                <div className="avoid-break" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px' }}>
                                   
                                   <div style={{ flex: 1 }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' }}>
@@ -949,6 +1074,12 @@ export default function PrintExcellenceModal({
                                       {indicator.isOfficial && (
                                         <span style={{ fontSize: '0.65rem', background: '#e0f2fe', color: '#0369a1', border: '1px solid #bae6fd', padding: '1px 6px', borderRadius: '4px', fontWeight: 'bold' }}>
                                           معتمد (56)
+                                        </span>
+                                      )}
+
+                                      {items.length > 1 && (
+                                        <span style={{ fontSize: '0.65rem', background: '#ecfdf5', color: '#15803d', border: '1px solid #86efac', padding: '1px 6px', borderRadius: '4px', fontWeight: 'bold' }}>
+                                          {items.length} شواهد مرفقة
                                         </span>
                                       )}
                                     </div>
@@ -972,10 +1103,131 @@ export default function PrintExcellenceModal({
 
                                 </div>
 
-                                {/* Evidence Details Table/Box */}
-                                {hasEvidence ? (
+                                {/* Evidence Details: Unlimited Items + Adaptive Multi-Image Grid */}
+                                {items.length > 0 ? (
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                                    {items.map((item, itemIdx) => {
+                                      const files = item.files || [];
+                                      const imageFiles = files.filter(f => f.fileType === 'image');
+                                      const nonImageFiles = files.filter(f => f.fileType !== 'image');
+                                      const gridCfg = getAdaptiveGridConfig(imageFiles.length);
+
+                                      return (
+                                        <div
+                                          key={item.id || itemIdx}
+                                          className={imageFiles.length <= 4 ? 'avoid-break' : undefined}
+                                          style={{
+                                            background: '#f8fafc',
+                                            border: '1px solid #e2e8f0',
+                                            borderRadius: '6px',
+                                            padding: '10px 12px',
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '8px'
+                                          }}
+                                        >
+                                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px' }}>
+                                            <span style={{ fontSize: '0.78rem', fontWeight: 'bold', color: '#0369a1' }}>
+                                              {items.length > 1
+                                                ? `الشاهد (${itemIdx + 1})${item.title ? `: ${item.title}` : ''}`
+                                                : item.title || 'وصف وإجراءات الشاهد المرفق:'}
+                                            </span>
+                                            {imageFiles.length > 0 && (
+                                              <span style={{ fontSize: '0.7rem', color: '#64748b' }}>
+                                                ({imageFiles.length} {imageFiles.length === 1 ? 'صورة' : 'صور'})
+                                              </span>
+                                            )}
+                                          </div>
+
+                                          {isLiveEditMode && items.length === 1 ? (
+                                            <textarea
+                                              rows={4}
+                                              value={rawEvidence.description ?? item.description ?? ''}
+                                              onChange={e => handleInlineEdit(indicator.id, 'description', e.target.value)}
+                                              style={{ width: '100%', padding: '6px', fontSize: '0.85rem', borderRadius: '4px', border: '1px dashed #0284c7', lineHeight: '1.6' }}
+                                            />
+                                          ) : (
+                                            (item.description || indicator.defaultEvidence) && (
+                                              <p style={{ margin: 0, fontSize: '0.85rem', color: '#1e293b', lineHeight: '1.6', whiteSpace: 'pre-line' }}>
+                                                {item.description || indicator.defaultEvidence}
+                                              </p>
+                                            )
+                                          )}
+
+                                          {/* Meta Row */}
+                                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', fontSize: '0.75rem', color: '#64748b', borderTop: '1px solid #e2e8f0', paddingTop: '6px' }}>
+                                            {(item.targetGroup || indicator.defaultTargetGroup) && (
+                                              <span>الفئة المستهدفة: <strong style={{ color: '#1e293b' }}>{item.targetGroup || indicator.defaultTargetGroup}</strong></span>
+                                            )}
+                                            {item.docDate && (
+                                              <span>تاريخ التوثيق: <strong>{item.docDate}</strong></span>
+                                            )}
+                                            {item.teacherName && (
+                                              <span>الموثق: <strong>{item.teacherName}</strong></span>
+                                            )}
+                                            {includeLinks && item.linkUrl && (
+                                              <span>الرابط: <a href={item.linkUrl} target="_blank" rel="noreferrer" style={{ color: '#0284c7', textDecoration: 'underline' }}>{item.linkUrl}</a></span>
+                                            )}
+                                            {nonImageFiles.length > 0 && (
+                                              <span>المرفقات: <strong>{nonImageFiles.map(nf => nf.fileName).join(' ، ')}</strong></span>
+                                            )}
+                                          </div>
+
+                                          {/* Adaptive Multi-Image Grid (1, 2, 3, 4, 5, 10+ images) */}
+                                          {includeImages && imageFiles.length > 0 && (
+                                            <div
+                                              style={{
+                                                display: 'grid',
+                                                gridTemplateColumns: `repeat(${gridCfg.cols}, minmax(0, 1fr))`,
+                                                gap: '8px',
+                                                marginTop: '4px'
+                                              }}
+                                            >
+                                              {imageFiles.map((imgFile, imgIdx) => {
+                                                const src = imgFile.fileData || resolvedImageSrcs[imgFile.fileUrl] || '';
+                                                if (!src) return null;
+                                                return (
+                                                  <div
+                                                    key={imgFile.id || imgIdx}
+                                                    className="avoid-break"
+                                                    style={{
+                                                      border: '1px solid #cbd5e1',
+                                                      borderRadius: '6px',
+                                                      padding: '4px',
+                                                      background: '#ffffff',
+                                                      display: 'flex',
+                                                      flexDirection: 'column',
+                                                      alignItems: 'center',
+                                                      justifyContent: 'center',
+                                                      gap: '3px'
+                                                    }}
+                                                  >
+                                                    <img
+                                                      src={src}
+                                                      alt={imgFile.fileName || `صورة ${imgIdx + 1}`}
+                                                      style={{
+                                                        width: '100%',
+                                                        height: gridCfg.height,
+                                                        objectFit: 'contain',
+                                                        borderRadius: '4px',
+                                                        background: '#f8fafc',
+                                                        display: 'block'
+                                                      }}
+                                                    />
+                                                    <span style={{ fontSize: '0.66rem', color: '#475569', textAlign: 'center', wordBreak: 'break-word' }}>
+                                                      صورة ({imgIdx + 1}): {imgFile.fileName}
+                                                    </span>
+                                                  </div>
+                                                );
+                                              })}
+                                            </div>
+                                          )}
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                ) : hasDefaultOnly ? (
                                   <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '8px 12px', marginTop: '4px' }}>
-                                    
                                     <div style={{ marginBottom: '6px' }}>
                                       <span style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#0369a1', display: 'block', marginBottom: '2px' }}>
                                         وصف وإجراءات الشاهد المرفق:
@@ -993,42 +1245,11 @@ export default function PrintExcellenceModal({
                                         </p>
                                       )}
                                     </div>
-
-                                    {/* Meta Row */}
                                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', fontSize: '0.75rem', color: '#64748b', borderTop: '1px solid #e2e8f0', paddingTop: '6px' }}>
-                                      
-                                      {(rawEvidence.targetGroup || indicator.defaultTargetGroup) && (
-                                        <span>الفئة المستهدفة: <strong style={{ color: '#1e293b' }}>{rawEvidence.targetGroup || indicator.defaultTargetGroup}</strong></span>
-                                      )}
-
-                                      {rawEvidence.docDate && (
-                                        <span>تاريخ التوثيق: <strong>{rawEvidence.docDate}</strong></span>
-                                      )}
-
-                                      {rawEvidence.teacherName && (
-                                        <span>الموثق: <strong>{rawEvidence.teacherName}</strong></span>
-                                      )}
-
-                                      {includeLinks && rawEvidence.linkUrl && (
-                                        <span>الرابط: <a href={rawEvidence.linkUrl} target="_blank" rel="noreferrer" style={{ color: '#0284c7', textDecoration: 'underline' }}>{rawEvidence.linkUrl}</a></span>
-                                      )}
-
-                                      {rawEvidence.fileName && (
-                                        <span>المرفق: <strong>{rawEvidence.fileName}</strong></span>
+                                      {indicator.defaultTargetGroup && (
+                                        <span>الفئة المستهدفة: <strong style={{ color: '#1e293b' }}>{indicator.defaultTargetGroup}</strong></span>
                                       )}
                                     </div>
-
-                                    {/* Attached Image Preview if available */}
-                                    {includeImages && rawEvidence.fileData && rawEvidence.fileType === 'image' && (
-                                      <div style={{ marginTop: '8px', textAlign: 'center' }}>
-                                        <img 
-                                          src={rawEvidence.fileData} 
-                                          alt={rawEvidence.fileName || 'شاهد مرفق'} 
-                                          style={{ maxHeight: '180px', maxWidth: '100%', borderRadius: '6px', border: '1px solid #cbd5e1', objectFit: 'contain' }} 
-                                        />
-                                      </div>
-                                    )}
-
                                   </div>
                                 ) : (
                                   <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontStyle: 'italic', padding: '4px 0' }}>

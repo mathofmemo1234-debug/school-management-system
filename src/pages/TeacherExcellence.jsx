@@ -7,7 +7,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 import SchoolExcellenceButton from '../components/SchoolExcellenceButton';
 
-export default function TeacherExcellence() {
+export default function TeacherExcellence({ hideExternalButton = false }) {
   const { t } = useLanguage();
   const { userData } = useAuth();
   const [files, setFiles] = useState([]);
@@ -148,7 +148,7 @@ export default function TeacherExcellence() {
           <h1 style={{ margin: 0, color: 'var(--color-primary-dark)' }}>{t('teacherExcellence.excellenceFiles')}</h1>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <SchoolExcellenceButton variant="gold" />
+          {!hideExternalButton && <SchoolExcellenceButton variant="gold" />}
           <button className="btn btn-primary" onClick={() => setIsAdding(!isAdding)} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             {isAdding ? <FileText size={18} /> : <Plus size={18} />}
             {isAdding ? t('teacherExcellence.cancel') : t('teacherExcellence.addExcellenceFile')}

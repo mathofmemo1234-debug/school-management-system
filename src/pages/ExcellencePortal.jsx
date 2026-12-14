@@ -1,0 +1,405 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import { db } from '../firebase';
+import { collection, onSnapshot } from 'firebase/firestore';
+import { excellenceData, SCHOOL_NAME } from '../data/excellenceData';
+import SchoolExcellenceDashboard from './SchoolExcellenceDashboard';
+import AdminExcellence from './AdminExcellence';
+import TeacherExcellence from './TeacherExcellence';
+import ExcellenceSurveyModal from '../components/ExcellenceSurveyModal';
+import ExcellenceSurveyManager from '../components/ExcellenceSurveyManager';
+import {
+  Award,
+  ClipboardList,
+  FileSpreadsheet,
+  LogOut,
+  Building2,
+  UserCheck,
+  Sparkles,
+  CheckCircle2,
+  Layers
+} from 'lucide-react';
+
+const ROLE_LABELS = {
+  superadmin: 'الماستر العام',
+  admin: 'مدير المدرسة',
+  teacher: 'معلم',
+  staff: 'وكيل / كادر إداري',
+  supervisor: 'مشرف تربوي',
+  parent: 'ولي أمر',
+  student: 'طالب'
+};
+
+export default function ExcellencePortal() {
+  const { userData, userRole, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const isAdmin = userRole === 'admin' || userRole === 'superadmin';
+  const isParentOrStudent = userRole === 'parent' || userRole === 'student';
+
+  const [activeSection, setActiveSection] = useState('indicators'); // 'indicators' | 'initiatives' | 'survey_admin'
+  const [showSurveyModal, setShowSurveyModal] = useState(false);
+
+  // School switcher for SuperAdmin
+  const [schoolsList, setSchoolsList] = useState([]);
+  const [selectedSchoolId, setSelectedSchoolId] = useState(() => {
+    if (userData?.schoolId && userData.schoolId !== 'ALL') return userData.schoolId;
+    return 'default_school_1';
+  });
+
+  useEffect(() => {
+    if (userRole !== 'superadmin') return;
+    const unsub = onSnapshot(collection(db, 'schools'), (snap) => {
+      const list = [];
+      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+      setSchoolsList(list);
+      if (list.length > 0) {
+        setSelectedSchoolId((prev) => {
+          if (prev && prev !== 'default_school_1') return prev;
+          const hasDefault = list.some((s) => s.id === 'default_school_1');
+          return hasDefault ? prev : list[0].id;
+        });
+      }
+    });
+    return () => unsub();
+  }, [userRole]);
+
+  const activeSchoolId = useMemo(() => {
+    if (userRole === 'superadmin') return selectedSchoolId || 'default_school_1';
+    return userData?.schoolId || 'default_school_1';
+  }, [userRole, selectedSchoolId, userData]);
+
+  const activeSchoolName = useMemo(() => {
+    if (userRole === 'superadmin' && schoolsList.length > 0) {
+      const found = schoolsList.find((s) => s.id === activeSchoolId);
+      if (found?.name) return found.name;
+    }
+    if (userData?.schoolName && userData.schoolId !== 'ALL') {
+      return userData.schoolName;
+    }
+    return SCHOOL_NAME;
+  }, [userRole, schoolsList, activeSchoolId, userData]);
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/login', { replace: true });
+  };
+
+  return (
+    <div dir="rtl" className="excellence-shell" style={{ fontFamily: "'Cairo', sans-serif" }}>
+      {/* Clean Standalone Top Navigation Bar (Only School Excellence Sections) */}
+      <header
+        className="no-print"
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 40,
+          background: 'rgba(255, 255, 255, 0.88)',
+          backdropFilter: 'blur(14px)',
+          WebkitBackdropFilter: 'blur(14px)',
+          borderBottom: '1px solid rgba(99, 178, 198, 0.25)',
+          boxShadow: '0 4px 20px rgba(15, 23, 42, 0.05)'
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '1440px',
+            margin: '0 auto',
+            padding: '12px 24px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '14px'
+          }}
+        >
+          {/* Brand Identity */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <img
+              src={`${import.meta.env.BASE_URL}logo.webp`}
+              alt="شعار المدارس المتقدمة"
+              width="44"
+              height="44"
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = `${import.meta.env.BASE_URL}default_logo.png`;
+              }}
+              style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: '12px',
+                objectFit: 'contain',
+                background: '#fff',
+                border: '1px solid rgba(99, 178, 198, 0.3)',
+                padding: '3px'
+              }}
+            />
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--color-primary-dark)', lineHeight: 1.2 }}>
+                منصة التميز المدرسي — المدارس المتقدمة
+              </div>
+              <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '2px' }}>
+                {activeSchoolName}
+              </div>
+            </div>
+          </div>
+
+          {/* Section Switcher (Only Excellence Features — Zero unrelated platform links) */}
+          {!isParentOrStudent && (
+            <nav style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', background: 'rgba(99, 178, 198, 0.08)', padding: '5px', borderRadius: '14px', border: '1px solid rgba(99, 178, 198, 0.2)' }}>
+              <button
+                type="button"
+                onClick={() => setActiveSection('indicators')}
+                style={{
+                  padding: '8px 14px',
+                  borderRadius: '10px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontFamily: 'inherit',
+                  fontWeight: 700,
+                  fontSize: '0.86rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '7px',
+                  background: activeSection === 'indicators' ? 'var(--color-primary-dark)' : 'transparent',
+                  color: activeSection === 'indicators' ? '#ffffff' : 'var(--color-text-main)'
+                }}
+              >
+                <Award size={16} />
+                <span>ملف ومؤشرات التميز</span>
+              </button>
+
+              {(isAdmin || userRole === 'teacher') && (
+                <button
+                  type="button"
+                  onClick={() => setActiveSection('initiatives')}
+                  style={{
+                    padding: '8px 14px',
+                    borderRadius: '10px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                    fontWeight: 700,
+                    fontSize: '0.86rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    background: activeSection === 'initiatives' ? 'var(--color-primary-dark)' : 'transparent',
+                    color: activeSection === 'initiatives' ? '#ffffff' : 'var(--color-text-main)'
+                  }}
+                >
+                  <FileSpreadsheet size={16} />
+                  <span>{isAdmin ? 'مبادرات وشواهد المعلمين' : 'ملفاتي ومبادراتي'}</span>
+                </button>
+              )}
+
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => setActiveSection('survey_admin')}
+                  style={{
+                    padding: '8px 14px',
+                    borderRadius: '10px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                    fontWeight: 700,
+                    fontSize: '0.86rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    background: activeSection === 'survey_admin' ? 'var(--color-primary-dark)' : 'transparent',
+                    color: activeSection === 'survey_admin' ? '#ffffff' : 'var(--color-text-main)'
+                  }}
+                >
+                  <ClipboardList size={16} />
+                  <span>إدارة الاستبيان والنتائج</span>
+                </button>
+              )}
+            </nav>
+          )}
+
+          {/* User Info & Controls */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            {userRole === 'superadmin' && schoolsList.length > 0 && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '5px 10px' }}>
+                <Building2 size={16} color="var(--color-primary-dark)" />
+                <select
+                  value={activeSchoolId}
+                  onChange={(e) => setSelectedSchoolId(e.target.value)}
+                  style={{ border: 'none', background: 'transparent', fontFamily: 'inherit', fontWeight: 700, fontSize: '0.82rem', color: '#0f172a', cursor: 'pointer' }}
+                >
+                  {schoolsList.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(99, 178, 198, 0.1)', border: '1px solid rgba(99, 178, 198, 0.25)', padding: '6px 12px', borderRadius: '12px' }}>
+              <UserCheck size={16} color="var(--color-primary-dark)" />
+              <div style={{ fontSize: '0.82rem', lineHeight: 1.2 }}>
+                <strong style={{ color: '#0f172a', display: 'block' }}>{userData?.name || 'مستخدم'}</strong>
+                <span style={{ color: 'var(--color-primary-dark)', fontSize: '0.72rem', fontWeight: 700 }}>
+                  {ROLE_LABELS[userRole] || userRole}
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              style={{
+                background: 'rgba(229, 62, 62, 0.08)',
+                color: '#dc2626',
+                border: '1px solid rgba(229, 62, 62, 0.25)',
+                padding: '8px 12px',
+                borderRadius: '10px',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+                fontWeight: 700,
+                fontSize: '0.82rem',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px'
+              }}
+            >
+              <LogOut size={15} />
+              <span>خروج</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="excellence-container" style={{ flex: 1 }}>
+        {isParentOrStudent ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', maxWidth: '1050px', margin: '0 auto' }}>
+            {/* Welcome & Prominent Survey CTA Card */}
+            <div
+              className="glass-panel"
+              style={{
+                padding: '30px',
+                background: 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(240, 249, 255, 0.92))',
+                border: '1px solid rgba(99, 178, 198, 0.35)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '20px'
+              }}
+            >
+              <div style={{ flex: '1 1 420px' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(99, 178, 198, 0.14)', color: 'var(--color-primary-dark)', padding: '5px 12px', borderRadius: '999px', fontSize: '0.8rem', fontWeight: 800, marginBottom: '12px' }}>
+                  <Sparkles size={15} />
+                  <span>بوابة التميز المدرسي — مشاركة {userRole === 'student' ? 'الطالب' : 'ولي الأمر'}</span>
+                </div>
+                <h1 style={{ margin: '0 0 8px 0', fontSize: '1.6rem', color: 'var(--color-primary-dark)' }}>
+                  أهلاً بك، {userData?.name || (userRole === 'student' ? 'طالبنا المتميز' : 'ولي الأمر الكريم')}
+                </h1>
+                <p style={{ margin: 0, fontSize: '0.96rem', color: '#475569', lineHeight: 1.7 }}>
+                  مشاركتك في استبيان التميز المدرسي تساعد إدارة المدرسة على تحسين جودة التعليم والبيئة المدرسية والارتقاء بمستوى الخدمات المقدمة لأبنائنا.
+                </p>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'stretch', minWidth: '240px' }}>
+                <button
+                  type="button"
+                  onClick={() => setShowSurveyModal(true)}
+                  className="btn btn-primary"
+                  style={{
+                    padding: '15px 24px',
+                    fontSize: '1.05rem',
+                    borderRadius: '14px',
+                    boxShadow: '0 10px 25px rgba(74, 147, 166, 0.3)'
+                  }}
+                >
+                  <ClipboardList size={22} />
+                  <span>الاستبيان المدرسي</span>
+                </button>
+                <span style={{ fontSize: '0.78rem', color: '#64748b', textAlign: 'center' }}>
+                  اضغط على الزر لفتح وتعبئة الاستبيان
+                </span>
+              </div>
+            </div>
+
+            {/* Inline Survey Preview / Direct Section */}
+            <ExcellenceSurveyModal
+              schoolId={activeSchoolId}
+              schoolName={activeSchoolName}
+              userData={userData}
+              userRole={userRole}
+              inline={true}
+            />
+
+            {/* School Excellence Pillars Overview (Read-Only Positive Context) */}
+            <div className="glass-panel" style={{ padding: '24px 28px', background: 'rgba(255,255,255,0.88)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+                <Layers size={20} color="var(--color-primary-dark)" />
+                <h2 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--color-primary-dark)' }}>
+                  مجالات التميز المدرسي المعتمدة في {activeSchoolName}
+                </h2>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+                {excellenceData.map((domain) => (
+                  <div
+                    key={domain.id}
+                    style={{
+                      background: '#f8fafc',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '14px',
+                      padding: '16px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '8px'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--color-primary-dark)', fontWeight: 800, fontSize: '0.94rem' }}>
+                      <CheckCircle2 size={17} color="#16a34a" />
+                      <span>{domain.title}</span>
+                    </div>
+                    <p style={{ margin: 0, fontSize: '0.83rem', color: '#64748b', lineHeight: 1.6 }}>
+                      {domain.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {showSurveyModal && (
+              <ExcellenceSurveyModal
+                schoolId={activeSchoolId}
+                schoolName={activeSchoolName}
+                userData={userData}
+                userRole={userRole}
+                inline={false}
+                onClose={() => setShowSurveyModal(false)}
+              />
+            )}
+          </div>
+        ) : activeSection === 'survey_admin' && isAdmin ? (
+          <ExcellenceSurveyManager
+            schoolId={activeSchoolId}
+            schoolName={activeSchoolName}
+            userData={userData}
+          />
+        ) : activeSection === 'initiatives' && (isAdmin || userRole === 'teacher') ? (
+          isAdmin ? (
+            <AdminExcellence schoolId={activeSchoolId} hideExternalButton={true} />
+          ) : (
+            <TeacherExcellence hideExternalButton={true} />
+          )
+        ) : (
+          <SchoolExcellenceDashboard
+            overrideSchoolId={activeSchoolId}
+            overrideSchoolName={activeSchoolName}
+            isStandalone={true}
+          />
+        )}
+      </main>
+    </div>
+  );
+}

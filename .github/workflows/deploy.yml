@@ -31,7 +31,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build
-        run: npm run build
+        run: |
+          if [ "${{ github.repository }}" = "mathofmemo1234-debug/tamuz" ]; then
+            npm run build:excellence
+          else
+            npm run build
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

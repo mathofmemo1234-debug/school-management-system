@@ -17,6 +17,52 @@ export function readFileAsDataUrl(file) {
 }
 
 /**
+ * Generates a lightweight print-ready JPEG thumbnail Data URL for image files
+ * so multiple images (2, 3, 5, 10+) render crisply in previews and printing
+ * without hitting Firestore single-document size limits.
+ */
+export function createImageThumbnail(dataUrl, maxDim = 960, quality = 0.78) {
+  return new Promise((resolve) => {
+    if (!dataUrl || typeof Image === 'undefined') {
+      resolve('');
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      try {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width >= height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve('');
+          return;
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        const compressed = canvas.toDataURL('image/jpeg', quality);
+        resolve(compressed.length < 180000 ? compressed : canvas.toDataURL('image/jpeg', 0.6));
+      } catch (e) {
+        resolve('');
+      }
+    };
+    img.onerror = () => resolve('');
+    img.src = dataUrl;
+  });
+}
+
+/**
  * Converts a Base64 data URL to a binary Blob
  */
 export function dataUrlToBlob(dataUrl, defaultMime = 'application/octet-stream') {

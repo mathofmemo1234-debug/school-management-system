@@ -13,13 +13,34 @@ const repoName = isGitHubPages ? process.env.GITHUB_REPOSITORY.split('/')[1] : '
 const basePath = isGitHubPages && repoName ? `/${repoName}/` : '/';
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  resolve: {
-    alias: {
-      'react/jsx-runtime': path.resolve(__dirname, 'src/safe-jsx-runtime.js'),
-      'react/jsx-dev-runtime': path.resolve(__dirname, 'src/safe-jsx-runtime.js')
-    }
-  },
-  base: basePath,
+export default defineConfig(({ mode }) => {
+  const isExcellence = mode === 'excellence' || process.env.VITE_APP_MODE === 'excellence';
+
+  return {
+    plugins: [
+      react(),
+      {
+        name: 'excellence-html-meta',
+        transformIndexHtml(html) {
+          if (!isExcellence) return html;
+          return html
+            .replace(
+              /<title>.*?<\/title>/,
+              '<title>منصة التميز المدرسي | المدارس المتقدمة للتعلم الذكي</title>'
+            )
+            .replace(
+              /<meta name="apple-mobile-web-app-title" content=".*?" \/>/,
+              '<meta name="apple-mobile-web-app-title" content="التميز المدرسي" />'
+            );
+        }
+      }
+    ],
+    resolve: {
+      alias: {
+        'react/jsx-runtime': path.resolve(__dirname, 'src/safe-jsx-runtime.js'),
+        'react/jsx-dev-runtime': path.resolve(__dirname, 'src/safe-jsx-runtime.js')
+      }
+    },
+    base: basePath,
+  };
 })

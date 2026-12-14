@@ -19,6 +19,9 @@ const ROLE_NAMES = {
   supervisor: 'مشرف تعليمي'
 };
 
+const isExcellenceMode = import.meta.env.VITE_APP_MODE === 'excellence';
+const getPostLoginPath = (targetRole) => (isExcellenceMode ? '/school-excellence' : `/${targetRole}`);
+
 export default function Login() {
   const navigate = useNavigate();
   const { t } = useLanguage();
@@ -27,7 +30,7 @@ export default function Login() {
   // Auto-redirect already authenticated users
   React.useEffect(() => {
     if (!authLoading && currentUser && userRole) {
-      navigate(`/${userRole}`, { replace: true });
+      navigate(getPostLoginPath(userRole), { replace: true });
     }
   }, [authLoading, currentUser, userRole, navigate]);
   
@@ -56,7 +59,7 @@ export default function Login() {
     setRoleMismatch(null);
     setError('');
     loginWithUserData(mismatch.record, mismatch.actualRole);
-    navigate(`/${mismatch.actualRole}`, { replace: true });
+    navigate(getPostLoginPath(mismatch.actualRole), { replace: true });
   };
 
   const fastQueryCollection = async (collName, defaultRole, cleanNid, lowerNid, fakeEmail) => {
@@ -247,13 +250,13 @@ export default function Login() {
           }
         }
 
-        navigate('/superadmin', { replace: true });
+        navigate(getPostLoginPath('superadmin'), { replace: true });
         return;
       } catch (superErr) {
         console.error("Super Admin Login Error:", superErr);
         if (loginAsSuperAdmin) {
           loginAsSuperAdmin({ name: 'حساب الماستر العام', email: 'super@admin.com', role: 'superadmin', schoolId: 'ALL' });
-          navigate('/superadmin', { replace: true });
+          navigate(getPostLoginPath('superadmin'), { replace: true });
           return;
         }
         setError('حدث خطأ أثناء تسجيل الدخول: ' + (superErr.message || ''));
@@ -392,7 +395,7 @@ export default function Login() {
       }
 
       loginWithUserData(record, actualRole);
-      navigate(`/${actualRole}`, { replace: true });
+      navigate(getPostLoginPath(actualRole), { replace: true });
     } catch (err) {
       console.error("Login Error:", err);
       setError('حدث خطأ أثناء تسجيل الدخول: ' + (err.message || ''));
@@ -541,11 +544,11 @@ export default function Login() {
       }
 
       setLoginRole('parent');
-      navigate('/parent');
+      navigate(getPostLoginPath('parent'));
     } catch (createErr) {
       console.error("Parent Signup Error:", createErr);
       setLoginRole('parent');
-      navigate('/parent');
+      navigate(getPostLoginPath('parent'));
     } finally {
       setLoading(false);
     }
@@ -579,8 +582,23 @@ export default function Login() {
                 style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%' }} 
               />
             </div>
-            <h1>{t('login.title')}</h1>
-            <p>{t('login.loginSubtitle')}</p>
+            <h1>{isExcellenceMode ? 'منصة التميز المدرسي — المدارس المتقدمة' : t('login.title')}</h1>
+            <p>{isExcellenceMode ? 'بوابة إدارة شواهد التميز المدرسي والاستبيانات المعتمدة' : t('login.loginSubtitle')}</p>
+            {isExcellenceMode && (
+              <div style={{
+                display: 'inline-block',
+                marginTop: '8px',
+                padding: '4px 12px',
+                borderRadius: '999px',
+                background: 'rgba(99, 178, 198, 0.14)',
+                border: '1px solid rgba(99, 178, 198, 0.35)',
+                color: 'var(--color-primary-dark)',
+                fontSize: '0.78rem',
+                fontWeight: 800
+              }}>
+                خاص بالتميز المدرسي والجودة الشاملة
+              </div>
+            )}
           </div>
 
           <div className="role-selector" style={{ gridTemplateColumns: 'repeat(6, 1fr)', gap: '4px', marginBottom: '20px' }}>
