@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الدليل الشامل لمستخدمي المنظومة وصلاحياتهم وطريقة الاستخدام</title>
+  <title>الدليل الشامل لمنظومة التميز المدرسي: المستخدمون والصلاحيات والتشغيل</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
       --surface: #ffffff;
       --surface-alt: #f8fafc;
       --ink: #0f172a;
-      --ink-soft: #475569;
+      --ink-soft: #334155;
       --muted: #64748b;
       --border: #e2e8f0;
       --primary: #0e7490;
@@ -50,19 +50,19 @@
     }
 
     .container {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
-      padding: 24px 18px 72px;
+      padding: 24px 18px 80px;
     }
 
-    /* Top Nav */
+    /* Sticky Topbar */
     .topbar {
       position: sticky;
       top: 12px;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(14, 116, 144, 0.2);
+      border: 1px solid rgba(14, 116, 144, 0.22);
       border-radius: 16px;
       padding: 12px 20px;
       margin-bottom: 26px;
@@ -95,7 +95,7 @@
     }
 
     .brand h1 {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--primary-dark);
       line-height: 1.3;
@@ -109,7 +109,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -117,9 +117,9 @@
     .print-btn {
       text-decoration: none;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -154,8 +154,6 @@
       padding: 36px 32px;
       margin-bottom: 28px;
       box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
     }
 
     .hero-tag {
@@ -170,22 +168,22 @@
     }
 
     .hero h2 {
-      font-size: 1.95rem;
+      font-size: 1.9rem;
       font-weight: 900;
       line-height: 1.35;
       margin-bottom: 10px;
     }
 
     .hero p {
-      max-width: 840px;
-      color: rgba(241, 245, 249, 0.9);
+      max-width: 880px;
+      color: rgba(241, 245, 249, 0.92);
       font-size: 1rem;
       margin-bottom: 22px;
     }
 
     .hero-stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
     }
 
@@ -198,7 +196,7 @@
 
     .hero-stat strong {
       display: block;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 900;
       color: #fff;
     }
@@ -215,7 +213,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin: 34px 0 18px;
+      margin: 36px 0 18px;
     }
 
     .section-head h3 {
@@ -229,27 +227,53 @@
       color: var(--muted);
     }
 
-    /* System Modes */
-    .modes-grid {
+    /* Cards & Grids */
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 18px;
-      margin-bottom: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px 24px;
+      padding: 20px 22px;
       box-shadow: var(--shadow-sm);
     }
 
     .card h4 {
-      font-size: 1.1rem;
+      font-size: 1.06rem;
       font-weight: 800;
-      color: var(--ink);
+      color: var(--primary-dark);
       margin-bottom: 8px;
+    }
+
+    .card p,
+    .card li {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .card ul,
+    .card ol {
+      padding-right: 18px;
+    }
+
+    .card li {
+      margin-bottom: 5px;
     }
 
     .pill {
@@ -258,20 +282,16 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .pill-teal {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-    }
+    .pill-teal { background: var(--primary-soft); color: var(--primary-dark); }
+    .pill-emerald { background: rgba(5, 150, 105, 0.12); color: #047857; }
+    .pill-amber { background: rgba(217, 119, 6, 0.12); color: #b45309; }
+    .pill-purple { background: rgba(124, 58, 237, 0.12); color: #6d28d9; }
+    .pill-rose { background: rgba(219, 39, 119, 0.12); color: #be185d; }
 
-    .pill-amber {
-      background: rgba(217, 119, 6, 0.12);
-      color: #b45309;
-    }
-
-    /* Role Filter Controls */
+    /* Filter Bar */
     .filter-bar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -318,7 +338,7 @@
       border: 1px solid #cbd5e1;
       font-family: inherit;
       font-size: 0.88rem;
-      min-width: 240px;
+      min-width: 260px;
       outline: none;
     }
 
@@ -366,13 +386,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 900;
       flex-shrink: 0;
     }
 
     .role-title-wrap h4 {
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 900;
       color: var(--ink);
       margin-bottom: 2px;
@@ -399,7 +419,7 @@
       padding: 22px 24px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
 
     .role-box {
@@ -414,16 +434,13 @@
       font-weight: 800;
       color: var(--primary-dark);
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .role-box ul,
     .role-box ol {
       padding-right: 18px;
       color: var(--ink-soft);
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
 
     .role-box li {
@@ -434,7 +451,7 @@
       padding: 14px 24px;
       background: #f8fafc;
       border-top: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--ink-soft);
       display: flex;
       flex-wrap: wrap;
@@ -471,8 +488,8 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 820px;
-      font-size: 0.88rem;
+      min-width: 860px;
+      font-size: 0.86rem;
     }
 
     th,
@@ -499,63 +516,12 @@
       background: #f8fafc;
     }
 
-    .yes {
-      color: #059669;
-      font-weight: 800;
-    }
+    .yes { color: #059669; font-weight: 800; }
+    .partial { color: #d97706; font-weight: 800; }
+    .read { color: #0284c7; font-weight: 800; }
+    .no { color: #94a3b8; font-weight: 700; }
 
-    .partial {
-      color: #d97706;
-      font-weight: 800;
-    }
-
-    .no {
-      color: #94a3b8;
-      font-weight: 700;
-    }
-
-    /* Delegable permissions grid */
-    .perm-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .perm-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .perm-item strong {
-      display: block;
-      color: var(--primary-dark);
-      font-size: 0.94rem;
-      margin-bottom: 4px;
-    }
-
-    .perm-item span {
-      font-size: 0.84rem;
-      color: var(--ink-soft);
-    }
-
-    /* Workflow steps */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
+    /* Steps */
     .step-num {
       width: 32px;
       height: 32px;
@@ -569,19 +535,18 @@
       margin-bottom: 10px;
     }
 
-    .step-card h5 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .step-card p {
-      font-size: 0.86rem;
-      color: var(--ink-soft);
+    .callout {
+      background: rgba(14, 116, 144, 0.07);
+      border: 1px solid rgba(14, 116, 144, 0.25);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-top: 14px;
     }
 
     .footer-note {
-      margin-top: 40px;
+      margin-top: 42px;
       text-align: center;
       color: var(--muted);
       font-size: 0.84rem;
@@ -592,111 +557,119 @@
     }
 
     @media print {
-      body {
-        background: #fff;
-      }
-      .topbar,
-      .filter-bar {
-        display: none !important;
-      }
-      .role-card {
-        display: block !important;
-        break-inside: avoid;
-        box-shadow: none;
-      }
-      .hero {
-        box-shadow: none;
-      }
+      body { background: #fff; }
+      .topbar, .filter-bar { display: none !important; }
+      .role-card, .card { break-inside: avoid; box-shadow: none; }
+      .hero { box-shadow: none; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Top Sticky Bar -->
+    <!-- Sticky Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">م</div>
+        <div class="brand-badge">ت</div>
         <div>
-          <h1>دليل مستخدمي منظومة التعليم الذكي والتميز المدرسي</h1>
-          <p>الأدوار الوظيفية • الفوائد • الصلاحيات التفصيلية • خطوات الاستخدام العملي</p>
+          <h1>بوابة ملفات التميز المدرسي — الدليل الشامل للمستخدمين والصلاحيات</h1>
+          <p>شركة المدارس المتقدمة • شرح كافة الوحدات والأدوار والصلاحيات وطريقة الاستخدام</p>
         </div>
       </div>
-
       <nav class="nav-links">
-        <a href="#architecture">بيئتا العمل</a>
-        <a href="#roles">بطاقات المستخدمين (7 أدوار)</a>
-        <a href="#matrix">مصفوفة الصلاحيات</a>
-        <a href="#delegation">الصلاحيات المفوضة والاستبيان</a>
-        <a href="#onboarding">خطوات البدء</a>
+        <a href="#modules">مكونات البوابة</a>
+        <a href="#roles">المستخدمون والصلاحيات</a>
+        <a href="#matrix">مصفوفة الصلاحيات الكاملة</a>
+        <a href="#excellence-framework">خطة التميز (69 مؤشراً)</a>
+        <a href="#delegations">تفويض الصلاحيات</a>
+        <a href="#portfolios-remedial">ملفات الإنجاز والعلاجية</a>
+        <a href="#surveys">الاستبيانات والأرشيف</a>
+        <a href="#workflow">مسار العمل</a>
         <button type="button" class="print-btn" onclick="window.print()">طباعة / PDF</button>
       </nav>
     </header>
 
     <!-- Hero -->
     <section class="hero">
-      <span class="hero-tag">الدليل المرجعي الشامل للمستخدمين والصلاحيات</span>
-      <h2>كل ما تحتاج معرفته عن أدوار المنظومة، فوائدها، وصلاحيات كل مستخدم</h2>
+      <span class="hero-tag">الدليل المرجعي الكامل لمنظومة التميز المدرسي</span>
+      <h2>بوابة ملفات التميز المدرسي: كل مستخدم، كل صلاحية، وكل وحدة تشغيلية</h2>
       <p>
-        تعمل منظومة المدارس المتقدمة للتعلم الذكي بنظام أدوار متكامل يربط الإدارة العليا، إدارة المدرسة، الكادر الإداري، الإشراف التربوي، المعلمين، الطلاب، وأولياء الأمور في بيئة سحابية واحدة، مع دعم وضعين متكاملين: المنظومة التعليمية الكاملة، وبوابة التميز المدرسي المستقلة.
+        منصة متخصصة لتوثيق معايير التميز المدرسي، إدارة المعلمين والكادر والطلاب، بناء ملفات الإنجاز الإلكترونية وملفات تميز الطلاب، إعداد ومتابعة الخطط العلاجية للطلاب، وإدارة الاستبيانات المدرسية وأرشفتها لجميع فئات المجتمع المدرسي، مع عزل تام لبيانات كل مدرسة ودعم تعدد المدارس للماستر العام.
       </p>
       <div class="hero-stats">
         <div class="hero-stat">
-          <strong>7 أدوار رئيسية</strong>
-          <span>لكل مستخدم لوحة مخصصة وصلاحيات دقيقة</span>
+          <strong>7 أدوار مستخدمين</strong>
+          <span>ماستر عام، مدير، كادر، مشرف، معلم، طالب، ولي أمر</span>
         </div>
         <div class="hero-stat">
-          <strong>بيئتا تشغيل</strong>
-          <span>المنظومة الشاملة + بوابة التميز المستقلة</span>
+          <strong>5 أقسام رئيسية</strong>
+          <span>خطة التميز، الإدارة، الإنجاز، العلاجية، الاستبيانات</span>
         </div>
         <div class="hero-stat">
-          <strong>تفويض مرن</strong>
-          <span>تخصيص صلاحيات الكادر ومعايير التميز للمعلمين</span>
+          <strong>69 مؤشر تميز</strong>
+          <span>4 مجالات، 11 معياراً (56 رسمياً + 13 احتياطياً)</span>
         </div>
         <div class="hero-stat">
-          <strong>استبيان تفاعلي شامل</strong>
-          <span>موجه للأسر والطلاب والمعلمين والكادر والإدارة</span>
+          <strong>استبيانات وأرشيف</strong>
+          <span>توجيه لـ 7 شرائح وحفظ تاريخي كامل لكل استبيان</span>
         </div>
       </div>
     </section>
 
-    <!-- Architecture / Two Modes -->
-    <section id="architecture">
+    <!-- 1. Modules Overview -->
+    <section id="modules">
       <div class="section-head">
         <div>
-          <h3>1. هيكل التشغيل: كيف يعمل النظام؟</h3>
-          <p>يوفر النظام تجربة دخول موحدة برقم الهوية الوطنية أو البريد الإلكتروني، ويوجّه المستخدم تلقائياً حسب دوره ونمط التشغيل.</p>
+          <h3>1. نظرة شاملة على وحدات منظومة التميز المدرسي</h3>
+          <p>تعمل البوابة بواجهة مستقلة مركزة تضم 5 محاور رئيسية فقط لتسهيل العمل دون تشتيت.</p>
         </div>
       </div>
-      <div class="modes-grid">
+
+      <div class="grid-3">
         <div class="card">
-          <span class="pill pill-teal">الوضع الأول: المنظومة التعليمية الشاملة</span>
-          <h4>بوابة إدارة المدرسة والتعلم الذكي الكاملة</h4>
-          <p style="color: var(--ink-soft); font-size: 0.92rem;">
-            تضم كافة الوحدات التعليمية والإدارية: الجداول والحصص، تحضير الدروس، الخطط الأسبوعية، المواد التعليمية، الواجبات، الاختبارات وبنك الأسئلة، الحضور والغياب، التقارير الدورية (المربي المخلص)، تقييم المعلمين، سجل الطالب الشامل، المراسلات، التكامل مع نظام نور، وملفات التميز والإنجاز.
-          </p>
+          <span class="pill pill-teal">الوحدة 1</span>
+          <h4>خطة التميز ومؤشراتها</h4>
+          <p>إدارة وتوثيق شواهد 4 مجالات و11 معياراً و69 مؤشراً (رسمية واحتياطية)، مع رفع ملفات PDF والصور والروابط الخارجية، ومتابعة نسب الإنجاز، وطباعة تقارير التميز، وتفويض صلاحيات التحرير للمعلمين.</p>
         </div>
         <div class="card">
-          <span class="pill pill-amber">الوضع الثاني: بوابة التميز المدرسي المستقلة</span>
-          <h4>منصة مركزة لملفات التميز والاستبيان والخطط العلاجية</h4>
-          <p style="color: var(--ink-soft); font-size: 0.92rem;">
-            واجهة مستقلة مركزة تقتصر على وحدات التميز: <strong>خطة التميز ومؤشراتها</strong>، <strong>إدارة المعلمين والكادر والطلاب وصلاحيات التميز</strong> (للإدارة)، <strong>ملفات الإنجاز</strong> (للإدارة والمعلمين والطلاب)، <strong>الخطط العلاجية</strong>، و<strong>الاستبيان التفاعلي</strong> (إدارة وتخصيص للأدمن، ومشاركة وتعبئة للأسر والطلاب والمعلمين والكادر والإدارة).
-          </p>
+          <span class="pill pill-purple">الوحدة 2 (للإدارة فقط)</span>
+          <h4>إدارة المعلمين والكادر والطلاب</h4>
+          <p>إضافة وتعديل وحذف واستيراد جماعي للمعلمين والكادر الإداري والطلاب، وتعيين صلاحيات التميز للمعلمين على مستوى المجالات والمعايير، وتحديد الصلاحيات المفوضة للكادر الإداري، وطباعة خطابات الشهادات وملفات الإنجاز.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-emerald">الوحدة 3</span>
+          <h4>ملفات الإنجاز والتميز</h4>
+          <p>تشمل شقين متكاملين: <strong>ملفات الإنجاز الإلكترونية</strong> (للإدارة والمعلمين والكادر والمشرفين والطلاب) مع قوالب دولية قابلة للتعديل والطباعة، و<strong>ملف تميز الطالب وشواهده</strong> عبر 6 مجالات إبداعية وتفوقية.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">الوحدة 4</span>
+          <h4>الخطط العلاجية للطلاب</h4>
+          <p>بناء خطط علاجية عامة وشاملة قابلة للتحرير والطباعة وإرفاق الملفات الداعمة لكل طالب (حالة الخطة، مجالات التركيز الستة، نقاط القوة، التشخيص، الأهداف، مصفوفة الإجراءات التنفيذية، وملاحظات المتابعة).</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-rose">الوحدة 5</span>
+          <h4>الاستبيانات والأرشيف</h4>
+          <p>تخصيص استبيانات قياس الرضا والتميز المدرسي وتوجيه أسئلتها لجميع الفئات (الأسر، الطلاب، المعلمين، الكادر، الإدارة)، متابعة النتائج وتصفيتها، المشاركة في التعبئة، وحفظ كل استبيان بنتائجه في <strong>أرشيف الاستبيانات</strong>.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-teal">الوحدة 6 (الأمان والدخول)</span>
+          <h4>بوابة الدخول وعزل المدارس</h4>
+          <p>دخول موحد برقم الهوية الوطنية أو البريد الإلكتروني وكلمة المرور، وتوجيه تلقائي لكل مستخدم حسب دوره، مع عزل بيانات كل مدرسة (`schoolId`) وإتاحة أداة تبديل المدارس للماستر العام فقط.</p>
         </div>
       </div>
     </section>
 
-    <!-- Roles Section -->
+    <!-- 2. Detailed Roles -->
     <section id="roles">
       <div class="section-head">
         <div>
-          <h3>2. دليل المستخدمين السبعة: الفائدة، الصلاحيات، وكيفية الاستخدام</h3>
-          <p>يمكنك تصفية البطاقات حسب نوع المستخدم أو البحث عن أي ميزة أو صلاحية.</p>
+          <h3>2. الدليل التفصيلي لجميع مستخدمي المنظومة (7 أدوار)</h3>
+          <p>اختر نوع المستخدم أو ابحث عن أي صلاحية أو ميزة لاستعراض تفاصيلها الكاملة.</p>
         </div>
       </div>
 
       <div class="filter-bar">
         <div class="role-tabs" id="roleTabs">
-          <button type="button" class="role-tab active" data-role="all">الكل (7 مستخدمين)</button>
+          <button type="button" class="role-tab active" data-role="all">الجميع (7 أدوار)</button>
           <button type="button" class="role-tab" data-role="superadmin">الماستر العام</button>
           <button type="button" class="role-tab" data-role="admin">مدير المدرسة</button>
           <button type="button" class="role-tab" data-role="staff">الكادر الإداري</button>
@@ -705,7 +678,7 @@
           <button type="button" class="role-tab" data-role="student">الطالب</button>
           <button type="button" class="role-tab" data-role="parent">ولي الأمر</button>
         </div>
-        <input type="search" id="roleSearch" class="search-box" placeholder="ابحث عن صلاحية أو ميزة (مثال: استبيان، نور، درجات)..." />
+        <input type="search" id="roleSearch" class="search-box" placeholder="ابحث عن صلاحية، تبويب، أو ميزة..." />
       </div>
 
       <div class="roles-stack" id="rolesContainer">
@@ -715,51 +688,51 @@
             <div class="role-title-wrap">
               <div class="role-icon" style="background: var(--accent-purple);">م.ع</div>
               <div>
-                <h4>1. الماستر العام (إدارة الشركة / المجمعات)</h4>
-                <span>الإشراف المركزي على جميع المدارس والمجمعات التعليمية والتأسيس السنوي</span>
+                <h4>1. الماستر العام (إدارة الشركة / المجمعات التعليمية)</h4>
+                <span>أعلى مستوى صلاحيات؛ يشرف على جميع المدارس في البوابة ويتنقل بينها فورياً</span>
               </div>
             </div>
-            <span class="role-code">Role: superadmin</span>
+            <span class="role-code">Role: superadmin • Scope: ALL Schools</span>
           </div>
           <div class="role-body">
             <div class="role-box">
-              <h5>الفائدة والقيمة</h5>
+              <h5>الفائدة ودوره في المنظومة</h5>
               <ul>
-                <li>رؤية شاملة لحظية لأداء جميع المدارس والمجمعات التابعة للشركة من شاشة واحدة.</li>
-                <li>توحيد معايير التميز المدرسي وتوزيع الموارد والكوادر بين المدارس بكفاءة.</li>
-                <li>أتمتة إغلاق العام الدراسي وترحيل الصفوف والطلاب وتأسيس العام الجديد.</li>
-                <li>إرسال التعاميم والمراسلات المركزية لجميع المدارس أو لمدارس محددة.</li>
+                <li>الإشراف المركزي على جاهزية التميز في جميع مدارس الشركة ومجمعاتها.</li>
+                <li>مقارنة وتوحيد جودة الشواهد وملفات الإنجاز والخطط العلاجية ونتائج الاستبيانات عبر المدارس.</li>
+                <li>دعم مديري المدارس في إدارة الكوادر والطلاب وضبط الصلاحيات عند الحاجة.</li>
               </ul>
             </div>
             <div class="role-box">
-              <h5>الصلاحيات الكاملة</h5>
+              <h5>الصلاحيات الكاملة (تحكم شامل دون قيود)</h5>
               <ul>
-                <li>إنشاء وتعديل المدارس والمجمعات التعليمية وإسناد حسابات مديري المدارس.</li>
-                <li>التبديل الفوري بين أي مدرسة في لوحات المتابعة وبوابة التميز المدرسي.</li>
-                <li>تشغيل وحدة ترحيل وتأسيس العام الدراسي ونقل البيانات الجماعي.</li>
-                <li>مراجعة تقارير المربي المخلص والموارد وملف الإنجاز القيادي على مستوى الشركة.</li>
-                <li>صلاحية كاملة في بوابة التميز: خطة التميز، إدارة الكوادر والطلاب، إدارة الاستبيانات وأرشيفها، والمشاركة فيها.</li>
+                <li><strong>مبدّل المدارس:</strong> قائمة اختيار في الشريط العلوي للانتقال بين أي مدرسة مسجلة (`schools`) وتطبيق كافة التبويبات عليها.</li>
+                <li><strong>خطة التميز:</strong> عرض، إضافة، تعديل، حذف، ورفع شواهد لجميع الـ 69 مؤشراً، وطباعة التقرير، وتعيين صلاحيات المعلمين.</li>
+                <li><strong>المعلمون والكادر والطلاب:</strong> إدارة كاملة لكل الفئات (إضافة/تعديل/حذف/استيراد) في المدرسة المختارة.</li>
+                <li><strong>ملفات الإنجاز:</strong> مركز استعراض وتعديل وطباعة ملفات إنجاز المعلمين والطلاب والكادر والمشرفين + ملف تميز الطلاب.</li>
+                <li><strong>الخطط العلاجية:</strong> إنشاء، تعديل، إرفاق ملفات، وطباعة الخطط العلاجية لجميع طلاب المدرسة المختارة.</li>
+                <li><strong>الاستبيانات:</strong> إعداد الاستبيان، عرض النتائج وتصفيتها، إدارة أرشيف الاستبيانات، والمشاركة في التعبئة كإدارة.</li>
               </ul>
             </div>
             <div class="role-box">
-              <h5>كيف يستخدم المنظومة؟</h5>
+              <h5>طريقة الاستخدام خطوة بخطوة</h5>
               <ol>
-                <li>يسجل الدخول بحساب الماستر العام للوصول إلى لوحة التحكم المركزية.</li>
-                <li>يضيف المدارس الجديدة وينشئ حساب مدير لكل مدرسة من الشاشة الرئيسية.</li>
-                <li>يتابع مؤشرات التميز أو التقارير الدورية باختيار المدرسة المطلوبة من القائمة.</li>
-                <li>يستخدم مركز المراسلات الرئيسي لإصدار التعاميم، وأداة الترحيل عند بداية كل عام دراسي.</li>
+                <li>يسجل الدخول بحساب الماستر العام (`super@admin.com`) ليُوجَّه تلقائياً إلى البوابة.</li>
+                <li>يختار المدرسة المطلوب متابعتها من قائمة المدارس أعلى الشريط العلوي.</li>
+                <li>يتنقل بين التبويبات الخمسة: <strong>خطة التميز</strong>، <strong>المعلمون والكادر والطلاب</strong>، <strong>ملفات الإنجاز</strong>، <strong>الخطط العلاجية</strong>، و<strong>الاستبيانات</strong>.</li>
+                <li>يستعرض نسب التوثيق أو نتائج الاستبيانات وأرشيفها، أو يفتح ملف أي معلم/طالب للتحرير والطباعة.</li>
               </ol>
             </div>
           </div>
           <div class="role-footer">
-            <strong>أهم الشاشات المتاحة:</strong>
+            <strong>التبويبات المتاحة في الشريط العلوي:</strong>
             <div class="badge-list">
-              <span class="mini-badge">لوحة الماستر</span>
-              <span class="mini-badge">ترحيل العام الدراسي</span>
-              <span class="mini-badge">إدارة موارد الشركة</span>
-              <span class="mini-badge">مركز المراسلات الرئيسي</span>
-              <span class="mini-badge">المربي المخلص</span>
-              <span class="mini-badge">بوابة التميز وإدارة الاستبيانات</span>
+              <span class="mini-badge">مبدّل المدارس</span>
+              <span class="mini-badge">خطة التميز</span>
+              <span class="mini-badge">المعلمون والكادر والطلاب</span>
+              <span class="mini-badge">ملفات الإنجاز</span>
+              <span class="mini-badge">الخطط العلاجية</span>
+              <span class="mini-badge">الاستبيانات (إدارة + أرشيف + مشاركة)</span>
             </div>
           </div>
         </article>
@@ -771,51 +744,48 @@
               <div class="role-icon" style="background: var(--accent-blue);">م.د</div>
               <div>
                 <h4>2. مدير المدرسة (الإدارة المدرسية)</h4>
-                <span>الإدارة التنفيذية الكاملة للمدرسة وتفويض الصلاحيات واعتماد الخطط والنتائج</span>
+                <span>المالك الإداري والتنفيذي لبوابة التميز داخل مدرسته</span>
               </div>
             </div>
-            <span class="role-code">Role: admin</span>
+            <span class="role-code">Role: admin • Scope: Single School</span>
           </div>
           <div class="role-body">
             <div class="role-box">
-              <h5>الفائدة والقيمة</h5>
+              <h5>الفائدة ودوره في المنظومة</h5>
               <ul>
-                <li>إدارة شاملة للمدرسة (الكوادر، الطلاب، الجداول، الاختبارات، الانضباط، والتميز) من مكان واحد.</li>
-                <li>تخفيف العبء الإداري عبر تفويض صلاحيات دقيقة للوكلاء والمرشدين والمعلمين.</li>
-                <li>متابعة قياس رضا أولياء الأمور والطلاب والمعلمين والكادر عبر الاستبيان المدمج.</li>
-                <li>توثيق شواهد التميز المدرسي ورفع الجاهزية للتقويم المؤسسي.</li>
+                <li>قيادة ملف التميز المدرسي ومتابعة استيفاء جميع المؤشرات الـ 69 قبل التقويم والاعتماد.</li>
+                <li>توزيع العمل بين المعلمين والكادر الإداري وفق صلاحيات دقيقة تمنع التداخل أو التعديل غير المصرح به.</li>
+                <li>متابعة ملفات إنجاز المنسوبين والطلاب والخطط العلاجية، وقياس رضا المجتمع المدرسي عبر الاستبيانات.</li>
               </ul>
             </div>
             <div class="role-box">
-              <h5>الصلاحيات الكاملة</h5>
+              <h5>الصلاحيات الكاملة داخل مدرسته</h5>
               <ul>
-                <li>إدارة كاملة (إضافة / تعديل / حذف / استيراد جماعي) للمعلمين، الكادر، المشرفين، الطلاب، والفصول.</li>
-                <li>تفويض صلاحيات الكادر الإداري (8 صلاحيات متخصصة) وصلاحيات تحرير مجالات التميز للمعلمين.</li>
-                <li>إدارة المواد والجدول الدراسي، متابعة تحضير الدروس، الخطط الأسبوعية، وكشوف الحضور والغياب.</li>
-                <li>إدارة الاختبارات ورصد الدرجات، معاينة بنك اختبارات المعلمين، تقييم أداء المعلمين، وسجل الطالب الشامل.</li>
-                <li>إدارة المراسلات والتعاميم، المربي المخلص، التكامل مع نظام نور، وإعدادات المدرسة وشعارها.</li>
-                <li>في بوابة التميز: فتح/إغلاق الاستبيان، بناء وتعديل الأسئلة حسب الفئة المستهدفة، عرض النتائج وتصفيتها، حفظ الاستبيان ونتائجه في <strong>أرشيف الاستبيانات</strong> وبدء استبيان جديد، والمشاركة في التعبئة.</li>
+                <li><strong>خطة التميز:</strong> تحرير كامل لكافة المؤشرات، رفع الشواهد والمرفقات، الطباعة، وفتح نافذة <strong>تعيين صلاحيات المعلمين</strong> (تحديد المجالات والمعايير المسموحة لكل معلم).</li>
+                <li><strong>المعلمون والكادر والطلاب:</strong> إضافة فردية وجماعية، تعديل، حذف، إصدار خطابات الشهادات، طباعة ملفات الإنجاز، وتحديد صلاحيات الكادر الإداري (من 3 صلاحيات تميز).</li>
+                <li><strong>ملفات الإنجاز:</strong> مركز إدارة واستعراض وتعديل ملفات إنجاز المعلمين والطلاب والكادر والمشرفين + ملف تميز الطلاب وشواهدهم.</li>
+                <li><strong>الخطط العلاجية:</strong> إنشاء، تحرير، إرفاق ملفات، وطباعة الخطط العلاجية للطلاب.</li>
+                <li><strong>الاستبيانات:</strong> فتح/إغلاق الاستبيان، تخصيص الأسئلة وتوجيهها للجميع أو لفئة محددة، استعراض النتائج وتصفيتها، حفظ الاستبيان في الأرشيف وبدء جديد، والمشاركة في التعبئة.</li>
               </ul>
             </div>
             <div class="role-box">
-              <h5>كيف يستخدم المنظومة؟</h5>
+              <h5>طريقة الاستخدام خطوة بخطوة</h5>
               <ol>
-                <li>يؤسس الفصول والمواد ويدرج المعلمين والكادر والطلاب (فردياً أو جماعياً).</li>
-                <li>يحدد صلاحيات كل وكيل/مرشد من شاشة الكادر الإداري، وصلاحيات التميز للمعلمين.</li>
-                <li>يتابع يومياً التحاضير، الحضور، الخطط العلاجية، وتقارير المربي المخلص.</li>
-                <li>يخصص الاستبيان المدرسي ويستعرض نتائج رضا جميع الفئات لاتخاذ قرارات التحسين.</li>
+                <li>يدخل إلى تبويب <strong>المعلمون والكادر والطلاب</strong> لإدراج كوادر المدرسة وطلابها وتوزيع صلاحيات التميز.</li>
+                <li>يفتح <strong>خطة التميز</strong> لرفع الشواهد المدرسية ومتابعة المؤشرات المكتملة والمتبقية وطباعتها.</li>
+                <li>يتابع من <strong>ملفات الإنجاز</strong> و<strong>الخطط العلاجية</strong> جاهزية ملفات المعلمين والطلاب والخطط المساندة.</li>
+                <li>يدخل إلى <strong>الاستبيانات</strong> لإعداد الاستبيان، نشره للفئات المستهدفة، متابعة نتائجه، ثم حفظه في الأرشيف.</li>
               </ol>
             </div>
           </div>
           <div class="role-footer">
-            <strong>أهم الشاشات المتاحة:</strong>
+            <strong>التبويبات المتاحة في الشريط العلوي:</strong>
             <div class="badge-list">
-              <span class="mini-badge">إدارة المعلمين والكادر والطلاب</span>
-              <span class="mini-badge">الجداول والمواد</span>
-              <span class="mini-badge">الاختبارات والدرجات</span>
-              <span class="mini-badge">تقييم أداء المعلمين</span>
-              <span class="mini-badge">نظام نور والإعدادات</span>
-              <span class="mini-badge">إدارة التميز والاستبيانات والأرشيف</span>
+              <span class="mini-badge">خطة التميز</span>
+              <span class="mini-badge">المعلمون والكادر والطلاب</span>
+              <span class="mini-badge">ملفات الإنجاز</span>
+              <span class="mini-badge">الخطط العلاجية</span>
+              <span class="mini-badge">الاستبيانات (إعداد + نتائج + أرشيف + مشاركة)</span>
             </div>
           </div>
         </article>
@@ -827,45 +797,48 @@
               <div class="role-icon" style="background: var(--accent-amber);">ك.إ</div>
               <div>
                 <h4>3. الكادر الإداري والوكلاء والمرشدون</h4>
-                <span>وكيل الشؤون التعليمية / الطلابية / المدرسية • المرشد الطلابي • مشرف النشاط</span>
+                <span>وكلاء الشؤون التعليمية والطلابية والمدرسية، المرشد الطلابي، ومشرف النشاط</span>
               </div>
             </div>
-            <span class="role-code">Role: staff</span>
+            <span class="role-code">Role: staff • Delegated Permissions</span>
           </div>
           <div class="role-body">
             <div class="role-box">
-              <h5>الفائدة والقيمة</h5>
+              <h5>الفائدة ودوره في المنظومة</h5>
               <ul>
-                <li>تمكين كل وكيل أو مرشد من العمل في نطاق اختصاصه الفعلي دون تشتيت.</li>
-                <li>تسريع المتابعة اليومية للغياب، شؤون الطلاب، الجداول، والتحاضير، والتنسيق مع المعلمين.</li>
-                <li>توثيق الإنجازات الإدارية والإشرافية ورفع مقترحات التطوير عبر الاستبيان.</li>
+                <li>مساندة مدير المدرسة في توثيق شواهد التميز الإدارية والإرشادية والأنشطة.</li>
+                <li>إدارة وتحديث الخطط العلاجية للطلاب ومتابعة ملفات تميز الطلاب وشواهدهم.</li>
+                <li>توثيق ملف الإنجاز الإداري الخاص به وإبداء رأيه في بيئة العمل عبر الاستبيانات.</li>
               </ul>
             </div>
             <div class="role-box">
-              <h5>الصلاحيات (مفوضة حسب المسمى الوظيفي)</h5>
+              <h5>الصلاحيات الكاملة</h5>
               <ul>
-                <li>صلاحيات أساسية متاحة: لوحة المتابعة، المربي المخلص، إدارة الاختبارات، بنك اختبارات المعلمين، الموارد، المراسلات، ملف الإنجاز الإداري، تقييم المعلمين، سجل الطالب الشامل، نظام نور، والإعدادات.</li>
-                <li>صلاحيات مرنة يفعلها المدير: متابعة التحضير، الخطط الأسبوعية، الجداول، شؤون الطلاب، الحضور والغياب، دليل المعلمين، الفصول، وملفات التميز.</li>
-                <li>في بوابة التميز: الاطلاع على خطة التميز، ملفات الإنجاز، الخطط العلاجية، والمشاركة في الاستبيان (الأسئلة العامة وأسئلة الكادر الإداري والفريق المدرسي).</li>
+                <li><strong>صلاحيات مفوضة من مدير المدرسة (في وضع التميز):</strong> ملفات التميز والتوثيق (`excellence`)، دليل وكادر المعلمين (`teachers`)، وشؤون وسجلات الطلاب (`students`).</li>
+                <li><strong>خطة التميز:</strong> استعراض المؤشرات وتوثيق الشواهد في المجالات/المعايير المصرح له بها (أو الكل ما لم تُقيَّد). لا يملك زر إدارة صلاحيات الآخرين.</li>
+                <li><strong>ملفات الإنجاز:</strong> تحرير وطباعة <strong>ملف إنجازي</strong> الإداري الشخصي + استعراض وتحرير <strong>ملف تميز الطلاب وشواهدهم</strong>.</li>
+                <li><strong>الخطط العلاجية:</strong> إنشاء، تحرير، إرفاق مستندات، وطباعة الخطط العلاجية للطلاب.</li>
+                <li><strong>الاستبيانات:</strong> المشاركة في تعبئة الاستبيان للأسئلة الموجهة للجميع (`all`) أو للفريق الداخلي (`internal`) أو للكادر (`staff`).</li>
               </ul>
             </div>
             <div class="role-box">
-              <h5>كيف يستخدم المنظومة؟</h5>
+              <h5>طريقة الاستخدام خطوة بخطوة</h5>
               <ol>
-                <li>يدخل برقم الهوية وكلمة المرور بعد إضافته وتحديد صلاحياته من قِبل مدير المدرسة.</li>
-                <li>يتابع المهام اليومية المخصصة له (مثلاً: الحضور وسجل الطالب لوكيل الطلاب، أو التحاضير والجداول لوكيل الشؤون التعليمية).</li>
-                <li>يتواصل مع المعلمين والأسر عبر المراسلات والتعاميم ويشارك في استبيان التميز المدرسي.</li>
+                <li>يسجل الدخول برقم الهوية وكلمة المرور بعد إضافته من قِبل مدير المدرسة واختيار مسماه الوظيفي.</li>
+                <li>يدخل إلى <strong>خطة التميز</strong> لرفع الشواهد المرتبطة بمهامه (كالانضباط، الإرشاد، النشاط، أو الأمن والسلامة).</li>
+                <li>يتابع <strong>الخطط العلاجية</strong> و<strong>ملف تميز الطلاب</strong> ويحفظ ملف إنجازه الإداري الشخصي.</li>
+                <li>يفتح تبويب <strong>الاستبيانات</strong> لتعبئة استبيان الكادر الإداري وإرسال مقترحاته.</li>
               </ol>
             </div>
           </div>
           <div class="role-footer">
-            <strong>القوالب الوظيفية الجاهزة:</strong>
+            <strong>القوالب الوظيفية المتاحة للكادر:</strong>
             <div class="badge-list">
               <span class="mini-badge">وكيل الشؤون التعليمية</span>
               <span class="mini-badge">وكيل شؤون الطلاب</span>
               <span class="mini-badge">وكيل الشؤون المدرسية</span>
               <span class="mini-badge">المرشد الطلابي</span>
-              <span class="mini-badge">مشرف النشاط</span>
+              <span class="mini-badge">مشرف النشاط المدرسي</span>
               <span class="mini-badge">مسمى مخصص</span>
             </div>
           </div>
@@ -878,48 +851,46 @@
               <div class="role-icon" style="background: var(--accent-cyan);">م.ت</div>
               <div>
                 <h4>4. المشرف التربوي / التعليمي</h4>
-                <span>ضمان جودة التدريس، الزيارات الإشرافية، تقييم المعلمين، ومتابعة الاختبارات</span>
+                <span>متابعة معايير التعليم والتعلم والخطط العلاجية وملفات التميز والاستبيان</span>
               </div>
             </div>
             <span class="role-code">Role: supervisor</span>
           </div>
           <div class="role-body">
             <div class="role-box">
-              <h5>الفائدة والقيمة</h5>
+              <h5>الفائدة ودوره في المنظومة</h5>
               <ul>
-                <li>متابعة رقمية دقيقة لتحضير الدروس والخطط الأسبوعية دون الحاجة لملفات ورقية.</li>
-                <li>توثيق الزيارات الصفية وتقييم أداء المعلمين بناءً على مؤشرات موضوعية.</li>
-                <li>مراجعة جودة الاختبارات والخطط العلاجية ومستوى تحصيل الطلاب.</li>
+                <li>الاطلاع على شواهد معايير التعليم والتعلم ونواتج التعلم وتقديم الدعم التربوي.</li>
+                <li>مراجعة الخطط العلاجية للطلاب وشواهد التميز الطلابي، وتوثيق ملف الإنجاز الإشرافي الخاص به.</li>
+                <li>المساهمة بالتغذية الراجعة المؤسسية في الاستبيانات المدرسية.</li>
               </ul>
             </div>
             <div class="role-box">
               <h5>الصلاحيات الكاملة</h5>
               <ul>
-                <li>استعراض وتقييم تحضير الدروس والخطط الأسبوعية والجداول المدرسية.</li>
-                <li>تقييم أداء المعلمين وتوثيق الزيارات الإشرافية عبر مركز تقييم الأداء.</li>
-                <li>معاينة بنك اختبارات المعلمين ومصفوفة الاختبارات وسجل الطالب الشامل.</li>
-                <li>الاطلاع على دليل المعلمين، كشوف الحضور والغياب، التقارير الدورية، المراسلات، ملف الإنجاز الإشرافي، ونظام نور.</li>
-                <li>في بوابة التميز: استعراض خطة التميز، ملفات الإنجاز، الخطط العلاجية، والمشاركة في الاستبيان ضمن فئة الكادر الإشرافي والإداري.</li>
+                <li><strong>خطة التميز:</strong> استعراض خطة التميز وتوثيق الشواهد وفق صلاحيات التحرير الممنوحة له.</li>
+                <li><strong>ملفات الإنجاز:</strong> إدارة وتحرير وطباعة <strong>ملف إنجازي</strong> الإشرافي الشخصي، بالإضافة إلى استعراض وإدارة <strong>ملف تميز الطلاب وشواهدهم</strong>.</li>
+                <li><strong>الخطط العلاجية:</strong> إعداد ومراجعة وتحرير وطباعة الخطط العلاجية للطلاب.</li>
+                <li><strong>الاستبيانات:</strong> المشاركة في تعبئة الاستبيان ضمن فئة الكادر الإداري والإشرافي (`staff`) والفريق الداخلي (`internal`) والجميع (`all`).</li>
+                <li><strong>القيود:</strong> لا يظهر له تبويب إدارة المعلمين والكادر والطلاب ولا تبويب إدارة ونتائج الاستبيانات.</li>
               </ul>
             </div>
             <div class="role-box">
-              <h5>كيف يستخدم المنظومة؟</h5>
+              <h5>طريقة الاستخدام خطوة بخطوة</h5>
               <ol>
-                <li>يسجل الدخول عبر حسابه الإشرافي لاستعراض مؤشرات الأداء التعليمي بالمدرسة.</li>
-                <li>يراجع تحاضير المعلمين واختباراتهم ويُسجّل ملاحظاته وتوصياته التطويرية.</li>
-                <li>ينفذ تقييمات الأداء والزيارات الإشرافية، ويشارك في استبيان التميز لتقييم البيئة التعليمية.</li>
+                <li>يسجل الدخول بحسابه الإشرافي لاستعراض بوابة التميز بالمدرسة.</li>
+                <li>يتابع من <strong>خطة التميز</strong> و<strong>الخطط العلاجية</strong> جودة الشواهد والإجراءات العلاجية المنفذة.</li>
+                <li>يبني ويطبع <strong>ملف إنجازه الإشرافي</strong> ويشارك في <strong>الاستبيانات</strong> الموجهة للكوادر الإشرافية.</li>
               </ol>
             </div>
           </div>
           <div class="role-footer">
-            <strong>أهم الشاشات المتاحة:</strong>
+            <strong>التبويبات المتاحة في الشريط العلوي:</strong>
             <div class="badge-list">
-              <span class="mini-badge">تقييم أداء المعلمين</span>
-              <span class="mini-badge">متابعة التحضير والخطط</span>
-              <span class="mini-badge">بنك الاختبارات</span>
-              <span class="mini-badge">ملف الإنجاز الإشرافي</span>
-              <span class="mini-badge">سجل الطالب الشامل</span>
-              <span class="mini-badge">استبيان التميز</span>
+              <span class="mini-badge">خطة التميز</span>
+              <span class="mini-badge">ملفات الإنجاز (ملفي + تميز الطلاب)</span>
+              <span class="mini-badge">الخطط العلاجية</span>
+              <span class="mini-badge">الاستبيانات (مشاركة الكادر)</span>
             </div>
           </div>
         </article>
@@ -928,52 +899,51 @@
         <article class="role-card" data-role="teacher">
           <div class="role-header">
             <div class="role-title-wrap">
-              <div class="role-icon" style="background: var(--accent-emerald);">م.ع</div>
+              <div class="role-icon" style="background: var(--accent-emerald);">م</div>
               <div>
                 <h4>5. المعلم</h4>
-                <span>إدارة الحصص والتدريس اليومي، الاختبارات، الخطط العلاجية، وملف الإنجاز المهني</span>
+                <span>بناء ملف الإنجاز المهني، توثيق مؤشرات التميز المصرح بها، الخطط العلاجية، والاستبيان</span>
               </div>
             </div>
-            <span class="role-code">Role: teacher</span>
+            <span class="role-code">Role: teacher • Scoped Excellence Edit</span>
           </div>
           <div class="role-body">
             <div class="role-box">
-              <h5>الفائدة والقيمة</h5>
+              <h5>الفائدة ودوره في المنظومة</h5>
               <ul>
-                <li>تبسيط تحضير الدروس والخطط الأسبوعية والواجبات وبناء الاختبارات وأوراق العمل في منصة واحدة.</li>
-                <li>رصد الدرجات وبناء الخطط العلاجية للطلاب المتعثرين ومتابعتها بسهولة.</li>
-                <li>بناء ملف إنجاز مهني إلكتروني موثق بالحصص والشواهد ونظام تحفيز ونقاط نشاط.</li>
-                <li>إيصال صوته واحتياجاته المهنية والتقنية للإدارة عبر استبيان التميز.</li>
+                <li>توثيق شواهد التميز الخاصة بالتعليم والتعلم والمبادرات التربوية في المؤشرات المسندة إليه.</li>
+                <li>إعداد وتحديث ملف إنجازه الإلكتروني وفق المعايير العالمية وطباعته بضغطة زر.</li>
+                <li>إعداد ومتابعة الخطط العلاجية للطلاب ودعم ملفات تميزهم وإنجازاتهم.</li>
+                <li>نقل احتياجاته المهنية والتقنية وآرائه لإدارة المدرسة عبر استبيان المعلم.</li>
               </ul>
             </div>
             <div class="role-box">
               <h5>الصلاحيات الكاملة</h5>
               <ul>
-                <li>إعداد تحضير الدروس، الخطط الأسبوعية، رفع المواد التعليمية، وإنشاء وتصحيح الواجبات.</li>
-                <li>إنشاء الاختبارات وبنك الأسئلة، رصد الدرجات، وإعداد الخطط العلاجية، وتسجيل حضور الطلاب.</li>
-                <li>إعداد تقارير المربي المخلص الدورية، تحديث سجل الطالب الشامل، ومتابعة تقييمات الأداء والزيارات.</li>
-                <li>إدارة ملف الإنجاز التعليمي الخاص به والتواصل عبر المراسلات المدرسية.</li>
-                <li>في بوابة التميز: استعراض خطة التميز وتحرير المجالات والمعايير المصرح له بها من المدير فقط، متابعة الخطط العلاجية، والمشاركة في الاستبيان (الأسئلة العامة وأسئلة المعلمين والفريق الداخلي).</li>
+                <li><strong>خطة التميز:</strong> عرض كل المؤشرات؛ مع صلاحية تحرير ورفع الشواهد في <strong>المجالات والمعايير التي حددها له المدير فقط</strong> (`excellenceAllowedDomains` / `excellenceAllowedCriteria`) — وإذا لم تُقيَّد تظهر له كلها قابلة للتحرير.</li>
+                <li><strong>ملفات الإنجاز:</strong> تحرير وحفظ وطباعة <strong>ملف إنجازي</strong> التربوي الشخصي + استعراض وإدارة <strong>ملف تميز الطلاب وشواهدهم</strong>.</li>
+                <li><strong>الخطط العلاجية:</strong> إنشاء وتحديث وإرفاق الملفات وطباعة الخطط العلاجية للطلاب.</li>
+                <li><strong>الاستبيانات:</strong> تعبئة وإرسال وتحديث مشاركته في الاستبيان (أسئلة الجميع `all` + الفريق الداخلي `internal` + المعلمين فقط `teacher`).</li>
+                <li><strong>القيود:</strong> لا يمكنه تعديل مؤشرات غير مصرح له بها، ولا يملك إدارة حسابات الآخرين أو نتائج الاستبيانات.</li>
               </ul>
             </div>
             <div class="role-box">
-              <h5>كيف يستخدم المنظومة؟</h5>
+              <h5>طريقة الاستخدام خطوة بخطوة</h5>
               <ol>
-                <li>يدخل يومياً لمتابعة جدوله الدراسي وإعداد التحضير والخطة الأسبوعية ورفع المواد والواجبات.</li>
-                <li>يرصد الغياب في الحصص وينشئ الاختبارات ويرصد الدرجات والخطط العلاجية.</li>
-                <li>يوثق شواهده في ملف الإنجاز وفي معايير التميز المصرح له بتحريرها، ويشارك في استبيان التميز المدرسي.</li>
+                <li>يدخل برقم الهوية وكلمة المرور بعد إضافته من المدير.</li>
+                <li>يفتح <strong>خطة التميز</strong> ويرفع الشواهد (نصوص، صور، ملفات PDF، روابط) في المعايير المسندة إليه.</li>
+                <li>يحدث بيانات <strong>ملف إنجازه الإلكتروني</strong> ويعدّ <strong>الخطط العلاجية</strong> للطلاب المحتاجين للدعم.</li>
+                <li>يفتح تبويب <strong>الاستبيانات</strong> لتقييم البيئة التعليمية والوسائل التقنية وتقديم مقترحاته.</li>
               </ol>
             </div>
           </div>
           <div class="role-footer">
-            <strong>أهم الشاشات المتاحة:</strong>
+            <strong>التبويبات المتاحة في الشريط العلوي:</strong>
             <div class="badge-list">
-              <span class="mini-badge">التحضير والخطة الأسبوعية</span>
-              <span class="mini-badge">الاختبارات والواجبات</span>
-              <span class="mini-badge">رصد الدرجات والخطط العلاجية</span>
-              <span class="mini-badge">الحضور والغياب</span>
-              <span class="mini-badge">ملف الإنجاز ومعايير التميز</span>
-              <span class="mini-badge">استبيان المعلم</span>
+              <span class="mini-badge">خطة التميز (حسب الصلاحية)</span>
+              <span class="mini-badge">ملفات الإنجاز (ملف إنجازي + تميز الطلاب)</span>
+              <span class="mini-badge">الخطط العلاجية</span>
+              <span class="mini-badge">الاستبيانات (استبيان المعلم)</span>
             </div>
           </div>
         </article>
@@ -985,48 +955,46 @@
               <div class="role-icon" style="background: var(--accent-indigo);">ط</div>
               <div>
                 <h4>6. الطالب</h4>
-                <span>التعلم التفاعلي، متابعة الواجبات والاختبارات، وتوثيق ملف التميز والإنجاز الشخصي</span>
+                <span>توثيق الشهادات والمواهب في ملف التميز الطلابي، متابعة الخطة العلاجية، وتعبئة الاستبيان</span>
               </div>
             </div>
             <span class="role-code">Role: student</span>
           </div>
           <div class="role-body">
             <div class="role-box">
-              <h5>الفائدة والقيمة</h5>
+              <h5>الفائدة ودوره في المنظومة</h5>
               <ul>
-                <li>الاطلاع المنظم على الجدول، الخطة الأسبوعية، الدروس، والمواد التعليمية من أي جهاز.</li>
-                <li>تفاعل سريع مع الواجبات، أوراق العمل التفاعلية، والاختبارات الإلكترونية ومعرفة النتائج.</li>
-                <li>توثيق شهادات التفوق والمبادرات في ملف التميز الطلابي ومتابعة خطته العلاجية.</li>
-                <li>المشاركة في تقييم البيئة المدرسية عبر استبيان الطالب.</li>
+                <li>جمع وتوثيق كافة شهادات التفوق والمشاريع العلمية والمسابقات والأعمال التطوعية في ملف رقمي واحد.</li>
+                <li>معرفة مجالات التركيز والإجراءات الداعمة في خطته العلاجية بوضوح وشفافية.</li>
+                <li>المشاركة بصوته ورأيه في تطوير البيئة المدرسية والأنشطة عبر استبيان الطالب.</li>
               </ul>
             </div>
             <div class="role-box">
               <h5>الصلاحيات الكاملة</h5>
               <ul>
-                <li>عرض الجدول الدراسي، الخطة الأسبوعية، الدروس والمواد المرفوعة، وتحضير الحصص المخصص للطالب.</li>
-                <li>تصفح وحل الواجبات، أوراق العمل التفاعلية، والاختبارات الإلكترونية، ومراجعة الدرجات.</li>
-                <li>استلام المراسلات والتعاميم المدرسية وإدارة ملف إنجازه الأكاديمي.</li>
-                <li>في بوابة التميز: تحرير وإضافة شواهد في «ملف تميزي وإنجازي»، الاطلاع على «خطتي العلاجية» (قراءة فقط)، وتعبئة «استبيان الطالب».</li>
+                <li><strong>ملف تميزي وإنجازي:</strong> إضافة، تعديل، حذف، رفع مرفقات/صور/روابط لشواهده عبر 6 تصنيفات معتمدة، وفتح/تحرير ملف إنجازه الطلابي الإلكتروني وطباعته.</li>
+                <li><strong>خطتي العلاجية:</strong> صلاحية <strong>عرض للقراءة فقط</strong> (`readOnly`) لخطته العلاجية وإجراءاتها وملاحظات المتابعة ومرفقاتها دون تعديل.</li>
+                <li><strong>الاستبيانات:</strong> تعبئة وتحديث إجاباته في استبيان الطالب (أسئلة الجميع `all` + أسئلة الطلاب فقط `student`).</li>
+                <li><strong>مجالات التميز المعتمدة:</strong> استعراض بطاقات تعريفية بمجالات التميز الأربعة في مدرسته.</li>
+                <li><strong>القيود:</strong> معزول تماماً عن شاشات الإدارة والمعلمين والطلاب الآخرين، ولا يطلع على نتائج الاستبيانات.</li>
               </ul>
             </div>
             <div class="role-box">
-              <h5>كيف يستخدم المنظومة؟</h5>
+              <h5>طريقة الاستخدام خطوة بخطوة</h5>
               <ol>
-                <li>يسجل الدخول برقم الهوية الوطنية وكلمة المرور المخصصة له.</li>
-                <li>يتابع يومياً الخطة الأسبوعية والواجبات وأوراق العمل التفاعلية والاختبارات.</li>
-                <li>يرفع إنجازاته وشهاداته في ملف التميز الطلابي ويشارك برأيه في الاستبيان المدرسي.</li>
+                <li>يسجل الدخول برقم هويته الوطنية وكلمة المرور ليظهر له مباشرة تبويب <strong>ملف تميزي وإنجازي</strong>.</li>
+                <li>يضيف شواهده وشهاداته ومبادراته مع الصور أو الملفات أو الروابط، ويمكنه طباعة ملفه.</li>
+                <li>ينتقل إلى <strong>خطتي العلاجية</strong> لمتابعة خطوات الدعم الموصى بها له.</li>
+                <li>يفتح <strong>الاستبيانات</strong> (من الشريط العلوي أو زر الاستبيانات) للمشاركة برأيه في المدرسة والأنشطة.</li>
               </ol>
             </div>
           </div>
           <div class="role-footer">
-            <strong>أهم الشاشات المتاحة:</strong>
+            <strong>التبويبات المتاحة في الشريط العلوي:</strong>
             <div class="badge-list">
-              <span class="mini-badge">الجدول والخطة الأسبوعية</span>
-              <span class="mini-badge">أوراق العمل التفاعلية</span>
-              <span class="mini-badge">الواجبات والاختبارات</span>
-              <span class="mini-badge">ملف تميزي وإنجازي</span>
-              <span class="mini-badge">خطتي العلاجية</span>
-              <span class="mini-badge">استبيان الطالب</span>
+              <span class="mini-badge">ملف تميزي وإنجازي (تحرير + طباعة)</span>
+              <span class="mini-badge">خطتي العلاجية (قراءة فقط)</span>
+              <span class="mini-badge">الاستبيانات (استبيان الطالب)</span>
             </div>
           </div>
         </article>
@@ -1038,60 +1006,57 @@
               <div class="role-icon" style="background: var(--accent-rose);">و.أ</div>
               <div>
                 <h4>7. ولي الأمر</h4>
-                <span>المتابعة الأسرية الذكية لمستوى الأبناء الأكاديمي والسلوكي والشراكة مع المدرسة</span>
+                <span>متابعة ملف تميز الابن وخطته العلاجية والمشاركة الفاعلة في استبيان ولي الأمر</span>
               </div>
             </div>
-            <span class="role-code">Role: parent</span>
+            <span class="role-code">Role: parent • Linked by Student ID</span>
           </div>
           <div class="role-body">
             <div class="role-box">
-              <h5>الفائدة والقيمة</h5>
+              <h5>الفائدة ودوره في المنظومة</h5>
               <ul>
-                <li>الاطلاع الفوري على مستوى الابن/الأبناء في الاختبارات والواجبات والانضباط والسجل الشامل.</li>
-                <li>قراءة التقارير الدورية للمربي المخلص ومعرفة نقاط القوة والخطط العلاجية أولاً بأول.</li>
-                <li>التواصل المباشر مع المدرسة وتقديم التغذية الراجعة والمقترحات عبر الاستبيان.</li>
+                <li>الاطلاع الفوري على إنجازات ابنه وشهاداته ومشاركاته في ملف التميز الطلابي.</li>
+                <li>متابعة الخطة العلاجية للابن ومجالات التركيز ودور الأسرة في المتابعة المنزلية.</li>
+                <li>إيصال تقييمه لجودة التعليم والتواصل الأسري ومقترحاته التطويرية مباشرة لإدارة المدرسة.</li>
               </ul>
             </div>
             <div class="role-box">
               <h5>الصلاحيات الكاملة</h5>
               <ul>
-                <li>ربط الحساب بالطالب (أو عدة أبناء) عبر رقم الهوية الوطنية للطالب والتبديل بينهم.</li>
-                <li>عرض تقارير المربي المخلص، تقارير الاختبارات والدرجات، وسجل متابعة الطالب الشامل.</li>
-                <li>عرض أوراق العمل، الخطة الأسبوعية، الجدول، الواجبات، وملف تميز الطالب (صلاحية قراءة ومتابعة).</li>
-                <li>استلام المراسلات والتعاميم المدرسية.</li>
-                <li>في بوابة التميز: الاطلاع على ملف تميز الطالب والخطة العلاجية (للقراءة فقط)، والمشاركة في «استبيان ولي الأمر».</li>
+                <li><strong>الاستبيانات (الشاشة الافتتاحية عند الدخول):</strong> تعبئة وإرسال وتحديث استبيان ولي الأمر (أسئلة الجميع `all` + أسئلة أولياء الأمور فقط `parent`).</li>
+                <li><strong>ملف تميز الطالب (عند ربط الحساب بهوية الطالب):</strong> صلاحية <strong>عرض للقراءة فقط</strong> (`readOnly`) لشواهد ومبادرات الابن وملف إنجازه دون تعديل أو حذف.</li>
+                <li><strong>الخطة العلاجية (عند ربط الحساب بهوية الطالب):</strong> صلاحية <strong>عرض للقراءة فقط</strong> لخطة الابن العلاجية وتفاصيلها ومرفقاتها.</li>
+                <li><strong>مجالات التميز المعتمدة:</strong> استعراض تعريف مجالات التميز الأربعة في المدرسة.</li>
+                <li><strong>القيود:</strong> يطلع فقط على بيانات الطالب المرتبط به ولا يملك أي صلاحيات تعديل إدارية أو استعراض لنتائج الآخرين.</li>
               </ul>
             </div>
             <div class="role-box">
-              <h5>كيف يستخدم المنظومة؟</h5>
+              <h5>طريقة الاستخدام خطوة بخطوة</h5>
               <ol>
-                <li>يسجل الدخول بحساب ولي الأمر أو ينشئ حساباً مربوطاً برقم هوية الطالب المسجل بالمدرسة.</li>
-                <li>يتنقل بين الأبناء المرتبطين لمتابعة الدرجات، الغياب، الخطط الأسبوعية، والتقارير الدورية.</li>
-                <li>يشارك في استبيان التميز المدرسي لتقييم جودة التعليم والتواصل الأسري وإرسال مقترحاته.</li>
+                <li>يسجل الدخول بحساب ولي الأمر (أو ينشئ حساباً جديداً ويربطه برقم هوية الطالب `studentNationalId`).</li>
+                <li>تفتح له مباشرة واجهة <strong>الاستبيانات</strong> ليُقيّم مستوى التعليم والتواصل والبيئة المدرسية ويرسل مقترحاته.</li>
+                <li>يستعرض من التبويب العلوي <strong>ملف تميز الطالب</strong> و<strong>الخطة العلاجية</strong> لمتابعة إنجازات ابنه وخطط دعمه.</li>
               </ol>
             </div>
           </div>
           <div class="role-footer">
-            <strong>أهم الشاشات المتاحة:</strong>
+            <strong>التبويبات المتاحة في الشريط العلوي:</strong>
             <div class="badge-list">
-              <span class="mini-badge">تقارير المربي المخلص</span>
-              <span class="mini-badge">تقارير الدرجات والاختبارات</span>
-              <span class="mini-badge">سجل الطالب الشامل</span>
-              <span class="mini-badge">ملف تميز الطالب (قراءة)</span>
-              <span class="mini-badge">الخطة العلاجية (قراءة)</span>
-              <span class="mini-badge">استبيان ولي الأمر</span>
+              <span class="mini-badge">ملف تميز الطالب (قراءة فقط — عند الربط)</span>
+              <span class="mini-badge">الخطة العلاجية (قراءة فقط — عند الربط)</span>
+              <span class="mini-badge">الاستبيانات (استبيان ولي الأمر)</span>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Permissions Comparison Matrix -->
+    <!-- 3. Full Permissions Matrix -->
     <section id="matrix">
       <div class="section-head">
         <div>
-          <h3>3. مصفوفة مقارنة الصلاحيات عبر المنظومة</h3>
-          <p>مقارنة سريعة توضح مستوى الوصول لكل دور في الوحدات الأساسية وبوابة التميز والاستبيان.</p>
+          <h3>3. مصفوفة الصلاحيات الكاملة عبر كل وظائف البوابة</h3>
+          <p>مقارنة دقيقة لنوع الصلاحية (تحكم كامل، مفوض، قراءة فقط، أو غير متاح) لكل مستخدم.</p>
         </div>
       </div>
 
@@ -1099,7 +1064,7 @@
         <table>
           <thead>
             <tr>
-              <th>الوحدة / الصلاحية</th>
+              <th>الوظيفة / الصلاحية داخل البوابة</th>
               <th>الماستر العام</th>
               <th>مدير المدرسة</th>
               <th>الكادر الإداري</th>
@@ -1111,236 +1076,366 @@
           </thead>
           <tbody>
             <tr>
-              <td>إدارة المدارس والمجمعات والترحيل السنوي</td>
+              <td>التبديل بين مدارس الشركة (School Switcher)</td>
               <td class="yes">تحكم كامل</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
             </tr>
             <tr>
-              <td>إدارة الكوادر، المعلمين، الطلاب، والفصول</td>
-              <td class="yes">كامل (كل المدارس)</td>
-              <td class="yes">تحكم كامل</td>
+              <td>عرض خطة التميز (4 مجالات • 11 معياراً • 69 مؤشراً)</td>
+              <td class="yes">عرض كامل</td>
+              <td class="yes">عرض كامل</td>
+              <td class="yes">عرض كامل</td>
+              <td class="yes">عرض كامل</td>
+              <td class="yes">عرض كامل</td>
+              <td class="read">نبذة المجالات</td>
+              <td class="read">نبذة المجالات</td>
+            </tr>
+            <tr>
+              <td>إضافة/تعديل/حذف شواهد خطة التميز ورفع الملفات</td>
+              <td class="yes">كل المؤشرات</td>
+              <td class="yes">كل المؤشرات</td>
               <td class="partial">حسب التفويض</td>
-              <td class="partial">عرض المعلمين</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-            </tr>
-            <tr>
-              <td>تفويض صلاحيات الكادر ومعايير التميز</td>
-              <td class="yes">تحكم كامل</td>
-              <td class="yes">تحكم كامل</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-            </tr>
-            <tr>
-              <td>التحضير، الخطط الأسبوعية، والجداول</td>
-              <td class="partial">متابعة</td>
-              <td class="yes">إدارة ومتابعة</td>
               <td class="partial">حسب التفويض</td>
-              <td class="yes">متابعة وتقييم</td>
-              <td class="yes">إنشاء وتنفيذ</td>
-              <td class="partial">عرض</td>
-              <td class="partial">عرض (للأبناء)</td>
+              <td class="partial">المجالات/المعايير المصرح بها</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
             </tr>
             <tr>
-              <td>الواجبات، المواد، وأوراق العمل</td>
-              <td class="no">—</td>
-              <td class="partial">متابعة</td>
-              <td class="partial">متابعة</td>
-              <td class="partial">متابعة</td>
-              <td class="yes">إنشاء وتصحيح</td>
-              <td class="yes">حل وتفاعل</td>
-              <td class="partial">عرض ومراجعة</td>
-            </tr>
-            <tr>
-              <td>الاختبارات وبنك الأسئلة ورصد الدرجات</td>
-              <td class="no">—</td>
-              <td class="yes">إدارة واعتماد</td>
-              <td class="yes">إدارة ومتابعة</td>
-              <td class="yes">مراجعة ومعاينة</td>
-              <td class="yes">إنشاء ورصد</td>
-              <td class="yes">أداء وعرض نتائج</td>
-              <td class="partial">تقارير الدرجات</td>
-            </tr>
-            <tr>
-              <td>تقييم أداء المعلمين والزيارات الصفية</td>
-              <td class="partial">متابعة</td>
-              <td class="yes">تقييم واعتماد</td>
-              <td class="yes">تقييم ومتابعة</td>
-              <td class="yes">تقييم وزيارات</td>
-              <td class="partial">عرض تقييمه</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-            </tr>
-            <tr>
-              <td>الحضور والغياب وسجل الطالب الشامل</td>
-              <td class="no">—</td>
-              <td class="yes">إدارة وتصدير</td>
-              <td class="partial">حسب التفويض</td>
-              <td class="yes">متابعة</td>
-              <td class="yes">رصد لطلابه</td>
-              <td class="no">—</td>
-              <td class="partial">متابعة الأبناء</td>
-            </tr>
-            <tr>
-              <td>التقارير الدورية (المربي المخلص)</td>
-              <td class="yes">على مستوى الشركة</td>
-              <td class="yes">على مستوى المدرسة</td>
-              <td class="yes">متابعة وإدارة</td>
-              <td class="yes">متابعة</td>
-              <td class="yes">إعداد لطلابه</td>
-              <td class="no">—</td>
-              <td class="partial">عرض تقارير الابن</td>
-            </tr>
-            <tr>
-              <td>الخطط العلاجية</td>
-              <td class="yes">متابعة وإدارة</td>
-              <td class="yes">متابعة وإدارة</td>
-              <td class="yes">متابعة وإدارة</td>
-              <td class="yes">متابعة وإدارة</td>
-              <td class="yes">إعداد ومتابعة</td>
-              <td class="partial">عرض (قراءة فقط)</td>
-              <td class="partial">عرض (قراءة فقط)</td>
-            </tr>
-            <tr>
-              <td>خطة التميز المدرسي وملفات الإنجاز</td>
+              <td>تعيين صلاحيات المعلمين على معايير التميز</td>
               <td class="yes">تحكم كامل</td>
               <td class="yes">تحكم كامل</td>
-              <td class="partial">عرض / حسب التفويض</td>
-              <td class="partial">عرض ومتابعة</td>
-              <td class="partial">تحرير المعايير المصرح بها</td>
-              <td class="yes">ملف التميز الطلابي</td>
-              <td class="partial">عرض ملف الابن</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
             </tr>
             <tr>
-              <td>استبيان التميز المدرسي (تخصيص، نتائج، وأرشيف)</td>
-              <td class="yes">إدارة وأرشيف</td>
-              <td class="yes">إدارة وأرشيف</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
-              <td class="no">—</td>
+              <td>طباعة تقرير التميز المدرسي الشامل</td>
+              <td class="yes">متاح</td>
+              <td class="yes">متاح</td>
+              <td class="yes">متاح</td>
+              <td class="yes">متاح</td>
+              <td class="yes">متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
             </tr>
             <tr>
-              <td>استبيان التميز المدرسي (المشاركة والتعبئة)</td>
-              <td class="yes">مشارك (فئة الإدارة)</td>
-              <td class="yes">مشارك (فئة الإدارة)</td>
-              <td class="yes">مشارك (فئة الكادر)</td>
-              <td class="yes">مشارك (فئة الكادر)</td>
-              <td class="yes">مشارك (فئة المعلم)</td>
-              <td class="yes">مشارك (فئة الطالب)</td>
-              <td class="yes">مشارك (فئة ولي الأمر)</td>
+              <td>إدارة المعلمين (إضافة فردي/جماعي، تعديل، حذف، شهادات)</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+            </tr>
+            <tr>
+              <td>إدارة الكادر الإداري وتفويض صلاحياتهم</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+            </tr>
+            <tr>
+              <td>إدارة الطلاب (إضافة فردي/جماعي، تعديل، حذف، فرز)</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+            </tr>
+            <tr>
+              <td>ملفات الإنجاز الإلكترونية للمنسوبين والطلاب</td>
+              <td class="yes">إدارة للجميع</td>
+              <td class="yes">إدارة للجميع</td>
+              <td class="partial">ملف إنجازه فقط</td>
+              <td class="partial">ملف إنجازه فقط</td>
+              <td class="partial">ملف إنجازه فقط</td>
+              <td class="partial">ملف إنجازه فقط</td>
+              <td class="no">غير متاح</td>
+            </tr>
+            <tr>
+              <td>ملف تميز الطالب وشواهده (6 تصنيفات)</td>
+              <td class="yes">إدارة كل الطلاب</td>
+              <td class="yes">إدارة كل الطلاب</td>
+              <td class="yes">إدارة كل الطلاب</td>
+              <td class="yes">إدارة كل الطلاب</td>
+              <td class="yes">إدارة كل الطلاب</td>
+              <td class="yes">تحرير ملفه</td>
+              <td class="read">قراءة فقط (لابنه)</td>
+            </tr>
+            <tr>
+              <td>الخطط العلاجية للطلاب (إنشاء، تحرير، مرفقات، طباعة)</td>
+              <td class="yes">إدارة كل الطلاب</td>
+              <td class="yes">إدارة كل الطلاب</td>
+              <td class="yes">إدارة كل الطلاب</td>
+              <td class="yes">إدارة كل الطلاب</td>
+              <td class="yes">إدارة كل الطلاب</td>
+              <td class="read">قراءة فقط (لخطته)</td>
+              <td class="read">قراءة فقط (لابنه)</td>
+            </tr>
+            <tr>
+              <td>إعداد وتخصيص الاستبيان وفتحه/إغلاقه</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+            </tr>
+            <tr>
+              <td>عرض نتائج الاستبيان وتصفيتها حسب الفئات</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+            </tr>
+            <tr>
+              <td>أرشيف الاستبيانات (حفظ، بدء جديد، استرجاع، حذف)</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="yes">تحكم كامل</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+              <td class="no">غير متاح</td>
+            </tr>
+            <tr>
+              <td>المشاركة في تعبئة الاستبيان (حسب الفئة الموجهة)</td>
+              <td class="yes">بفئة الإدارة</td>
+              <td class="yes">بفئة الإدارة</td>
+              <td class="yes">بفئة الكادر</td>
+              <td class="yes">بفئة الكادر</td>
+              <td class="yes">بفئة المعلم</td>
+              <td class="yes">بفئة الطالب</td>
+              <td class="yes">بفئة ولي الأمر</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Delegated Permissions & Survey -->
-    <section id="delegation">
+    <!-- 4. Excellence Framework -->
+    <section id="excellence-framework">
       <div class="section-head">
         <div>
-          <h3>4. نظام الصلاحيات المفوضة والاستبيان متعدد الفئات</h3>
-          <p>تفاصيل الصلاحيات الثمان القابلة للتخصيص للكادر الإداري، وآلية استهداف الفئات في الاستبيان.</p>
+          <h3>4. هيكل خطة التميز المدرسي (4 مجالات • 11 معياراً • 69 مؤشراً)</h3>
+          <p>تتوزع مؤشرات التميز المعتمدة (56 مؤشراً رسمياً + 13 مؤشراً احتياطياً) على أربعة مجالات رئيسية:</p>
         </div>
       </div>
 
-      <div class="perm-grid" style="margin-bottom: 22px;">
-        <div class="perm-item">
-          <strong>1. متابعة تحضير الدروس (preparations)</strong>
-          <span>الاطلاع على تحضير المعلمين والتقييم التربوي.</span>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill pill-teal">المجال الأول (1)</span>
+          <h4>الإدارة المدرسية</h4>
+          <ul>
+            <li><strong>المعيار (1-1):</strong> التخطيط</li>
+            <li><strong>المعيار (1-2):</strong> قيادة العملية التعليمية</li>
+            <li><strong>المعيار (1-3):</strong> المجتمع المدرسي</li>
+            <li><strong>المعيار (1-4):</strong> التطوير المؤسسي</li>
+            <li><strong>المعيار (1-5):</strong> حقوق المتعلم وحمايته</li>
+          </ul>
         </div>
-        <div class="perm-item">
-          <strong>2. متابعة الخطط الأسبوعية (weekly_plans)</strong>
-          <span>الاطلاع على الخطط الأسبوعية لجميع الفصول.</span>
+        <div class="card">
+          <span class="pill pill-emerald">المجال الثاني (2)</span>
+          <h4>التعليم والتعلم</h4>
+          <ul>
+            <li><strong>المعيار (2-1):</strong> بناء خبرات التعلم</li>
+            <li><strong>المعيار (2-2):</strong> تقويم التعلم</li>
+          </ul>
         </div>
-        <div class="perm-item">
-          <strong>3. الجداول المدرسية (schedules)</strong>
-          <span>الاطلاع على جداول الحصص والفصول والمعلمين.</span>
+        <div class="card">
+          <span class="pill pill-purple">المجال الثالث (3)</span>
+          <h4>نواتج التعلم</h4>
+          <ul>
+            <li><strong>المعيار (3-1):</strong> التحصيل التعليمي</li>
+            <li><strong>المعيار (3-2):</strong> التطور الشخصي والصحي والاجتماعي</li>
+          </ul>
         </div>
-        <div class="perm-item">
-          <strong>4. شؤون وسجلات الطلاب (students)</strong>
-          <span>الاطلاع على بيانات وقوائم الطلاب وفصولهم.</span>
-        </div>
-        <div class="perm-item">
-          <strong>5. متابعة الحضور والغياب (attendance)</strong>
-          <span>الاطلاع على كشوفات الغياب والحضور اليومي.</span>
-        </div>
-        <div class="perm-item">
-          <strong>6. دليل وكادر المعلمين (teachers)</strong>
-          <span>استعراض بيانات وتخصصات المعلمين.</span>
-        </div>
-        <div class="perm-item">
-          <strong>7. الفصول والمراحل (classes)</strong>
-          <span>الاطلاع على الفصول الدراسية وتوزيعها.</span>
-        </div>
-        <div class="perm-item">
-          <strong>8. ملفات التميز والتوثيق (excellence)</strong>
-          <span>الاطلاع على الشواهد والملفات والتقارير.</span>
+        <div class="card">
+          <span class="pill pill-amber">المجال الرابع (4)</span>
+          <h4>البيئة المدرسية</h4>
+          <ul>
+            <li><strong>المعيار (4-1):</strong> المبنى المدرسي</li>
+            <li><strong>المعيار (4-2):</strong> الأمن والسلامة</li>
+          </ul>
         </div>
       </div>
 
-      <div class="card">
-        <h4>توجيه أسئلة الاستبيان لجميع فئات المجتمع المدرسي</h4>
-        <p style="color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 12px;">
-          يمكن لمدير المدرسة أو الماستر العام تخصيص كل سؤال في الاستبيان ليظهر لفئة محددة أو للجميع، مع تصفية النتائج والإحصائيات حسب كل فئة:
-        </p>
-        <div class="badge-list">
-          <span class="mini-badge">الجميع (all)</span>
-          <span class="mini-badge">المعلمون والكادر والإدارة فقط (internal)</span>
-          <span class="mini-badge">أولياء الأمور فقط (parent)</span>
-          <span class="mini-badge">الطلاب فقط (student)</span>
-          <span class="mini-badge">المعلمون فقط (teacher)</span>
-          <span class="mini-badge">الكادر الإداري والإشرافي فقط (staff)</span>
-          <span class="mini-badge">الإدارة المدرسية فقط (admin)</span>
+      <div class="callout">
+        <strong>آلية التوثيق داخل كل مؤشر:</strong> يحتوي كل مؤشر على وصف وصيغة شاهد افتراضية جاهزة قابلة للتعديل، مع إمكانية إضافة شواهد متعددة (عنوان الشاهد، الوصف، الفئة المستهدفة، التاريخ، رابط خارجي، ومرفقات صور أو ملفات PDF)، كما يتم احتساب نسبة الإنجاز الكلية تلقائياً وعزل الشواهد حسب كل مدرسة.
+      </div>
+    </section>
+
+    <!-- 5. Delegations -->
+    <section id="delegations">
+      <div class="section-head">
+        <div>
+          <h3>5. نظام تفويض الصلاحيات (للمعلمين وللكادر الإداري)</h3>
+          <p>يوفر النظام طبقتين دقيقتين لتفويض الصلاحيات من قِبل مدير المدرسة أو الماستر العام:</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill pill-emerald">أولاً: صلاحيات التميز للمعلمين (ExcellencePermissionsModal)</span>
+          <h4>تفويض التحرير على مستوى المجالات والمعايير</h4>
+          <ul>
+            <li>يختار المدير أي معلم من القائمة ويحدد له المجالات (`excellenceAllowedDomains`) و/أو المعايير الفرعية (`excellenceAllowedCriteria`) المسموح له بتحريرها.</li>
+            <li>تتوفر أزرار سريعة لـ <strong>تحديد الكل</strong> أو <strong>مسح الكل</strong>، ويتم مزامنة الصلاحية فور الحفظ في وثيقة المعلم ووثيقة المستخدم.</li>
+            <li><strong>قاعدة الأمان الذكية:</strong> إذا لم تُحدد أي قيود للمعلم، يستطيع المساعدة في التوثيق بحرية؛ وبمجرد تحديد مجالات أو معايير معينة، تُقفل باقي المؤشرات للعرض فقط وتُفتح له المؤشرات المصرح بها فقط.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-amber">ثانياً: صلاحيات الكادر الإداري (ManageStaff — وضع التميز)</span>
+          <h4>تفويض الصلاحيات الثلاث لوضع التميز + القوالب الجاهزة</h4>
+          <ul>
+            <li><strong>ملفات التميز والتوثيق (`excellence`):</strong> الاطلاع على الشواهد والملفات والتقارير.</li>
+            <li><strong>دليل وكادر المعلمين (`teachers`):</strong> استعراض بيانات وتخصصات المعلمين.</li>
+            <li><strong>شؤون وسجلات الطلاب (`students`):</strong> الاطلاع على بيانات وقوائم الطلاب وفصولهم.</li>
+            <li><strong>القوالب الوظيفية المتوفرة:</strong> وكيل الشؤون التعليمية، وكيل شؤون الطلاب، وكيل الشؤون المدرسية، المرشد الطلابي، مشرف النشاط المدرسي، مشرف تعليمي/تربوي، أو مسمى مخصص.</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Onboarding Steps -->
-    <section id="onboarding">
+    <!-- 6. Portfolios & Remedial Plans -->
+    <section id="portfolios-remedial">
       <div class="section-head">
         <div>
-          <h3>5. مسار التشغيل العملي من البداية للنهاية</h3>
-          <p>أربع خطوات واضحة لتفعيل المنظومة داخل المدرسة بكفاءة.</p>
+          <h3>6. ملفات الإنجاز، ملف تميز الطالب، والخطط العلاجية</h3>
+          <p>تفصيل المحتوى والصلاحيات داخل هذه الوحدات الثلاث:</p>
         </div>
       </div>
 
-      <div class="steps-grid">
-        <div class="step-card">
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill pill-teal">ملفات الإنجاز الإلكترونية</span>
+          <h4>هيكلة حسب الدور الوظيفي</h4>
+          <ul>
+            <li><strong>للإدارة (`admin` / `superadmin`):</strong> مركز متكامل لاستعراض قوائم المعلمين والطلاب والكادر والمشرفين وفتح أو طباعة أي ملف إنجاز.</li>
+            <li><strong>للمعلم والكادر والمشرف والطالب:</strong> تحرير ملفه الشخصي (السيرة، الفلسفة، الدورات، المبادرات، الجداول والأوسمة) وحفظه سحابياً + طباعة فورية.</li>
+            <li><strong>حذف تلقائي للجداول غير المرتبطة بالتميز:</strong> في بوابة التميز المستقلة يتم إخفاء جداول الإحصاءات غير المتعلقة بوضع التميز تلقائياً.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-purple">ملف تميز الطالب وشواهده</span>
+          <h4>6 تصنيفات معتمدة للشواهد الطلابية</h4>
+          <ol>
+            <li>تفوق دراسي وشهادات شكر</li>
+            <li>مسابقة وأولمبياد وطني</li>
+            <li>مشروع علمي وابتكار STEM</li>
+            <li>موهبة وإبداع ومهارات</li>
+            <li>عمل تطوعي ومبادرات</li>
+            <li>نشاط مدرسي وإذاعة</li>
+          </ol>
+          <p style="margin-top:8px;">يحرر الطالب ملفه بحرية، وتديره الإدارة والمعلم والكادر، بينما يتابعه ولي الأمر بوضع القراءة فقط.</p>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-amber">الخطط العلاجية للطلاب</span>
+          <h4>بنية الخطة العلاجية العامة</h4>
+          <ul>
+            <li><strong>حالة الخطة:</strong> قيد التنفيذ / متحسن / مكتملة.</li>
+            <li><strong>مجالات التركيز (6 مجالات):</strong> القراءة والكتابة، الرياضيات، المفاهيم العلمية، اللغة الإنجليزية، الاستذكار وتنظيم الوقت، الدافعية والانضباط.</li>
+            <li><strong>مكونات الخطة:</strong> نقاط القوة، التشخيص العام، الأهداف، مصفوفة الإجراءات (المهارة، الإجراء، المدة، المسؤول، الإنجاز)، ملاحظات المتابعة، ورفع المرفقات والطباعة.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Surveys & Archive -->
+    <section id="surveys">
+      <div class="section-head">
+        <div>
+          <h3>7. منظومة الاستبيانات وأرشيف الاستبيانات</h3>
+          <p>نظام متكامل لقياس رضا جميع أطراف العملية التعليمية وأرشفة كل استبيان مع نتائجه للأعوام والدورات القادمة.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill pill-rose">لوحة الإدارة (4 تبويبات فرعية)</span>
+          <h4>إدارة الاستبيانات والأرشيف (`admin` / `superadmin`)</h4>
+          <ul>
+            <li><strong>1. إعداد الاستبيان الحالي:</strong> فتح أو إغلاق الاستبيان، تعديل العنوان والوصف التمهيدي، إضافة/حذف/إخفاء/ترتيب الأسئلة، تحديد الإلزامية، واختيار نوع الإجابة (تقييم 1-5، اختيار من متعدد، نص مفتوح).</li>
+            <li><strong>2. النتائج الحالية:</strong> عرض إجمالي المشاركات وتوزيعها على الفئات الخمس (أولياء الأمور، الطلاب، المعلمون، الكادر الإداري، الإدارة المدرسية)، مع تصفية فورية للنتائج والمتوسطات والنسب والإجابات النصية حسب كل فئة.</li>
+            <li><strong>3. أرشيف الاستبيانات:</strong> حفظ نسخة من الاستبيان الحالي ونتائجه في الأرشيف (`excellence_survey_archives`)، أو <strong>أرشفة الحالي وبدء استبيان جديد</strong> (تدوير `surveyId` لتبدأ المشاركات من الصفر مع بقاء الاستبيان السابق محفوظاً بالكامل)، بالإضافة لاستعراض تفاصيل أي استبيان مؤرشف أو إعادة استخدام أسئلته أو حذفه.</li>
+            <li><strong>4. المشاركة في الاستبيان:</strong> تمكين الإدارة من تعبئة الاستبيان الموجه لها مباشرة.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-teal">شرائح التوجيه الـ 7 وطريقة العرض</span>
+          <h4>من يرى كل سؤال؟</h4>
+          <ul>
+            <li><strong>الجميع (`all`):</strong> يظهر لجميع الفئات (أولياء الأمور، الطلاب، المعلمون، الكادر والإدارة).</li>
+            <li><strong>المعلمون والكادر والإدارة فقط (`internal`):</strong> يظهر للمعلمين والكادر الإداري والمشرفين والإدارة المدرسية فقط.</li>
+            <li><strong>أولياء الأمور فقط (`parent`):</strong> يظهر لولي الأمر فقط.</li>
+            <li><strong>الطلاب فقط (`student`):</strong> يظهر للطالب فقط.</li>
+            <li><strong>المعلمون فقط (`teacher`):</strong> يظهر للمعلم فقط.</li>
+            <li><strong>الكادر الإداري والإشرافي فقط (`staff`):</strong> يظهر للكادر الإداري والمشرف التربوي.</li>
+            <li><strong>الإدارة المدرسية فقط (`admin`):</strong> يظهر لمدير المدرسة والماستر العام.</li>
+          </ul>
+          <div class="callout" style="margin-top: 10px;">
+            <strong>مرونة المشاركة:</strong> لكل مشارك سجل إجابة مرتبط بمعرّفه ومعرّف الاستبيان الحالي، ويمكنه مراجعة إجاباته وتحديثها ما دام الاستبيان مفتوحاً، وعند بدء استبيان جديد من الأرشيف يظهر له الاستبيان الجديد بنموذج فارغ جاهز للتعبئة.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Workflow -->
+    <section id="workflow">
+      <div class="section-head">
+        <div>
+          <h3>8. دورة العمل الكاملة من التأسيس إلى الأرشفة</h3>
+          <p>كيف تتكامل أدوار المستخدمين السبعة في دورة تشغيل واحدة:</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
           <span class="step-num">1</span>
-          <h5>تأسيس المدرسة والإدارة</h5>
-          <p>ينشئ الماستر العام المدرسة وحساب مدير المدرسة، ثم يضبط المدير اسم وشعار المدرسة والفصول والمواد.</p>
+          <h4>تجهيز المدرسة والحسابات</h4>
+          <p>يُضيف المدير (أو الماستر العام) المعلمين والكادر الإداري والطلاب، ويربط أولياء الأمور بأبنائهم عبر الهوية الوطنية.</p>
         </div>
-        <div class="step-card">
+        <div class="card">
           <span class="step-num">2</span>
-          <h5>إدراج الكوادر والطلاب وتوزيع الصلاحيات</h5>
-          <p>يُضيف المدير المعلمين والكادر والطلاب، ويفوض صلاحيات الكادر وصلاحيات تحرير التميز للمعلمين.</p>
+          <h4>توزيع صلاحيات التميز</h4>
+          <p>يفوض المدير مجالات ومعايير خطة التميز للمعلمين، ويحدد صلاحيات الكادر الإداري الثلاث حسب المسمى الوظيفي.</p>
         </div>
-        <div class="step-card">
+        <div class="card">
           <span class="step-num">3</span>
-          <h5>التشغيل اليومي والتعليمي</h5>
-          <p>يرفع المعلم التحضير والخطط والواجبات والاختبارات، ويتفاعل الطالب وولي الأمر، ويتابع الوكيل والمشرف.</p>
+          <h4>التوثيق والرعاية والملفات</h4>
+          <p>ترفع الإدارة والمعلمون والكادر شواهد التميز والخطط العلاجية، ويوثق كل معلم وكادر وطالب ملف إنجازه وتميزه.</p>
         </div>
-        <div class="step-card">
+        <div class="card">
           <span class="step-num">4</span>
-          <h5>القياس والتحسين المستمر</h5>
-          <p>تُوثّق شواهد التميز، وتُنفذ الخطط العلاجية، وتُجمع آراء الأسر والطلاب والمعلمين والكادر والإدارة عبر الاستبيان.</p>
+          <h4>الاستبيانات والأرشفة الدورية</h4>
+          <p>تُنشر الاستبيانات لجميع الفئات، تُحلل النتائج حسب كل فئة، ثم يُحفظ الاستبيان في الأرشيف ويُفتح استبيان جديد للدورة التالية.</p>
         </div>
       </div>
     </section>
 
     <p class="footer-note">
-      شركة المدارس المتقدمة للتعلم الذكي • دليل المستخدمين والصلاحيات المحدّث — متوافق مع المنظومة الشاملة وبوابة التميز المدرسي
+      شركة المدارس المتقدمة • الدليل المرجعي الشامل لبوابة ملفات التميز المدرسي (المستخدمون، الصلاحيات، خطة التميز، ملفات الإنجاز، الخطط العلاجية، الاستبيانات والأرشيف)
     </p>
   </div>
 
