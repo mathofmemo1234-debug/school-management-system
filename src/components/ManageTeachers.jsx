@@ -11,7 +11,7 @@ import TeacherSubjectSelector from './TeacherSubjectSelector';
 import ExcellencePermissionsModal from './ExcellencePermissionsModal';
 import { calculateTeacherActivity } from '../utils/gamificationEngine';
 
-export default function ManageTeachers({ schoolId, showExcellencePermissions = false }) {
+export default function ManageTeachers({ schoolId, showExcellencePermissions = false, excellenceOnly = false }) {
   const { t } = useLanguage();
   const [teachers, setTeachers] = useState([]);
   const [isAdding, setIsAdding] = useState(false);
@@ -93,9 +93,9 @@ export default function ManageTeachers({ schoolId, showExcellencePermissions = f
     return () => unsub();
   }, [schoolId]);
 
-  // Compute Gamification Points for Teachers
+  // Compute Gamification Points for Teachers (skipped in standalone Excellence mode)
   useEffect(() => {
-    if (!schoolId || teachers.length === 0) return;
+    if (excellenceOnly || !schoolId || teachers.length === 0) return;
 
     const qPrep = schoolId === 'ALL' ? collection(db, 'preparations') : query(collection(db, 'preparations'), where('schoolId', '==', schoolId));
     const qPrepOld = schoolId === 'ALL' ? collection(db, 'lesson_preparations') : query(collection(db, 'lesson_preparations'), where('schoolId', '==', schoolId));
@@ -136,7 +136,7 @@ export default function ManageTeachers({ schoolId, showExcellencePermissions = f
       });
       setTeacherActivityMap(map);
     });
-  }, [teachers, schoolId]);
+  }, [excellenceOnly, teachers, schoolId]);
 
   const handleSaveSingle = async (e) => {
     e.preventDefault();
@@ -505,40 +505,44 @@ export default function ManageTeachers({ schoolId, showExcellencePermissions = f
                   }}>
                     🌐 {tData.nationality || 'سعودي'}
                   </span>
-                  <GamificationBadge
-                    points={teacherActivityMap[tData.id]?.totalPoints || 0}
-                    stars={teacherActivityMap[tData.id]?.stars || 1}
-                    isTeacher={true}
-                    size="xs"
-                    breakdown={teacherActivityMap[tData.id]?.breakdown}
-                  />
+                  {!excellenceOnly && (
+                    <GamificationBadge
+                      points={teacherActivityMap[tData.id]?.totalPoints || 0}
+                      stars={teacherActivityMap[tData.id]?.stars || 1}
+                      isTeacher={true}
+                      size="xs"
+                      breakdown={teacherActivityMap[tData.id]?.breakdown}
+                    />
+                  )}
                 </h3>
                 <p style={{ margin: 0, fontSize: '14px', color: 'var(--color-text-muted)' }}>
                   {t('adminDashboard.nationalIdLabel')}{tData.nationalId} {tData.whatsapp ? `• ${t('adminDashboard.whatsappLabel')}${tData.whatsapp}` : ''}
                 </p>
               </div>
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  onClick={() => setPrintingLetterTeacher(tData)}
-                  className="btn"
-                  style={{
-                    background: '#f0fdf4',
-                    color: '#166534',
-                    border: '1px solid #bbf7d0',
-                    padding: '6px 12px',
-                    fontSize: '12px',
-                    fontWeight: 'bold',
-                    borderRadius: '8px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    cursor: 'pointer'
-                  }}
-                  title="طباعة مشهد تعريف معلم"
-                >
-                  <FileText size={15} /> مشهد تعريف
-                </button>
+                {!excellenceOnly && (
+                  <button
+                    type="button"
+                    onClick={() => setPrintingLetterTeacher(tData)}
+                    className="btn"
+                    style={{
+                      background: '#f0fdf4',
+                      color: '#166534',
+                      border: '1px solid #bbf7d0',
+                      padding: '6px 12px',
+                      fontSize: '12px',
+                      fontWeight: 'bold',
+                      borderRadius: '8px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      cursor: 'pointer'
+                    }}
+                    title="طباعة مشهد تعريف معلم"
+                  >
+                    <FileText size={15} /> مشهد تعريف
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setPrintingPortfolioTeacher(tData)}

@@ -40,6 +40,8 @@ import {
 import { DEFAULT_PORTFOLIO_DOMAINS, PORTFOLIO_ROLES } from '../data/portfolioData';
 import PrintPortfolioModal from '../components/PrintPortfolioModal';
 
+const isExcellenceMode = import.meta.env.VITE_APP_MODE === 'excellence';
+
 export default function AchievementPortfolioPage({ targetRole, targetUser, overrideSchoolId = null }) {
   const { currentUser, userRole, userData } = useAuth();
   
@@ -81,7 +83,14 @@ function PortfolioEditor({ targetRole, targetUser, onBackToHub }) {
   const userId = effectiveUser?.id || effectiveUser?.nationalId || currentUser?.uid || 'default_user';
 
   const defaultDomains = useMemo(() => {
-    return DEFAULT_PORTFOLIO_DOMAINS[effectiveRole] || DEFAULT_PORTFOLIO_DOMAINS[PORTFOLIO_ROLES.TEACHER];
+    const raw = DEFAULT_PORTFOLIO_DOMAINS[effectiveRole] || DEFAULT_PORTFOLIO_DOMAINS[PORTFOLIO_ROLES.TEACHER];
+    if (!isExcellenceMode) return raw;
+    return raw
+      .filter((d) => !(effectiveRole === PORTFOLIO_ROLES.STUDENT && d.id === 'results'))
+      .map((d) => ({
+        ...d,
+        items: (d.items || []).filter((it) => it.key !== 'assessmentStats')
+      }));
   }, [effectiveRole]);
 
   // State for active domain tab
@@ -1047,6 +1056,7 @@ function AdminPortfoliosHub({ schoolId, onSelectUser }) {
         </div>
 
         {/* Staff Metric */}
+        {!isExcellenceMode && (
         <div 
           onClick={() => setActiveTab('staff')}
           style={{
@@ -1071,8 +1081,10 @@ function AdminPortfoliosHub({ schoolId, onSelectUser }) {
             {staff.length > 0 ? `${Math.round((staffPortfoliosCount / staff.length) * 100)}% تم التوثيق` : 'لا يوجد كادر إداري'}
           </div>
         </div>
+        )}
 
         {/* Supervisors Metric */}
+        {!isExcellenceMode && (
         <div 
           onClick={() => setActiveTab('supervisors')}
           style={{
@@ -1097,6 +1109,7 @@ function AdminPortfoliosHub({ schoolId, onSelectUser }) {
             {supervisors.length > 0 ? `${Math.round((supervisorPortfoliosCount / supervisors.length) * 100)}% تم التوثيق` : 'لا يوجد مشرفون'}
           </div>
         </div>
+        )}
       </div>
 
       {/* Main Content Area */}
@@ -1162,45 +1175,49 @@ function AdminPortfoliosHub({ schoolId, onSelectUser }) {
                 <span>ملفات الطلاب ({students.length})</span>
               </button>
 
-              <button
-                onClick={() => { setActiveTab('staff'); setFilterClassOrSubj(''); }}
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '10px',
-                  border: 'none',
-                  background: activeTab === 'staff' ? '#0e7490' : '#f1f5f9',
-                  color: activeTab === 'staff' ? '#ffffff' : '#334155',
-                  fontWeight: 'bold',
-                  fontSize: '0.9rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
-              >
-                <Briefcase size={16} />
-                <span>الكادر الإداري ({staff.length})</span>
-              </button>
+              {!isExcellenceMode && (
+                <>
+                  <button
+                    onClick={() => { setActiveTab('staff'); setFilterClassOrSubj(''); }}
+                    style={{
+                      padding: '8px 16px',
+                      borderRadius: '10px',
+                      border: 'none',
+                      background: activeTab === 'staff' ? '#0e7490' : '#f1f5f9',
+                      color: activeTab === 'staff' ? '#ffffff' : '#334155',
+                      fontWeight: 'bold',
+                      fontSize: '0.9rem',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px'
+                    }}
+                  >
+                    <Briefcase size={16} />
+                    <span>الكادر الإداري ({staff.length})</span>
+                  </button>
 
-              <button
-                onClick={() => { setActiveTab('supervisors'); setFilterClassOrSubj(''); }}
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '10px',
-                  border: 'none',
-                  background: activeTab === 'supervisors' ? '#0e7490' : '#f1f5f9',
-                  color: activeTab === 'supervisors' ? '#ffffff' : '#334155',
-                  fontWeight: 'bold',
-                  fontSize: '0.9rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
-              >
-                <ShieldCheck size={16} />
-                <span>المشرفين التربويين ({supervisors.length})</span>
-              </button>
+                  <button
+                    onClick={() => { setActiveTab('supervisors'); setFilterClassOrSubj(''); }}
+                    style={{
+                      padding: '8px 16px',
+                      borderRadius: '10px',
+                      border: 'none',
+                      background: activeTab === 'supervisors' ? '#0e7490' : '#f1f5f9',
+                      color: activeTab === 'supervisors' ? '#ffffff' : '#334155',
+                      fontWeight: 'bold',
+                      fontSize: '0.9rem',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px'
+                    }}
+                  >
+                    <ShieldCheck size={16} />
+                    <span>المشرفين التربويين ({supervisors.length})</span>
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Search and Filters */}
