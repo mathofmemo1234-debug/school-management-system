@@ -40,7 +40,7 @@ import {
 import { DEFAULT_PORTFOLIO_DOMAINS, PORTFOLIO_ROLES } from '../data/portfolioData';
 import PrintPortfolioModal from '../components/PrintPortfolioModal';
 
-export default function AchievementPortfolioPage({ targetRole, targetUser }) {
+export default function AchievementPortfolioPage({ targetRole, targetUser, overrideSchoolId = null }) {
   const { currentUser, userRole, userData } = useAuth();
   
   const [selectedTargetUser, setSelectedTargetUser] = useState(targetUser || null);
@@ -51,7 +51,7 @@ export default function AchievementPortfolioPage({ targetRole, targetUser }) {
   if (isAdminView) {
     return (
       <AdminPortfoliosHub 
-        schoolId={userData?.schoolId || 'default_school_1'} 
+        schoolId={overrideSchoolId || userData?.schoolId || 'default_school_1'} 
         onSelectUser={(u, r) => {
           setSelectedTargetUser(u);
           setSelectedTargetRole(r);
