@@ -22,8 +22,7 @@ import ExcellencePortal from './pages/ExcellencePortal';
 import InstallPwaBanner from './components/InstallPwaBanner';
 import FileViewer from './pages/FileViewer';
 import MonthlyMentorReports from './pages/MonthlyMentorReports';
-
-const isExcellenceStandalone = import.meta.env.VITE_APP_MODE === 'excellence';
+import { isExcellenceMode as isExcellenceStandalone } from './utils/appMode';
 
 function App() {
   React.useEffect(() => {

@@ -39,8 +39,7 @@ import {
 } from 'lucide-react';
 import { DEFAULT_PORTFOLIO_DOMAINS, PORTFOLIO_ROLES } from '../data/portfolioData';
 import PrintPortfolioModal from '../components/PrintPortfolioModal';
-
-const isExcellenceMode = import.meta.env.VITE_APP_MODE === 'excellence';
+import { isExcellenceMode } from '../utils/appMode';
 
 export default function AchievementPortfolioPage({ targetRole, targetUser, overrideSchoolId = null }) {
   const { currentUser, userRole, userData } = useAuth();

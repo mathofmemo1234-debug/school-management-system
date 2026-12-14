@@ -14,9 +14,19 @@ const basePath = isGitHubPages && repoName ? `/${repoName}/` : '/';
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const isExcellence = mode === 'excellence' || process.env.VITE_APP_MODE === 'excellence';
+  const isExcellence =
+    mode === 'excellence' ||
+    process.env.VITE_APP_MODE === 'excellence' ||
+    process.env.VERCEL_GIT_REPO_SLUG === 'tamuz' ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL || '').includes('tamiuz') ||
+    (process.env.GITHUB_REPOSITORY || '').endsWith('/tamuz');
 
   return {
+    define: isExcellence
+      ? {
+          'import.meta.env.VITE_APP_MODE': JSON.stringify('excellence')
+        }
+      : {},
     plugins: [
       react(),
       {

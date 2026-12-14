@@ -7,6 +7,7 @@ import { auth, db } from '../firebase';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import LanguageSwitcher from '../components/LanguageSwitcher';
+import { isExcellenceMode } from '../utils/appMode';
 import './Login.css';
 
 const ROLE_NAMES = {
@@ -19,7 +20,6 @@ const ROLE_NAMES = {
   supervisor: 'مشرف تعليمي'
 };
 
-const isExcellenceMode = import.meta.env.VITE_APP_MODE === 'excellence';
 const getPostLoginPath = (targetRole) => (isExcellenceMode ? '/school-excellence' : `/${targetRole}`);
 
 export default function Login() {
