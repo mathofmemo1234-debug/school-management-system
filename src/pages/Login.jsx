@@ -582,23 +582,8 @@ export default function Login() {
                 style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%' }} 
               />
             </div>
-            <h1>{isExcellenceMode ? 'منصة التميز المدرسي — المدارس المتقدمة' : t('login.title')}</h1>
-            <p>{isExcellenceMode ? 'بوابة إدارة شواهد التميز المدرسي والاستبيانات المعتمدة' : t('login.loginSubtitle')}</p>
-            {isExcellenceMode && (
-              <div style={{
-                display: 'inline-block',
-                marginTop: '8px',
-                padding: '4px 12px',
-                borderRadius: '999px',
-                background: 'rgba(99, 178, 198, 0.14)',
-                border: '1px solid rgba(99, 178, 198, 0.35)',
-                color: 'var(--color-primary-dark)',
-                fontSize: '0.78rem',
-                fontWeight: 800
-              }}>
-                خاص بالتميز المدرسي والجودة الشاملة
-              </div>
-            )}
+            <h1>{isExcellenceMode ? 'شركة المدارس المتقدمة' : t('login.title')}</h1>
+            <p>{isExcellenceMode ? 'بوابة ملفات التميز المدرسي' : t('login.loginSubtitle')}</p>
           </div>
 
           <div className="role-selector" style={{ gridTemplateColumns: 'repeat(6, 1fr)', gap: '4px', marginBottom: '20px' }}>

@@ -28,7 +28,7 @@ const isExcellenceStandalone = import.meta.env.VITE_APP_MODE === 'excellence';
 function App() {
   React.useEffect(() => {
     if (isExcellenceStandalone) {
-      document.title = 'منصة التميز المدرسي | المدارس المتقدمة للتعلم الذكي';
+      document.title = 'شركة المدارس المتقدمة | ملفات التميز المدرسي';
     }
   }, []);
 

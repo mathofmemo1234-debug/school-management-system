@@ -166,10 +166,10 @@ export default function ExcellencePortal() {
             />
             <div>
               <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--color-primary-dark)', lineHeight: 1.2 }}>
-                منصة التميز المدرسي — المدارس المتقدمة
+                شركة المدارس المتقدمة
               </div>
               <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '2px' }}>
-                {activeSchoolName}
+                بوابة ملفات التميز المدرسي
               </div>
             </div>
           </div>

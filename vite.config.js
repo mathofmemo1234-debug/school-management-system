@@ -26,11 +26,19 @@ export default defineConfig(({ mode }) => {
           return html
             .replace(
               /<title>.*?<\/title>/,
-              '<title>منصة التميز المدرسي | المدارس المتقدمة للتعلم الذكي</title>'
+              '<title>شركة المدارس المتقدمة | ملفات التميز المدرسي</title>'
             )
             .replace(
               /<meta name="apple-mobile-web-app-title" content=".*?" \/>/,
-              '<meta name="apple-mobile-web-app-title" content="التميز المدرسي" />'
+              '<meta name="apple-mobile-web-app-title" content="ملفات التميز" />'
+            )
+            .replace(
+              'بوابة شركة المدارس المتقدمة للتعلم الذكي والإدارة المدرسية',
+              'شركة المدارس المتقدمة'
+            )
+            .replace(
+              'المنظومة التعليمية الرقمية الشاملة والإدارة المدرسية المتكاملة',
+              'بوابة ملفات التميز المدرسي'
             );
         }
       }
