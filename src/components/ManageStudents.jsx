@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { db, createSecondaryAuthUser } from '../firebase';
 import { collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, getDocs, query, where } from 'firebase/firestore';
-import { X, Edit, Trash2, Award, Search, UserPlus, Upload } from 'lucide-react';
+import { X, Edit, Trash2, Award, Search, UserPlus, Upload, ClipboardCheck } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import PrintPortfolioModal from './PrintPortfolioModal';
 import NationalitySelect from './NationalitySelect';
 
-export default function ManageStudents({ schoolId, onOpenStudentExcellence }) {
+export default function ManageStudents({ schoolId, onOpenStudentExcellence, onOpenRemedialPlan }) {
   const { t } = useLanguage();
   const [students, setStudents] = useState([]);
   const [classesList, setClassesList] = useState([]);
@@ -470,6 +470,17 @@ export default function ManageStudents({ schoolId, onOpenStudentExcellence }) {
                     style={{ background: '#ecfdf5', color: '#15803d', border: '1px solid #86efac', padding: '6px 12px', fontSize: '12px', fontWeight: 'bold', borderRadius: '8px' }}
                   >
                     <Award size={15} /> ملف التميز
+                  </button>
+                )}
+
+                {onOpenRemedialPlan && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenRemedialPlan(sData)}
+                    className="btn"
+                    style={{ background: '#f0f9ff', color: '#0369a1', border: '1px solid #bae6fd', padding: '6px 12px', fontSize: '12px', fontWeight: 'bold', borderRadius: '8px' }}
+                  >
+                    <ClipboardCheck size={15} /> الخطة العلاجية
                   </button>
                 )}
 

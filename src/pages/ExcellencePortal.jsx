@@ -12,9 +12,11 @@ import ManageStaff from './ManageStaff';
 import ExcellenceSurveyModal from '../components/ExcellenceSurveyModal';
 import ExcellenceSurveyManager from '../components/ExcellenceSurveyManager';
 import StudentExcellenceFile from '../components/StudentExcellenceFile';
+import StudentRemedialPlans from '../components/StudentRemedialPlans';
 import {
   Award,
   ClipboardList,
+  ClipboardCheck,
   LogOut,
   Building2,
   UserCheck,
@@ -43,10 +45,11 @@ export default function ExcellencePortal() {
   const isAdmin = userRole === 'admin' || userRole === 'superadmin';
   const isParentOrStudent = userRole === 'parent' || userRole === 'student';
 
-  // Strictly ONLY: 'indicators' (خطة التميز) | 'management' (إدارة المعلمين والطلاب) | 'portfolios' (ملفات الإنجاز وتميز الطلاب) | 'survey_admin' (الاستبيان)
+  // Strictly ONLY: 'indicators' | 'management' | 'portfolios' | 'remedial' | 'survey_admin'
   const [activeSection, setActiveSection] = useState('indicators');
   const [managementSubTab, setManagementSubTab] = useState('teachers'); // 'teachers' | 'staff' | 'students'
   const [portfoliosSubTab, setPortfoliosSubTab] = useState('electronic'); // 'electronic' | 'student_excellence'
+  const [remedialStudentTarget, setRemedialStudentTarget] = useState(null);
   const [familyTab, setFamilyTab] = useState(() => (userRole === 'student' ? 'student_file' : 'survey'));
   const [showSurveyModal, setShowSurveyModal] = useState(false);
 
@@ -175,14 +178,24 @@ export default function ExcellencePortal() {
           {isParentOrStudent ? (
             <nav style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', background: 'rgba(99, 178, 198, 0.08)', padding: '5px', borderRadius: '14px', border: '1px solid rgba(99, 178, 198, 0.2)' }}>
               {(userRole === 'student' || userData?.studentNationalId) && (
-                <button
-                  type="button"
-                  onClick={() => setFamilyTab('student_file')}
-                  style={navButtonStyle(familyTab === 'student_file')}
-                >
-                  <GraduationCap size={16} />
-                  <span>{userRole === 'student' ? 'ملف تميزي وإنجازي' : 'ملف تميز الطالب'}</span>
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setFamilyTab('student_file')}
+                    style={navButtonStyle(familyTab === 'student_file')}
+                  >
+                    <GraduationCap size={16} />
+                    <span>{userRole === 'student' ? 'ملف تميزي وإنجازي' : 'ملف تميز الطالب'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFamilyTab('remedial')}
+                    style={navButtonStyle(familyTab === 'remedial')}
+                  >
+                    <ClipboardCheck size={16} />
+                    <span>{userRole === 'student' ? 'خطتي العلاجية' : 'الخطة العلاجية'}</span>
+                  </button>
+                </>
               )}
               <button
                 type="button"
@@ -222,6 +235,18 @@ export default function ExcellencePortal() {
               >
                 <Briefcase size={16} />
                 <span>ملفات الإنجاز</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setRemedialStudentTarget(null);
+                  setActiveSection('remedial');
+                }}
+                style={navButtonStyle(activeSection === 'remedial')}
+              >
+                <ClipboardCheck size={16} />
+                <span>الخطط العلاجية</span>
               </button>
 
               {isAdmin && (
@@ -359,6 +384,14 @@ export default function ExcellencePortal() {
                 userRole={userRole}
                 readOnly={userRole === 'parent'}
               />
+            ) : familyTab === 'remedial' && (userRole === 'student' || userData?.studentNationalId) ? (
+              <StudentRemedialPlans
+                schoolId={activeSchoolId}
+                schoolName={activeSchoolName}
+                userData={userData}
+                userRole={userRole}
+                readOnly={true}
+              />
             ) : (
               <>
                 <ExcellenceSurveyModal
@@ -479,9 +512,21 @@ export default function ExcellencePortal() {
                   setActiveSection('portfolios');
                   setPortfoliosSubTab('student_excellence');
                 }}
+                onOpenRemedialPlan={(stu) => {
+                  setRemedialStudentTarget(stu);
+                  setActiveSection('remedial');
+                }}
               />
             )}
           </div>
+        ) : activeSection === 'remedial' ? (
+          <StudentRemedialPlans
+            schoolId={activeSchoolId}
+            schoolName={activeSchoolName}
+            userData={userData}
+            userRole={userRole}
+            initialStudent={remedialStudentTarget}
+          />
         ) : activeSection === 'portfolios' ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
             <div
